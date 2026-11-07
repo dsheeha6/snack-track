@@ -18,6 +18,19 @@ ending "100-" and 150 calories, because the row pattern allows no space before
 the first number. Shake Shack's spirits loaded that way once. Reject names that
 end in `-` or `/` after a digit.
 
+**Same-name trap (2026-11-07):** guides that repeat a dish in a lunch,
+gluten-free or "comes with" section print the same name at different numbers.
+`write()` dedupes on (item, size), so without a size the first one printed wins
+silently. Give those sections a size. Don't put the word "side" in a size label
+unless it is the side order: "side of fries" matched "side with a burger" (530)
+over the real side order (1,060).
+
+**Probed 2026-11-07:** Qdoba, IHOP, Texas Roadhouse and Potbelly answer 403;
+Cracker Barrel 429. Jack in the Box, Sonic, Red Robin, Carl's Jr., Hardee's
+and Wendy's have no /nutrition page (404). Noodles, Tim Hortons, Popeyes,
+Firehouse, Wawa and Domino's load but link no PDF (app-rendered). Pizza Hut and
+Sheetz hang. In-N-Out's PDF URL now returns an Incapsula bot challenge.
+
 **Blocked sites (probed 2026-11-02):** Panda Express, KFC, Raising Cane's,
 Zaxby's, Panera, Dairy Queen and Applebee's answer a script with 403. That is
 bot blocking, so don't work around it: look for a public PDF link instead, or
@@ -33,7 +46,7 @@ HTML, so they probably need a look in a browser.
 | wendys | Wendy's |  | nutritionix |
 | burger-king | Burger King | bk.com is an app shell; menu needs a store selected; no public PDF found | todo: capture the app's menu API in the browser |
 | subway | Subway |  | nutritionix |
-| starbucks | Starbucks | starbucks.com/menu (product pages) | nutritionix |
+| starbucks | Starbucks | starbucks.com/menu (product pages). The only PDF on its nutrition page is a modern-slavery statement; the menu comes from an unpublished JSON API, and calling it was refused by the session's safety check 2026-11-07 | nutritionix: Danny's call (browser look, or the API with his OK) |
 | dunkin | Dunkin' | Nutrition Guide PDF, dunkindonuts.com (updated 2026-08-19) | **official** 2026-09-28: 974 rows; 748 exact-name matches, 9 differ (guide newer; Nutritionix had S/M macchiato swapped) |
 | panda-express | Panda Express |  | nutritionix |
 | five-guys | Five Guys | US Nutrition & Allergen PDF, fiveguys.com (chart dated 01-2024) | **official** 2026-11-02: 41 rows, components only; 32/32 matched agree. Hamburger Patty prints 302 kcal but its macros give 217, left as published: see BUILD_LOG |
@@ -75,8 +88,7 @@ HTML, so they probably need a look in a browser.
 | olive-garden | Olive Garden | Nutrition PDF, media.olivegarden.com (US_083126) | **official** 2026-10-30: 288 rows, read by text position; lunch/lighter/kids/catering kept apart in `size`. 96/102 exact names agree; Alfredos ~80 lower, lunch Fettuccine Alfredo 650 -> 920 |
 | applebees | Applebee's |  | nutritionix |
 | chilis | Chili's |  | nutritionix |
-| cheesecake-factory | The Cheesecake Factory | Nutrition PDF served at thecheesecakefactory.com/nutrition | hold: 413/445 agree but some big gaps (meatloaf 1930 vs 1400, fries 530 vs 1060); check before switching |
-| texas-roadhouse | Texas Roadhouse |  | nutritionix |
+| cheesecake-factory | The Cheesecake Factory | Nutrition PDF served at thecheesecakefactory.com/nutrition (2026) | **official** 2026-11-07: 612 rows; 513/541 matched agree. The old "big gaps" were our parse, not the guide: LUNCH sections reuse dinner names (meatloaf 1,400 lunch / 1,930 dinner) and the fries under the burgers are the 530 kcal burger side, not the 1,060 side order. Now sized "lunch portion", "gluten free", "with a burger". State-only pours (HI/PR/UT/NC) and the Hawaii-only section are skipped || texas-roadhouse | Texas Roadhouse |  | nutritionix |
 | outback-steakhouse | Outback Steakhouse | Full nutrition PDF, outback.com (2026) | **official** 2026-09-28: 487 rows; 186/262 exact matches agree, the rest look like recipe changes (guide is current) |
 | red-robin | Red Robin |  | nutritionix |
 | buffalo-wild-wings | Buffalo Wild Wings | Nutrition Guide PDF 08-18 to 11-17-2026, buffalowildwings.com | **official** 2026-10-30: 1,050 rows (Nutritionix had 313); wings x sauce written as combined dishes per count. 86/97 exact names agree. **Guide expires 11-17-2026: re-download then** |

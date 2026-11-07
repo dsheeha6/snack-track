@@ -32,7 +32,9 @@ def key(r):
     size = (r.get("size") or "").strip()
     if GENERIC_SIZE.match(size):
         size = ""
-    return norm(f"{r['item']} {size}")
+    k = norm(f"{r['item']} {size}").replace(" portion", "")
+    # Nutritionix writes "Lunch X"; official fetchers write X with size "lunch portion".
+    return re.sub(r"^lunch (.*)$", r"\1 lunch", k)
 
 
 def main():

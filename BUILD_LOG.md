@@ -5,6 +5,38 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-11-07 — chain rewrite: 14 of 57 off Nutritionix (Cheesecake Factory)
+
+The Cheesecake Factory was on hold for "big gaps" (meatloaf 1,930 vs 1,400,
+fries 530 vs 1,060). They were our parser, not the guide:
+
+- **LUNCH sections reuse dinner names** at smaller portions, and dedupe kept
+  whichever printed first, so several dinner dishes were loaded at lunch
+  numbers. Lunch rows now carry size "lunch portion"; gluten-free sections
+  "gluten free". The **fries printed under the burgers** are the side that comes
+  with one (530); the side order is 1,060. Both are kept, the first sized "with a burger".
+- **A page's first row was dropped** when the page header glued onto its name;
+  names are now cut at the last heading (`strip_to_heading`).
+- **Hawaii-only section** ("ISLAND FAVORITES (HI)") slipped past the heading
+  pattern and its 220 kcal Coconut Margarita beat the mainland 330. Skipped now.
+- Caught in my own change: a `\d+-\d+` range skip also deleted every "Serves
+  2-4" appetizer. Narrowed to 3-4 digit ranges.
+- pf-changs, dennys, outback and bojangles re-parse byte-identical (bar the date).
+- `compare.py` now matches Nutritionix "Lunch X" to X / "lunch portion".
+  Result: 612 rows, 513/541 matched agree; the rest are state pours and renamed drinks.
+- **Live check** (deployed parse-meal, all from official rows): Louisiana
+  Chicken Pasta 2,270; lunch portion 1,380; Old Fashioned Burger with fries
+  990 + 530; side of fries 1,060 (530 before the "side" label fix); meatloaf
+  1,930; Coconut Margarita + Original cheesecake 330 + 830; Chinese Chicken
+  Salad for lunch 970.
+- **No other chain moved.** Probing 21 more sites found no usable PDFs (403s,
+  404s, app-rendered pages; list in SOURCES.md). Starbucks' only PDF is a
+  modern-slavery statement; its menu JSON API was refused by the session's
+  safety check, so that's Danny's call. Remaining chains mostly need either a
+  browser look or licensing.
+
+---
+
 ## 2026-11-02 — chain rewrite: 13 of 57 off Nutritionix
 
 Danny: keep going with the per-chain rewrite; he'll talk to a lawyer before the
