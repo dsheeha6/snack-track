@@ -5,6 +5,42 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-11-07 (later) — chain rewrite: 18 of 57, looking in Chrome
+
+Danny OK'd checking the app-rendered sites in Chrome. Four more chains moved:
+
+- **Popeyes** (`popeyes.py`): its own November 2026 guide on Restaurant Brands' CDN.
+  69 rows. Newer than Nutritionix: bone-in pieces are much higher (breast 380 ->
+  620, thigh 280 -> 490; both pass 4/4/9), several wing flavors and boneless are gone.
+- **Wingstop** (`wingstop.py`): April 2025 PDF, per piece per flavor with the sauce
+  included, so ten wings is ten of one row. 47/47 flavor rows agree exactly.
+- **Whataburger** (`pdf_guides.py`): the only file the site links is "as of March
+  29, 2021", but Nutritionix carried the same data (239/239 agree), so nothing is
+  lost by switching. Still stale; watch for a newer file.
+- **Panda Express** (`panda_express.py`): its own page is an HTML table that
+  scripts can't load (403). Read in Chrome and saved verbatim to
+  `raw/panda-express_nutrition_2026-11-07.txt` with the page's checksum (141
+  rows, 80189.5; the capture reproduces it exactly). 131 rows. Newer than
+  Nutritionix (Orange Chicken 510 -> 560).
+- **Shared PDF parser fixes, found on Whataburger:** "(CONTINUED)" headings, and a
+  row that never matches (sodium "90-140") gluing onto the next. Rechecked the
+  other PDF guides: Outback, Bojangles, Cheesecake unchanged; P.F. Chang's loses a
+  garbled name ("Kids Soda 1 0-80 ... Kids Coconut Pineapple Ice Cream"); Denny's
+  regains two rows it was silently dropping (Grilled Ham Slice, Flour Tortillas;
+  their category labels are wrong, harmless). Both reloaded.
+- **Live check**, all official rows: Popeyes 2-pc spicy + Cajun fries + biscuit
+  690 + 270 + 230; classic sandwich + large red beans 700 + 640. Wingstop 10 lemon
+  pepper 1,200 (10 x 120); 8 boneless garlic parm 880 + ranch 320. Whataburger
+  double meat + medium fries + medium Coke 830 + 400 + 390. Panda plate chow mein +
+  orange chicken + Beijing beef 520 + 560 + 480; 2 rangoons 127 (of 3 for 190).
+  Soft spot: "kids cub meal orange chicken" logged just the 4 oz chicken (360), not the meal.
+- **Found but not moved:** Culver's, Jimmy John's, Chili's, Blaze, KFC and
+  McAlister's publish *through* Nutritionix embeds, so there is no chain-owned copy
+  (license or FatSecret). MOD lists calories only. Papa John's is 70 client-side
+  tables, doable the Panda way, left for next run. Details in SOURCES.md.
+
+---
+
 ## 2026-11-07 — chain rewrite: 14 of 57 off Nutritionix (Cheesecake Factory)
 
 The Cheesecake Factory was on hold for "big gaps" (meatloaf 1,930 vs 1,400,

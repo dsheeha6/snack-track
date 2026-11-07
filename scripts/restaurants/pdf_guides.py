@@ -79,6 +79,18 @@ GUIDES = {
         # rows carry no "(HI)" of their own, so skip until the next heading.
         "skip_section": re.compile(r"^[A-Z][A-Z &'/,-]{3,}\((?:[A-Z]{2})\)\s*$"),
     },
+    "whataburger": {
+        # wbimageserver.whataburger.com/Nutrition.pdf, still what whataburger.com
+        # links (2026-11-07), but its data is "as of March 29, 2021".
+        "chain": "Whataburger",
+        "file": "whataburger_nutrition_*.pdf",
+        "url": "https://whataburger.com/menu",
+        "cols": ("calories", "cal_fat", "fat", "sat_fat", "trans_fat", "chol", "sodium_mg", "carbs",
+                 "fiber", "sugar", "protein"),
+        "trailing_junk": None,
+        # Each section's first row comes glued to its heading ("BURGERS #1 Whataburger").
+        "strip_to_heading": True,
+    },
     "bojangles": {
         # A one-page wall sign, "BOJ-NutritionWallSign-11x17-Pepsi-2025", the
         # newest bojangles.com links to (checked 2026-10-30).
@@ -143,6 +155,14 @@ def fetch(slug):
                 if name.startswith(prefix):
                     name = name[len(prefix):].strip()
                     category = held[-1].strip()
+            # "SOFT DRINKS (CONTINUED) Kid's ...": a carried-over heading, which
+            # the heading patterns don't match because of the parentheses.
+            m = re.search(r"([A-Z][A-Z &'/,-]+?)\s*\(CONTINUED\)\s*", name)
+            if m:
+                category, name = m.group(1).strip().title(), name[m.end():]
+            # A row that never matched (Whataburger's Jalapenos print sodium as
+            # "90-140") is held and glued onto the next one; cut at its numbers.
+            name = re.sub(r"^.*?\d(?:\s+[\d<][\d.-]*){4,}\s+(?=[A-Z])", "", name)
             # A heading line can end up glued in front of the first row.
             m = re.match(r"^((?:[A-Z][A-Z&'/,-]+\s+){1,6})(?=[A-Z][a-z0-9])", name)
             if m and len(m.group(1).split()) >= 2:
