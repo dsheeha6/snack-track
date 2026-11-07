@@ -49,7 +49,12 @@ CHAINS = {
 # Chains now fetched from their own published numbers (see SOURCES.md). They stay
 # in CHAINS so an explicit `python nutritionix_chains.py dunkin` can still pull
 # a comparison copy, but a no-argument run must never overwrite them.
-REPLACED = {"arbys", "dunkin", "el-pollo-loco", "pf-changs", "dennys", "outback-steakhouse"}
+# Chains now fetched from their own sources (SOURCES.md). A bare run skips them,
+# so it can never overwrite an official file with Nutritionix rows.
+REPLACED = {"arbys", "dunkin", "el-pollo-loco", "pf-changs", "dennys", "outback-steakhouse",
+            "five-guys", "shake-shack", "del-taco", "bojangles", "olive-garden",
+            "buffalo-wild-wings", "tropical-smoothie-cafe", "cheesecake-factory", "popeyes",
+            "wingstop", "whataburger", "panda-express"}
 
 
 def main():
