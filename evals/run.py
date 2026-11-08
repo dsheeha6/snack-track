@@ -110,7 +110,7 @@ def run_baseline(meals):
     return results
 
 
-def run_claude(meals, model=DEFAULT_MODEL, resolve="none", workers=8, menus=True, products=True):
+def run_claude(meals, model=DEFAULT_MODEL, resolve="none", workers=8, menus=True, products=True, staples=True):
     """Score the real deployed parse-meal edge function.
 
     Deliberately calls the deployed function over HTTPS rather than
@@ -133,6 +133,7 @@ def run_claude(meals, model=DEFAULT_MODEL, resolve="none", workers=8, menus=True
             "model": model,
             "menus": menus,
             "products": products,
+            "staples": staples,
         }).encode()
         req = urllib.request.Request(
             endpoint,
@@ -346,6 +347,8 @@ def main():
                          "Claude's numbers (default none - score the parse alone)")
     ap.add_argument("--no-products", action="store_true",
                     help="claude pipeline only: skip packaged-product lines (parse-meal v27+, on by default)")
+    ap.add_argument("--no-staples", action="store_true",
+                    help="claude pipeline only: skip locked plain-food lines (parse-meal v29+, on by default)")
     ap.add_argument("--no-menus", action="store_true",
                     help="claude pipeline only: skip restaurant menus (public.restaurant_items), "
                          "to A/B them against the plain estimate")
@@ -360,7 +363,7 @@ def main():
     def one_pass():
         if args.pipeline == "claude":
             return run_claude(meals, model=args.model, resolve=args.resolve, menus=not args.no_menus,
-                              products=not args.no_products)
+                              products=not args.no_products, staples=not args.no_staples)
         return PIPELINES[args.pipeline](meals)
 
     if args.repeat > 1:

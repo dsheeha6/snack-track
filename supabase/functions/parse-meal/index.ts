@@ -17,6 +17,8 @@
 
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { STAPLES } from "./staples.ts";
+import { statesAmount } from "./amount.ts";
 
 const DEFAULT_MODEL = "claude-sonnet-5";
 const MACROS = ["calories", "protein", "carbs", "fat"] as const;
@@ -72,7 +74,7 @@ const LOG_MEAL_TOOL = {
             menu: {
               type: "array",
               description:
-                "Only when a RESTAURANT MENU is provided and this item comes from it: the menu lines that make up this item and how many of each. Empty array otherwise.",
+                "Only when a RESTAURANT MENU, PACKAGED PRODUCTS or STANDARD FOODS list is provided and this item comes from it: the menu lines that make up this item and how many of each. Empty array otherwise.",
               items: {
                 type: "object",
                 properties: {
@@ -203,6 +205,9 @@ type MenuRow = {
   fiber: number | null;
   /** Set on packaged-product lines (loadProducts); chain lines leave it out. */
   product?: true;
+  // A locked USDA line from staples.ts (2026-11-08).
+  staple?: true;
+  keys?: readonly string[];
 };
 
 const MAX_CHAINS = 2;
@@ -403,6 +408,69 @@ packages were eaten; those numbers replace your estimate.
 - The count is packages: two bars is 2, half a bar is 0.5. If the amount eaten
   isn't a whole number of these packages (a spoonful from a jar, a bowl of
   cereal), leave "menu" empty and estimate.
+Still fill calories/protein/carbs/fat with your own estimate either way.`;
+
+// ---------- locked plain foods (2026-11-08) ----------
+//
+// Same mechanism again, for plain food with an amount: a fixed USDA number per
+// unit, so the same sentence gets the same calories every time. Only the lines
+// whose food appears in the sentence are sent, which keeps the prompt short.
+
+function withinOneEdit(a: string, b: string) {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+}
+
+function loadStaples(text: string, firstLine: number) {
+  const clean = normalise(text);
+  const compact = clean.replace(/[^a-z0-9]/g, "");
+  const words = clean.split(/[^a-z0-9]+/).filter((w) => w.length >= 5);
+  const rows: MenuRow[] = STAPLES
+    .filter((s) =>
+      s.keys.some((k) => compact.includes(k) || (k.length >= 5 && words.some((w) => withinOneEdit(w, k))))
+    )
+    // A food with no stated amount never sees its line: shown one, the model
+    // copies it into its own estimate ("a big bowl of pasta" at exactly 2 cups).
+    .filter((s) => statesAmount(text, s.keys, s.unit))
+    .map((s) => ({
+      chain_slug: "usda",
+      category: "standard",
+      item: s.item,
+      size: s.unit,
+      calories: s.calories,
+      protein: s.protein,
+      carbs: s.carbs,
+      fat: s.fat,
+      sugar: s.sugar,
+      fiber: s.fiber,
+      staple: true as const,
+      keys: s.keys,
+    }));
+  const listing = rows
+    .map((r, i) => `L${firstLine + i} | ${r.item} | per ${r.size} | ${Math.round(r.calories)} cal`)
+    .join("\n");
+  return { rows, text: listing };
+}
+
+const STAPLE_RULES = `STANDARD FOODS
+The lines below are plain foods with fixed numbers per unit. When the sentence
+gives an amount of one of these foods, fill "menu" with its line and the count in
+that line's unit; those numbers replace your estimate.
+- Convert to the unit: "a dozen" is 12, half a cup is 0.5, 8 oz on an oz line is 8,
+  a half of a whole fruit is 0.5. Each handful of nuts is one line.
+- Take the line the words describe. If the words don't settle the style or fat
+  level, take the line marked default.
+- An amount is a number or a measure tied to that food: 3, a dozen, 8 oz, 1 cup, a
+  slice, a tablespoon, a handful, or "a" or "an" before a food that comes as one
+  whole piece. Just the food's name is not an amount, and neither are "some", "a
+  few", "a little", a bowl, a plate, or a size word like "big" on a measure.
+- Leave "menu" empty and estimate as usual when no amount is given, when the food
+  is cooked into or part of a dish rather than eaten as itself, when it came from
+  a restaurant, takeout or a venue, when a size word doesn't fit the line ("a huge
+  banana"), or when no line is that food.
 Still fill calories/protein/carbs/fat with your own estimate either way.`;
 
 // ---------- generic foods (resolve: "foods") ----------
@@ -628,6 +696,8 @@ Deno.serve(async (req) => {
     menus?: boolean;
     /** false = skip packaged-product lines (v27, on by default since measured). */
     products?: boolean;
+    /** false = skip locked plain-food lines, for A/B-ing them in evals. */
+    staples?: boolean;
   };
   try {
     body = await req.json();
@@ -725,6 +795,14 @@ Deno.serve(async (req) => {
   const chainLines = menu.rows.length;
   if (products.rows.length) menu = { rows: [...menu.rows, ...products.rows], text: menu.text };
 
+  // Locked plain foods, again only when no chain matched: chain sentences have
+  // the chain's own numbers. Numbered after the menu and product lines.
+  let staples: { rows: MenuRow[]; text: string } = { rows: [], text: "" };
+  if (body.staples !== false && chains.length === 0) {
+    staples = loadStaples(text, menu.rows.length + 1);
+    if (staples.rows.length) menu = { rows: [...menu.rows, ...staples.rows], text: menu.text };
+  }
+
   let foods: { rows: FoodRow[]; text: string } = { rows: [], text: "" };
   // "fndds" (2026-09-25): same as "foods" plus USDA's foods-as-eaten and their
   // standard portions. Opt-in for evals; the app sends "estimate".
@@ -740,6 +818,7 @@ Deno.serve(async (req) => {
   const system = [{ type: "text" as const, text: SYSTEM }];
   if (chainLines) system.push({ type: "text", text: `${MENU_RULES}\n\n${menu.text}` });
   if (products.rows.length) system.push({ type: "text", text: `${PRODUCT_RULES}\n\n${products.text}` });
+  if (staples.rows.length) system.push({ type: "text", text: `${STAPLE_RULES}\n\n${staples.text}` });
   if (foods.rows.length) {
     const rules = resolveMode === "fndds" ? `${FOOD_RULES}\n${FNDDS_RULES}` : FOOD_RULES;
     system.push({ type: "text", text: `${rules}\n\n${foods.text}` });
@@ -802,12 +881,26 @@ Deno.serve(async (req) => {
     const picks = (it.menu ?? []).filter((p) => p && p.count > 0);
     const valid = picks.length > 0 &&
       picks.every((p) => Number.isInteger(p.line) && p.line >= 1 && p.line <= menu.rows.length && p.count <= 20);
+    const sum = { calories: 0, protein: 0, carbs: 0, fat: 0 };
     if (valid) {
-      const sum = { calories: 0, protein: 0, carbs: 0, fat: 0 };
       for (const p of picks) {
         const r = menu.rows[p.line - 1];
         for (const k of MACROS) sum[k] += Number(r[k]) * p.count;
       }
+    }
+    // A locked line more than 2x off the model's own estimate means a unit slip
+    // (8 oz of milk counted as 8 cups), and the estimate is the safer number.
+    // And a lock needs an amount the sentence actually states; the model will
+    // otherwise pin a fixed number on a guess ("some walnuts").
+    const hasStaple = valid && picks.some((p) => menu.rows[p.line - 1].staple);
+    const locked = hasStaple &&
+      picks.every((p) => {
+        const r = menu.rows[p.line - 1];
+        return !r.staple || statesAmount(text, r.keys ?? [], r.size);
+      }) &&
+      (!(it.calories > 0) || (sum.calories / it.calories >= 0.5 && sum.calories / it.calories <= 2));
+    const slipped = hasStaple && !locked;
+    if (valid && !slipped) {
       macros = sum;
       // All picked lines must publish it, or a missing line would count as 0.
       for (const k of EXTRAS) {
@@ -817,7 +910,11 @@ Deno.serve(async (req) => {
         }
       }
       // All-product picks are a label, not a menu (the app says "from the label").
-      source = picks.every((p) => menu.rows[p.line - 1].product) ? "package" : "restaurant";
+      source = locked
+        ? "database"
+        : picks.every((p) => menu.rows[p.line - 1].product)
+        ? "package"
+        : "restaurant";
       matchedName = picks
         .map((p) => {
           const r = menu.rows[p.line - 1];
@@ -860,7 +957,8 @@ Deno.serve(async (req) => {
       }
     }
 
-    if (source === "estimate" && resolveMode !== "none" && !rowMode && it.search_term) {
+    // Locked lines still get their food_id link; they keep their own numbers.
+    if ((source === "estimate" || locked) && resolveMode !== "none" && !rowMode && it.search_term) {
       try {
         const supabase = db;
         // resolve_food, not search_foods: search is built for recall and a
@@ -873,9 +971,9 @@ Deno.serve(async (req) => {
         const hit = data?.[0];
         if (hit) {
           foodId = hit.id;
-          matchedName = hit.brand ? `${hit.brand} ${hit.name}` : hit.name;
+          if (!locked) matchedName = hit.brand ? `${hit.brand} ${hit.name}` : hit.name;
           source = "database";
-          if (resolveMode === "db") {
+          if (resolveMode === "db" && !locked) {
             // Claude's calorie estimate divided by the row's per-serving
             // calories is how many servings it thinks were eaten; scale the
             // row's macros by that rather than trusting either alone.
@@ -904,13 +1002,13 @@ Deno.serve(async (req) => {
       sugar: round1(extras.sugar),
       fiber: round1(extras.fiber),
       source,
-      confidence: source === "restaurant" || source === "package" ? "high" : it.confidence,
+      confidence: source === "restaurant" || source === "package" || locked ? "high" : it.confidence,
       food_id: foodId,
       matched_name: matchedName,
-      note: source === "restaurant" || source === "package" ? "" : it.confidence === "low" ? "rough estimate" : "",
+      note: source === "restaurant" || source === "package" || locked ? "" : it.confidence === "low" ? "rough estimate" : "",
       // What the model itself guessed, kept so evals can measure how far the
       // menu moved it. Not shown in the app.
-      ...(source === "restaurant" || source === "package"
+      ...(source === "restaurant" || source === "package" || locked
         ? { estimate_calories: round1(it.calories), menu_lines: picks }
         : {}),
       ...(rowMode

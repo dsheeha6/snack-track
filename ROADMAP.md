@@ -415,6 +415,12 @@ target. Details under **Accuracy work** below.
       found eval answers taught in the prompt; the reworded prompt (v24) was
       approved by Danny and deployed 2026-09-25 (easy 9.7%, chains exact).
       Run the check before any prompt deploy.
+- [x] **Locked numbers for plain foods — live as parse-meal v31, 2026-11-08.**
+      64 USDA foods in `parse-meal/staples.ts`; the model picks a line and a count,
+      code multiplies, and only when `amount.ts` finds an amount in the sentence.
+      Standard (Danny): a stated amount lands within 20 calories every run;
+      `evals/meals_consistency.jsonl` measures it. Everyday calories 11.70% ->
+      10.34% live. Still open: carb error up about 1.4 points. See BUILD_LOG.
 - [ ] **Remaining error is portion, not food identity.** The worst easy-set
       meals (tortillas + beans, waffles, pancakes, "a big bowl of pasta")
       have the right food and the wrong amount. This is the next accuracy

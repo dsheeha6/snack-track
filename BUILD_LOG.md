@@ -5,6 +5,129 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-11-08 (v31) — foods with no stated amount never see the list
+
+`loadStaples` now drops a line unless `statesAmount` passes. Live as parse-meal v31.
+Repo changes not committed yet.
+
+- **Live, everyday 50, 5 runs (no-staples baseline from v30, that path unchanged):**
+  calories **11.70% -> 10.34%** (t=-2.9), protein 11.48 -> 9.98 (t=-4.2), fat 48.5 ->
+  42.4 (t=-2.4), carbs **14.78 -> 16.22 (still worse, t=2.7)**, within 15%: 35.2 -> 37.4
+  of 50, meals exact on every run 20 -> 33. Worst spread 170 -> 111. Run-to-run sd of
+  calorie error 0.98 -> 0.34.
+- **Copying is gone:** "a big bowl of pasta" 440 -> 620-650, "salmon, rice, and
+  broccoli" 492 -> 611 (truth 608), "oatmeal with peanutbutter" 262 -> 347 (truth 350).
+  Butter with no amount is mostly 34 (1 tsp); one run of three gave 102.
+- **Consistency:** the 13 stated-amount and handful sentences exact, 3 of 3.
+- **Other sets, one run:** chain items 0.0%, 11 of 11; packaged 1.4%, 15 of 16.
+- **Still open:** the carb loss; mixed-dish undercount on the hard set (locking doesn't
+  touch it); hard set not rerun live on this version.
+
+---
+
+## 2026-11-08 (v30) — stated-amount check live; the model still copies the list
+
+Danny approved; live as parse-meal v30 (`index.ts`, `staples.ts`, `amount.ts`). Repo
+changes not committed yet.
+
+- **Live, 5 runs a side, same deploy, `--no-staples` vs on, everyday 50:** calories
+  11.70% -> 10.48% (t=-1.9, suggestive only), protein 11.48 -> 9.50 (t=-4.7), fat
+  48.5 -> 37.2 (t=-3.7), carbs **14.78 -> 16.50 (worse, t=3.2)**, meals exact on every
+  run 20 -> 35 of 50. Worst spread 170 -> 305.
+- **Other sets, one run:** chain items 0.0%, 11 of 11; packaged 1.2%, 16 of 16.
+- **Consistency, 20 sentences x3:** all exact.
+- **The check works but didn't change the wrong numbers.** "a big bowl of pasta" is
+  still 440, "some walnuts" 185, the unstated butter 102, "salmon, rice, and broccoli"
+  492 (truth 608). They are no longer locks (confidence medium, so the app says
+  "estimated portion"), but the model's own estimate now copies the list it was shown.
+- **Next:** in `loadStaples`, only send a line when `statesAmount` passes, so an
+  unstated food never sees the list. Needs another deploy.
+
+---
+
+## 2026-11-08 (end of day) — stated-amount check written, deploy held for Danny's OK
+
+`parse-meal/amount.ts`: a lock is only used when the sentence states an amount of
+that food. 53 of 53 pass in `evals/variants/test_amount.mjs`, which runs the real
+file. `index.ts` is patched and `evals/run.py` has `--no-staples`, but the deploy was
+blocked pending Danny's explicit OK, so **live is still v29 without this check**.
+
+---
+
+## 2026-11-08 (latest) — locked numbers live as parse-meal v29
+
+Danny said deploy. v29 carries `index.ts` + `staples.ts` (deploy both from now on);
+verify_jwt unchanged. Repo changes not committed yet.
+
+- **Live, same sentence 3 times:** "3 eggs" 234/234/234, "2 pancakes with a tablespoon
+  of maple syrup" 224 x3, "1 cup greek yogurt with a cup of blueberries" 263 x3, "a
+  handful of cashews" 163 x3. Most locked rows got their food_id link; pancake and
+  white toast did not.
+- **Live, one run each, v28 -> v29:** chain items 0.0% -> 0.0% (11 of 11); packaged
+  calories 1.7% -> 1.9%, protein 8.9 -> 1.2; everyday calories **9.3% -> 10.1%**, carbs
+  **11.8 -> 17.1**, fat 39.4 -> 33.3, within 15%: 39 -> 37 of 50. One run sits inside
+  the noise (sd 1-2 points), so the local 11.26 -> 9.24 is not confirmed live yet, and
+  the carb loss is real in every measurement.
+- **Still open:** "a big bowl of pasta" locks at 2 cups (440) and "a slice of toast
+  with butter" locks 1 tbsp of butter nobody stated. Next: a code check that a lock
+  needs an amount in the sentence, then a 10-run live comparison.
+
+---
+
+## 2026-11-08 (later) — locked numbers for plain foods: built and tested locally
+
+Danny's standard: a stated amount should land within 10-20 calories every time.
+`parse-meal/staples.ts` holds 64 plain foods, each one USDA SR row times a household
+unit. They join the existing `menu` line path: the model picks a line and a count,
+code multiplies. Skipped when a chain matches; a pick more than 2x off the model's
+own estimate falls back to the estimate. `index.ts` is patched but uncommitted, and
+the deployed function is still v28.
+
+Tested locally (`evals/variants/ab_staples.py` mirrors the path; the function can't
+run on this machine, so the TS has only been syntax-checked). Sonnet 5, 10 runs.
+New instrument: `evals/meals_consistency.jsonl`, 20 sentences.
+
+- **Consistency:** 12 stated-amount sentences exact on every run (was 4 of 12; worst
+  spread 175 -> 0). 8 vague sentences exact (was 0; worst 134 -> 0).
+- **Accuracy, everyday 50:** calories **11.26% -> 9.24%** (t=-4.6), protein 10.21 ->
+  9.00, fat 49.3 -> 32.4, carbs **13.84 -> 15.78 (worse, t=4.5)**.
+- **Accuracy, hard 20:** calories flat (4.70 -> 4.71), carbs 6.79 -> 8.03 (worse), fat
+  4.85 -> 5.92.
+- **The "no amount" rule is only partly obeyed.** "some walnuts", "a bowl of oatmeal",
+  "a big bowl of pasta" (440, was 650-700) and "salmon, rice, and broccoli" (610 ->
+  492, truth 608) still lock, and a home stir fry locks some components (537 -> 497,
+  already under its band). Sentences that lock on some runs got wider: m45 492-932,
+  m29 440-748.
+- Input tokens +17% (2,418 -> 2,818 a parse). First wording leaked "half an avocado";
+  caught by the contamination check and reworded.
+
+---
+
+## 2026-11-08 — portion accuracy: mixed-dish rule tested, not shipped
+
+Danny picked portion accuracy as the next job. Nothing deployed.
+
+- **Hard set bias is still one-way:** 88 of 200 runs under the calorie band, 4 over.
+  The worst are mixed dishes (a home stir fry 537 against a 735-965 band).
+- **Prompt test** (`evals/variants/v29_home_dishes.ts`, 10 runs a side, local, Sonnet
+  5, leak check clean): a cooked dish is the sum of its components, cooking fat
+  included. Hard 20 **4.70% -> 3.50%** (t=-2.7), under-band runs 88 -> 75. Everyday 50
+  **11.26% -> 12.58%** (t=3.0), and that is almost all two meals: 2 pancakes 276 -> 374
+  (truth 232, the inflation v23 fixed) and a plate of chicken and rice 555 -> 630.
+  Without those two, 11.28% -> 11.47%. Not shippable as written.
+- **Everyday answer key is part of the error.** m15 keys 1 cup cooked pasta at 300
+  (USDA about 220); m11 and m13 assume low-fat dairy where the model assumes full-fat;
+  m45 alone is 16% of the set's total error. Not changed: truth edits need Danny's OK.
+- **Run-to-run spread, same sentence** (saved live runs, max minus min): chains 0 on
+  all 7 chain-tagged meals; packaged label lookup 12 of 16 exact, worst 10; stated
+  amounts median 8 but 5 of 18 over 20 (pancakes 128, yogurt 70, eggs on sourdough 49);
+  hard set median 78, worst 550. Generic foods are estimated fresh on every parse
+  (`resolve: "estimate"`), so the database only links them.
+- Only one correction exists in `personal_foods`, so real-use correction data is
+  not a signal yet.
+
+---
+
 ## 2026-11-07 (later) — chain rewrite: 18 of 57, looking in Chrome
 
 Danny OK'd checking the app-rendered sites in Chrome. Four more chains moved:
