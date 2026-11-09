@@ -91,6 +91,35 @@ GUIDES = {
         # Each section's first row comes glued to its heading ("BURGERS #1 Whataburger").
         "strip_to_heading": True,
     },
+    "qdoba": {
+        # Nutrition_11.3.26.pdf on assets.ctfassets.net, linked from qdoba.com/nutrition.
+        # Each row: name, allergen letters (or "-"), then the numbers.
+        "chain": "Qdoba",
+        "file": "qdoba_nutrition_*.pdf",
+        "url": "https://www.qdoba.com/nutrition",
+        "cols": ("serving_g", "calories", "cal_fat", "fat", "sat_fat", "trans_fat", "chol", "carbs",
+                 "fiber", "sugar", "protein", "sodium_mg", "potassium"),
+        "single_line": True,
+        "strip_name": re.compile(r"\**(?:\s+(?:-|(?!BBQ\b|XXX\b)[EMSWGFTNPD]{1,6},?\*?))+$"),
+        "skip_name": re.compile(r"refer to caloric range"),
+        "serving": re.compile(r"\s*\(([^()]*\b(?:oz|fl|tbsp|each|pc|piece)\b[^()]*)\)$", re.I),
+    },
+    "red-robin": {
+        # redrobin.com/nutrition-information links this PDF ("Live Date: 10/02/2023"),
+        # still the restaurant guide the page points to on 2026-11-08.
+        "chain": "Red Robin",
+        "file": "red-robin_nutrition_*.pdf",
+        "url": "https://www.redrobin.com/nutrition-information",
+        "cols": ("calories", "cal_fat", "fat", "sat_fat", "trans_fat", "chol", "sodium_mg", "carbs",
+                 "fiber", "sugar", "protein"),
+        "serving": re.compile(r"\s+(\d+(?:\.\d+)?\s*oz\.?)$", re.I),
+        "strip_to_heading": True,
+        # Page furniture that lands on the front of a page's first row.
+        "strip_name": re.compile(r"^(?:Nutritional information (?:is per serving|for sides provided separately)\.\s*"
+                                 r"|\(g\).*?\bcontinued\s+|Jump Starters \(Select Locations Only\)\s*"
+                                 r"|ENTR[ÉE]ES\s+|(?:Wings|Lemonade|Tea)\s+(?=[A-Z]))"),
+        "skip_name": re.compile(r"School Lunch Program"),
+    },
     "bojangles": {
         # A one-page wall sign, "BOJ-NutritionWallSign-11x17-Pepsi-2025", the
         # newest bojangles.com links to (checked 2026-10-30).
@@ -167,6 +196,8 @@ def fetch(slug):
             m = re.match(r"^((?:[A-Z][A-Z&'/,-]+\s+){1,6})(?=[A-Z][a-z0-9])", name)
             if m and len(m.group(1).split()) >= 2:
                 category, name = m.group(1).strip().title(), name[m.end():]
+            if g.get("strip_name"):
+                name = g["strip_name"].sub("", name).replace("√", "").strip()
             if g.get("skip") and g["skip"].search(name):
                 continue
             if skipping:

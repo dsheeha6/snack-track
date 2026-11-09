@@ -5,6 +5,36 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-11-08 — Qdoba and Sonic moved to official numbers (23 of 57)
+
+Qdoba: 149 rows, guide dated 11-03-2026. Sonic: 576 rows, Fall 2026 guide, sizes
+split out. Four live sentences exact, $0.062. Panera joins Subway and Zaxby's as a
+PDF that needs saving by hand. Jack in the Box's PDF is one poster page whose text
+comes out scrambled. No guide found at IHOP, Carl's Jr., Hardee's, Smoothie King,
+Potbelly, Texas Roadhouse or Cracker Barrel on a first look.
+
+---
+
+## 2026-11-08 — Domino's and Red Robin moved to official numbers (21 of 57)
+
+Domino's: 662 rows from its September 2025 PDF, 538/538 same-name rows agree on
+calories. Red Robin: 440 rows from its PDF (dated October 2023, still the one it
+links), 217/219 agree. Four live sentences exact, $0.066. Web searches found no
+guide for most others. Subway and Zaxby's publish PDFs that refuse scripts, so
+those two need the files saved by hand to `data/restaurants/raw/`.
+
+---
+
+## 2026-11-08 — Papa John's moved to official numbers (19 of 57)
+
+237 rows from papajohns.com's own tables, loaded to `restaurant_items`. Of 136
+pizzas also in the old data, 135 agree on every macro; the other was a Nutritionix
+typo. Four live sentences exact, $0.137 total. Drinks and per-slice topping add-ons
+(478 old rows) not loaded; the parser estimates those. Testing rule from Danny
+today: no more paid eval sweeps at this stage, he tests by using it.
+
+---
+
 ## 2026-11-08 (v31) — foods with no stated amount never see the list
 
 `loadStaples` now drops a line unless `statesAmount` passes. Live as parse-meal v31.

@@ -49,7 +49,7 @@ HTML, so they probably need a look in a browser.
 | taco-bell | Taco Bell | tacobell.com shows calories only; its own "nutrition calculator" link IS Nutritionix | blocked: needs a Nutritionix license, FatSecret, or a written request to Taco Bell |
 | wendys | Wendy's | wendys.com/nutrition-allergens links only to the menu pages; no guide found in Chrome 2026-11-07 | nutritionix |
 | burger-king | Burger King | bk.com is an app shell; menu needs a store selected; no public PDF found | todo: capture the app's menu API in the browser |
-| subway | Subway |  | nutritionix |
+| subway | Subway | US nutrition PDF linked from subway.com/en-us/menunutrition/nutrition: media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf. Scripts time out with 0 bytes (2026-11-08) | nutritionix: needs the PDF saved by hand to raw/ |
 | starbucks | Starbucks | starbucks.com/menu (product pages). The only PDF on its nutrition page is a modern-slavery statement; the menu comes from an unpublished JSON API, and calling it was refused by the session's safety check 2026-11-07 | nutritionix: Danny's call (browser look, or the API with his OK) |
 | dunkin | Dunkin' | Nutrition Guide PDF, dunkindonuts.com (updated 2026-08-19) | **official** 2026-09-28: 974 rows; 748 exact-name matches, 9 differ (guide newer; Nutritionix had S/M macchiato swapped) |
 | panda-express | Panda Express | HTML table at pandaexpress.com/nutritioninformation (scripts get 403; read in Chrome, saved to raw/panda-express_nutrition_2026-11-07.txt with the page's checksum) | **official** 2026-11-07: 131 rows; 51/80 matched agree; the rest are recipe/portion changes (Orange Chicken 510 -> 560, Teriyaki now Grilled Teriyaki 340 -> 280) and Nutritionix's whole-meal cub rows. The 140-240 crafted-drink range is not loaded |
@@ -60,9 +60,9 @@ HTML, so they probably need a look in a browser.
 | kfc | KFC | kfc.com/full-nutrition-guide embeds Nutritionix (checked in Chrome 2026-11-07) | blocked: needs a license, like Taco Bell |
 | raising-canes | Raising Cane's | homepage links only an allergen page (Chrome 2026-11-07) | nutritionix |
 | wingstop | Wingstop | Nutritional Guide PDF on s3.amazonaws.com/wingstop.com (created 2025-04-11), linked from wingstop.com/nutrition | **official** 2026-11-07: 97 rows, per piece per flavor (sauce included, so no wing trap); 47/47 flavor rows agree exactly. Old Bay (an LTO) isn't in the guide |
-| zaxbys | Zaxby's |  | nutritionix |
+| zaxbys | Zaxby's | Nutrition & Allergen Guide PDFs at zaxbys.com/uploads/ZAX_NAI_Guide_Digital_*.pdf; scripts get 403 (2026-11-08), several versions exist so check the footer date | nutritionix: needs the PDF saved by hand to raw/ |
 | bojangles | Bojangles | Nutrition wall-sign PDF (2025), bojangles.com | **official** 2026-10-30: 148 rows; 139/141 matched agree. The guide lists Garden Salad twice (170 and 260); the first is kept. Still the newest file the site links |
-| sonic | Sonic |  | nutritionix |
+| sonic | Sonic | Fall 2026 Nutritional Information PDF (NUTBRO_NOVEMBER on assets.ctfassets.net), linked from sonicdrivein.com/nutrition-allergen; the path changes each edition | **official** 2026-11-08: 576 rows with sizes split out (wacky pack, small, medium, large, RT 44); old rows used oz sizes |
 | arbys | Arby's | Nutritional & Allergen PDF, arbys.com/nutrition (Sept 2026) | **official** 2026-09-28: 123 rows; 94/101 matched agree, rest are Nutritionix's retired sizes/items |
 | jack-in-the-box | Jack in the Box |  | nutritionix |
 | culvers | Culver's | its Nutrition & Allergen Guide is an embedded Nutritionix widget (r.nutritionix.com/culvers) | blocked: needs a license |
@@ -71,8 +71,8 @@ HTML, so they probably need a look in a browser.
 | hardees | Hardee's |  | nutritionix |
 | del-taco | Del Taco | Nutritional List PDF, deltaco.com/files/pdf/2026/nutritional-09-2026.pdf (September 2026; the path carries the date, so read deltaco.com/nutrition.html for the next one) | **official** 2026-11-02: 166 rows (Nutritionix had 101); 47/59 matched agree, others look like recipe changes (Bean & Cheese Red 460 -> 520). Meal tables are ranges and are not loaded |
 | el-pollo-loco | El Pollo Loco | Nutrition Guide PDF, elpolloloco.com (May 2026) | **official** 2026-09-28: 118 rows; drinks are the guide's no-ice figures (size says "(no ice)"); Nutritionix's were ~half |
-| qdoba | Qdoba |  | nutritionix |
-| panera-bread | Panera Bread |  | nutritionix |
+| qdoba | Qdoba | Nutrition_11.3.26.pdf (assets.ctfassets.net), linked from qdoba.com/nutrition; the file name carries the date, so read that page for the next one | **official** 2026-11-08: 149 rows, current to 11-03-2026; recipe changes vs old rows (Double Protein Bowl steak 850 -> 1030). Scripts get 403 on the site but the PDF host is open |
+| panera-bread | Panera Bread | US nutrition guide, panerabread.com/content/dam/panerabread/documents/c10-26-nutrition-guide.pdf, linked from its allergen-and-nutrition page; scripts get 403 (2026-11-08) | nutritionix: needs the PDF saved by hand to raw/ |
 | jimmy-johns | Jimmy John's | links restaurant.nutritionix.com/jimmy-johns | blocked: needs a license |
 | firehouse-subs | Firehouse Subs | same platform as BK (RBI) | nutritionix |
 | potbelly | Potbelly |  | nutritionix |
@@ -80,8 +80,8 @@ HTML, so they probably need a look in a browser.
 | jasons-deli | Jason's Deli | nutrition calculator is a third-party widget (jasons-deli.widget.eagle.bigzpoon.com) | nutritionix |
 | noodles-company | Noodles & Company |  | nutritionix |
 | pizza-hut | Pizza Hut |  | nutritionix |
-| dominos | Domino's |  | nutritionix |
-| papa-johns | Papa John's | 70 HTML tables at papajohns.com/company/nutritional-details/index.html, rendered client-side (a script gets an empty page). Pizzas are table pairs: servings, then nutrition per crust x size | todo: read in Chrome like Panda |
+| dominos | Domino's | Nutrition Guide PDF, cache.dominos.com/olo/6_164_0/assets/build/market/US/_en/pdf/DominosNutritionGuide.pdf (September 2025; the path carries a build number, so search for the newest) | **official** 2026-11-08: 662 rows; 538/538 same-name rows agree on calories. Cheese is listed twice per pizza (cheese-only, then with toppings). Sandwiches are now labelled 1/2 sandwich, as the guide prints them |
+| papa-johns | Papa John's | HTML tables at papajohns.com/company/nutritional-details/ (index, papadias, sandwiches, wings, sides, desserts, dipping-sauces), rendered client-side; read in Chrome, saved to raw/papa-johns_nutrition_2026-11-08.txt | **official** 2026-11-08: 237 rows; 135/136 matched pizzas agree on every macro, and the one gap was Nutritionix's typo (Extra Cheesy Alfredo thin 130, really 260). Drinks and per-slice topping add-ons not loaded, 478 old rows; the parser estimates those |
 | mod-pizza | MOD Pizza | modpizza.com/nutrition (updated August 2026) lists calories only, no macros | can't use: rows need protein/carbs/fat |
 | blaze-pizza | Blaze Pizza | links nutritionix.com/blaze-pizza calculator | blocked: needs a license |
 | dairy-queen | Dairy Queen |  | nutritionix |
@@ -94,7 +94,7 @@ HTML, so they probably need a look in a browser.
 | chilis | Chili's | chilis.com/nutrition links restaurant.nutritionix.com/chilis | blocked: needs a license |
 | cheesecake-factory | The Cheesecake Factory | Nutrition PDF served at thecheesecakefactory.com/nutrition (2026) | **official** 2026-11-07: 612 rows; 513/541 matched agree. The old "big gaps" were our parse, not the guide: LUNCH sections reuse dinner names (meatloaf 1,400 lunch / 1,930 dinner) and the fries under the burgers are the 530 kcal burger side, not the 1,060 side order. Now sized "lunch portion", "gluten free", "with a burger". State-only pours (HI/PR/UT/NC) and the Hawaii-only section are skipped || texas-roadhouse | Texas Roadhouse |  | nutritionix |
 | outback-steakhouse | Outback Steakhouse | Full nutrition PDF, outback.com (2026) | **official** 2026-09-28: 487 rows; 186/262 exact matches agree, the rest look like recipe changes (guide is current) |
-| red-robin | Red Robin |  | nutritionix |
+| red-robin | Red Robin | Nutritional Guide PDF linked from redrobin.com/nutrition-information ("Live Date: 10/02/2023", still the one linked 2026-11-08) | **official** 2026-11-08: 440 rows; 217/219 same-name rows agree. Sides and burgers are separate (the guide says so) |
 | buffalo-wild-wings | Buffalo Wild Wings | Nutrition Guide PDF 08-18 to 11-17-2026, buffalowildwings.com | **official** 2026-10-30: 1,050 rows (Nutritionix had 313); wings x sauce written as combined dishes per count. 86/97 exact names agree. **Guide expires 11-17-2026: re-download then** |
 | ihop | IHOP |  | nutritionix |
 | dennys | Denny's | Core + LTO nutrition PDFs, dennys.com (May 2026) | **official** 2026-09-28: 223 rows; 41/43 exact-name matches agree |

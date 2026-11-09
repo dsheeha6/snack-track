@@ -725,6 +725,8 @@ leaves that account, and a near-duplicate merges instead of creating a row.
 - [ ] Habit model: rolling median log time per meal slot
 - [ ] Local notifications with quiet hours, cancelled on log
 - [ ] The dinner nudge carries suggestions
+- [ ] Fitness connectors, long term (Danny, 2026-11-08): Apple Health, Google
+      Health Connect (Google Fit's replacement), Strava, Garmin
 
 **Done when:** the app reminds Danny at the times he actually eats, and stops when
 he's already logged.
