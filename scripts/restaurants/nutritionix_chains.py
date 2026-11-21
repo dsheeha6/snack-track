@@ -54,7 +54,8 @@ CHAINS = {
 REPLACED = {"arbys", "dunkin", "el-pollo-loco", "pf-changs", "dennys", "outback-steakhouse",
             "five-guys", "shake-shack", "del-taco", "bojangles", "olive-garden",
             "buffalo-wild-wings", "tropical-smoothie-cafe", "cheesecake-factory", "popeyes",
-            "wingstop", "whataburger", "panda-express", "papa-johns", "dominos", "red-robin", "qdoba", "sonic"}
+            "wingstop", "whataburger", "panda-express", "papa-johns", "dominos", "red-robin", "qdoba", "sonic",
+            "subway", "panera-bread", "zaxbys", "dairy-queen", "in-n-out-burger", "jack-in-the-box"}
 
 
 def main():

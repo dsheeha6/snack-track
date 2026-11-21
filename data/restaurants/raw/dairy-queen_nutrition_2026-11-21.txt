@@ -1,0 +1,807 @@
+# Dairy Queen nutrition tables, captured 2026-11-21T21:15:07.406Z from dairyqueen.com/en-us/nutrition/food-treats/, /en-us/nutrition/treats/, /en-us/nutrition/breakfast/. Lines: page|section|cells. "#H" lines are each table's header row.
+#H|/en-us/nutrition/food-treats/|Limited Time|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens|
+/en-us/nutrition/food-treats/|Limited Time|Flamethrower Chicken Sandwich|530|0|23|4|0|40|1060|63|3|8|18|E/Ss/W|
+/en-us/nutrition/food-treats/|Limited Time|Flamethrower Chicken Strip Basket - 4 pc|1020|0|48|8|0|60|2120|111|7|3|35|E/Ss/W|
+/en-us/nutrition/food-treats/|Limited Time|Flamethrower Chicken Strip Basket - 6 pc|1300|0|61|11|0|85|2750|139|9|5|48|E/Ss/W|
+#H|/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|BBQ Smokehouse Cheddar Signature Stackburger™ - Double|760|390|43|18|2|120|1880|55|2|15|38|M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|BBQ Smokehouse Cheddar Signature Stackburger™ - Triple|960|530|59|26|2.5|170|2280|56|2|16|49|M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Backyard Bacon Ranch Burger - Double|820|460|51|19|2|130|1900|53|2|15|38|E\M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Backyard Bacon Ranch Burger - Triple|1020|600|67|27|2.5|180|2310|54|2|15|50|E\M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Bacon Two Cheese Deluxe Burger - Double|720|420|47|19|2|130|1890|39|2|9|37|E\M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Bacon Two Cheese Deluxe Burger - Triple|920|560|63|26|2.5|180|2300|40|2|9|49|E\M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|FlameThrower Burger - Double|720|440|49|19|2|125|1430|37|2|7|34|E\M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|FlameThrower Burger - Triple|910|580|65|27|2.5|170|1820|38|2|7|46|E\M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Hamburger|320|120|13|5|0.5|35|870|36|1|7|15|SS\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Hamburger - Double|460|220|25|10|1.5|70|1030|36|1|7|24|SS\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Hamburger - Triple|610|330|37|15|2|110|1190|36|1|7|33|SS\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Original Cheeseburger - Double|570|300|34|15|1.5|100|1530|38|1|8|29|M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Original Cheeseburger - Single|370|160|18|8|1|50|1120|37|1|8|17|M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Original Cheeseburger -Triple|760|450|50|23|2.5|150|1940|39|1|9|40|M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Two Cheese Deluxe Burger - Double|620|350|39|16|2|105|1510|39|2|9|29|E\M\SS\S\W
+/en-us/nutrition/food-treats/|Signature Stackburgers (precooked weight)|Two Cheese Deluxe Burger - Triple|820|500|55|24|2.5|155|1930|40|2|9|41|E\M\SS\S\W
+#H|/en-us/nutrition/food-treats/|Chicken & Salads|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Chicken & Salads|Chicken Strip Basket - 4 pc|1020|430|48|8|0|60|2120|111|6|3|35|M\SS\S\W
+/en-us/nutrition/food-treats/|Chicken & Salads|Chicken Strip Basket - 6 pc|1300|550|61|11|0|85|2750|139|8|5|48|M\SS\S\W
+/en-us/nutrition/food-treats/|Chicken & Salads|Chicken Strips - 3 pc|430|180|20|3.5|0|45|950|41|2|2|19|S\W
+/en-us/nutrition/food-treats/|Chicken & Salads|Original Chicken Strip Sandwich|550|240|26|4.5|0|40|990|62|3|6|18|E\SS\S\W
+/en-us/nutrition/food-treats/|Chicken & Salads|Sauced & Tossed Honey BBQ Chicken Strip Basket - 4 Piece|1140|430|48|8|0|60|2640|142|7|32|35|M\SS\S\W
+/en-us/nutrition/food-treats/|Chicken & Salads|Sauced & Tossed Honey BBQ Chicken Strip Basket - 6 Piece|1480|550|61|11|0|85|3570|186|9|48|49|M\SS\S\W
+/en-us/nutrition/food-treats/|Chicken & Salads|Parmesan Garlic Sauced & Tossed Chicken Strip Basket - 4 Piece|1220|600|66|12|80|3130|117|7|6|37|37|E\M\SS\S\W
+/en-us/nutrition/food-treats/|Chicken & Salads|Parmesan Garlic Sauced & Tossed Chicken Strip Basket - 6 Piece|1630|830|92|17|0.5|120|4290|148|8|8|51|E\M\SS\S\W
+/en-us/nutrition/food-treats/|Chicken & Salads|Side Salad|20|0|0|0|0|0|10|4|1|3|1|
+/en-us/nutrition/food-treats/|Chicken & Salads|Spicy Chicken Strip Sandwich|530|200|23|4|0|40|1060|63|3|8|18|E\SS\S\W
+#H|/en-us/nutrition/food-treats/|Hot Dogs|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Hot Dogs|Cheese Dog|390|220|24|10|1|50|1000|27|1|3|16|M\SS\W
+/en-us/nutrition/food-treats/|Hot Dogs|Chili Cheese Dog|420|240|26|11|1|55|1070|28|1|4|18|M\SS\S\W
+/en-us/nutrition/food-treats/|Hot Dogs|Chili Cheese Dogs (2)|850|470|53|22|2.5|110|2140|56|2|7|36|M\SS\S\W
+/en-us/nutrition/food-treats/|Hot Dogs|Chili Dog|390|210|23|9|1|45|1060|29|1|4|16|SS\S\W
+/en-us/nutrition/food-treats/|Hot Dogs|Classic Dog|330|170|19|8|1|35|820|25|1|3|12|SS\W
+/en-us/nutrition/food-treats/|Hot Dogs|Hot Dog|330|170|19|8|1|35|820|25|1|3|12|SS\W
+#H|/en-us/nutrition/food-treats/|Kids' Meals|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Kids' Meals|Applesauce|45|0|0|0|0|0|0|11|2|7|0|
+/en-us/nutrition/food-treats/|Kids' Meals|Banana|110|5|0|0|0|0|0|27|3|14|1|
+/en-us/nutrition/food-treats/|Kids' Meals|Chicken Strips - 2 pc|280|120|13|2.5|0|30|640|28|1|1|13|S\W
+/en-us/nutrition/food-treats/|Kids' Meals|Fries, Kids'|170|70|8|1|0|0|370|23|2|0|3|
+/en-us/nutrition/food-treats/|Kids' Meals|Hamburger|320|120|13|5|0.5|35|870|36|1|7|15|SS\W
+/en-us/nutrition/food-treats/|Kids' Meals|Hot Dog|330|170|19|8|1|35|820|25|1|3|12|SS\W
+/en-us/nutrition/food-treats/|Kids' Meals|Milk|110|25|2.5|1.5|0|10|130|12|0|12|8|M
+#H|/en-us/nutrition/food-treats/|Snacks and Sides|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Snacks and Sides|Cheese Curds - Large|1000|600|67|38|0.5|165|1960|52|0|3|49|E\M\S\W
+/en-us/nutrition/food-treats/|Snacks and Sides|Cheese Curds - Regular|500|300|34|19|0|85|990|26|0|1|24|E\M\S\W
+/en-us/nutrition/food-treats/|Snacks and Sides|Doritos® Nacho Cheese Tortilla Chips|240|130|14|2|0|0|360|28|2|0|3|M
+/en-us/nutrition/food-treats/|Snacks and Sides|Fries, Large|450|190|21|3|0|0|950|59|4|0|8|
+/en-us/nutrition/food-treats/|Snacks and Sides|Fries, Regular|280|110|13|2|0|0|590|36|3|0|5|
+/en-us/nutrition/food-treats/|Snacks and Sides|Fry-Rings - A la Carte|400|160|18|2.5|0|0|890|53|3|2|7|M\W
+/en-us/nutrition/food-treats/|Snacks and Sides|Lay’s® BBQ Potato Chips|230|140|15|2|0|0|230|23|2|3|3|
+/en-us/nutrition/food-treats/|Snacks and Sides|Lay’s® Potato Chips - Original|240|140|16|2|0|0|250|23|2|1|3|
+/en-us/nutrition/food-treats/|Snacks and Sides|Onion Rings, Large|450|180|20|3|0|0|1050|60|3|4|7|M\W
+/en-us/nutrition/food-treats/|Snacks and Sides|Onion Rings, Regular|290|120|13|2|0|0|680|39|2|3|5|M\W
+/en-us/nutrition/food-treats/|Snacks and Sides|Oven Baked Lay’s® Original Potato Crisps|130|20|2|0|0|0|150|26|2|2|2|S
+/en-us/nutrition/food-treats/|Snacks and Sides|Soft Pretzel Sticks with Zesty Queso|340|90|10|3.5|0|5|2130|53|2|7|10|M\W
+#H|/en-us/nutrition/food-treats/|Dressing, Sauces, and Dips|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Dressing, Sauces, and Dips|BBQ Dipping Sauce Cup|90|0|0|0|0|0|430|21|1|16|1|
+/en-us/nutrition/food-treats/|Dressing, Sauces, and Dips|Country Gravy Dipping Sauce|70|40|4.5|1.5|0|0|360|6|0|1|0|M\S\W
+/en-us/nutrition/food-treats/|Dressing, Sauces, and Dips|Honey Mustard Dipping Sauce Cup|240|180|20|3|0|15|450|15|0|14|1|E
+/en-us/nutrition/food-treats/|Dressing, Sauces, and Dips|House Made Hidden Valley Ranch Dipping Sauce Cup|220|200|22|4|0|20|370|3|0|2|1|E\M\S
+/en-us/nutrition/food-treats/|Dressing, Sauces, and Dips|Kraft Fat Free Italian Dressing|25|0|0|||0|380|4||3|0|M
+/en-us/nutrition/food-treats/|Dressing, Sauces, and Dips|Kraft Honey Mustard Dressing|130|80|9|1.5|0|10|330|12|0||0|E
+/en-us/nutrition/food-treats/|Dressing, Sauces, and Dips|Marzetti Light Italian Dressing|15|10|1|0|0|0|730|2|0|2|0|
+/en-us/nutrition/food-treats/|Dressing, Sauces, and Dips|Wild Buffalo Dipping Sauce Cup|90|90|10|1|0|0|1000|1|0|0|0|
+/en-us/nutrition/food-treats/|Dressing, Sauces, and Dips|Zesty Queso Dipping Sauce|130|90|11|4|0|15|710|6|0|0|3|M
+#H|/en-us/nutrition/food-treats/|Local Favorites|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Local Favorites|BBQ Sandwich|280|60|7|2.5|0|25|750|39|2|12|14|W
+/en-us/nutrition/food-treats/|Local Favorites|Chili Cheese Fries|990|470|52|14|1|50|2280|107|9|4|25|M\S
+/en-us/nutrition/food-treats/|Local Favorites|Corn Dog|240|120|13|3|0|25|390|25|2|7|6|E\M\S\W
+/en-us/nutrition/food-treats/|Local Favorites|Mega Chili Cheese Dog|760|440|49|20|2|100|1910|49|2|6|32|M\S\W
+/en-us/nutrition/food-treats/|Local Favorites|Pork Tenderloin Sandwich|600|310|34|7|0|45|990|52|3|7|21|E\M\S\W
+/en-us/nutrition/food-treats/|Local Favorites|Steakfinger Basket|940|460|51|13|0.5|50|2120|97|5|3|23|E\M\S\W
+/en-us/nutrition/food-treats/|Local Favorites|Wild Alaskan Fish Sandwich|420|140|16|3|0|30|960|50|1|7|17|E\F\W
+#H|/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Large|1060|330|37|22|1|85|480|155|2|119|27|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Medium|800|250|28|17|1|65|360|118|2|91|20|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Mini|350|110|12|7|0|30|150|52|1|41|9|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Small|590|190|21|12|0.5|50|270|87|1|68|15|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Large|1330|540|60|33|1.5|85|620|184|7|142|26|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Medium|980|390|43|25|1|70|460|137|5|106|20|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Mini|420|160|18|10|0|30|190|58|2|46|9|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Small|740|290|33|18|1|50|340|103|4|81|15|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Large|1370|490|54|33|1.5|80|740|201|3|151|23|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Medium|1030|360|40|24|1|60|550|151|2|113|18|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Mini|410|140|16|9|0|30|210|60|1|46|8|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Small|710|250|27|16|0.5|45|380|104|1|78|13|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Large|1190|440|49|32|1.5|90|590|168|2|148|23|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Medium|880|330|37|24|1|70|430|124|1|110|17|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Mini|360|130|14|9|0|30|170|52|0|45|8|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Small|640|230|26|16|1|55|310|91|1|79|13|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard - Large|1160|340|38|24|1|85|380|183|3|159|23|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard - Medium|880|260|29|18|1|65|290|135|2|117|18|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard - Small|660|190|21|13|0.5|50|220|103|1|89|14|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard -Mini|370|110|12|8|0|30|125|58|1|50|8|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Large|1050|350|39|20|1.5|80|500|156|1|121|22|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Medium|820|270|30|16|1|65|390|121|1|94|17|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Mini|330|100|12|6|0|30|150|48|0|39|7|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Small|600|200|22|12|1|50|280|89|1|70|13|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Large|1080|400|45|23|1.5|85|550|148|3|128|28|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Medium|820|300|34|17|1|65|410|113|2|97|21|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Mini|360|130|14|7|0|30|170|50|1|43|9|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Small|610|220|24|13|1|50|300|84|1|72|16|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Large|1320|540|60|28|2|135|690|171|2|135|25|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Medium|1040|410|46|21|1.5|105|530|140|2|112|19|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Mini|450|160|18|8|0.5|40|220|65|1|53|8|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Small|750|290|32|15|1|75|380|102|2|82|14|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Large|1340|540|60|36|1|80|620|186|8|148|25|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Medium|1040|410|45|29|1|65|480|146|5|117|19|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Mini|480|190|21|13|0|30|220|68|2|55|9|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Small|770|300|34|20|0.5|45|350|107|4|86|14|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Large|1060|320|36|20|1|80|450|162|2|138|24|E\M\P\S\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Medium|800|250|28|15|1|65|340|120|1|102|19|E\M\P\S\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Mini|350|100|12|7|0|30|150|53|0|45|8|E\M\P\S\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Small|610|180|20|11|0.5|50|260|92|1|78|14|E\M\P\S\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Large|1370|640|71|41|1.5|85|510|165|4|132|24|M\S\T
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Medium|1020|470|52|29|1|65|390|123|3|99|18|M\S\T
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Mini|430|200|22|14|0|30|160|51|1|42|8|M\S\T
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Small|680|300|34|18|0.5|50|270|84|2|68|14|M\S\T
+#H|/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Banana Shake - Large|750|240|27|19|1.5|75|310|109|2|88|21|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Banana Shake - Medium|590|200|22|16|1|55|240|83|1|68|16|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Banana Shake - Small|470|170|19|13|1|45|190|64|1|53|13|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Caramel Shake - Large|980|280|31|21|1.5|85|450|154|0|124|22|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Caramel Shake - Medium|750|220|25|17|1.5|65|330|115|0|93|17|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Caramel Shake - Small|550|180|20|14|1|50|240|79|0|65|13|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Chocolate Shake - Large|920|250|28|19|1.5|75|390|147|2|128|21|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Chocolate Shake - Medium|710|210|23|16|1|60|290|110|1|96|16|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Chocolate Shake - Small|530|170|19|14|1|45|220|77|1|67|13|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Hot Fudge Shake - Large|990|340|38|29|1.5|75|440|140|1|112|23|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Hot Fudge Shake - Medium|750|270|30|23|1.5|60|330|105|1|85|17|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Hot Fudge Shake - Small|550|200|22|17|1|45|240|75|0|61|13|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Make It A Malt Adds - Large|110|10|1|1|0|5|105|23|1|16|2|M\W
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Make It A Malt Adds - Medium|80|10|1|0.5|0|5|80|18|1|12|1|M\W
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Make It A Malt Adds - Small|60|5|0.5|0|0|0|50|12|0|8|1|M\W
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Peanut Butter Shake - Large|1250|650|72|26|1.5|75|830|119|4|89|30|M\P\S\(T)
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Peanut Butter Shake - Medium|930|480|53|20|1|60|590|91|3|69|22|M\P\S\(T)
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Peanut Butter Shake - Small|640|310|34|16|1|45|370|67|1|54|16|M\P\S\(T)
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Strawberry Shake - Large|800|250|27|19|1.5|75|340|120|1|105|21|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Strawberry Shake - Medium|630|200|23|16|1|60|260|92|1|80|16|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Strawberry Shake - Small|490|170|19|14|1|45|200|68|0|59|13|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Vanilla Shake - Large|860|260|29|20|1.5|80|340|127|0|112|22|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Vanilla Shake - Medium|660|210|23|16|1|60|260|97|0|85|16|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Vanilla Shake - Small|520|170|19|14|1|50|200|73|0|65|13|M\S
+#H|/en-us/nutrition/food-treats/|MooLatté® Frozen Beverages (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|MooLatté® Frozen Beverages (See table footer for legend)|Caramel MooLatte - Large|780|190|21|15|1|50|320|135|0|113|13|M\S
+/en-us/nutrition/food-treats/|MooLatté® Frozen Beverages (See table footer for legend)|Caramel MooLatte - Medium|620|160|18|13|1|40|240|103|0|87|10|M\S
+/en-us/nutrition/food-treats/|MooLatté® Frozen Beverages (See table footer for legend)|Caramel MooLatte - Small|490|140|15|11|1|30|190|81|0|69|8|M\S
+/en-us/nutrition/food-treats/|MooLatté® Frozen Beverages (See table footer for legend)|Mocha MooLatte - Large|780|260|29|16|1|50|310|121|2|106|14|M\S
+/en-us/nutrition/food-treats/|MooLatté® Frozen Beverages (See table footer for legend)|Mocha MooLatte - Medium|620|210|23|14|1|40|240|94|2|82|11|M\S
+/en-us/nutrition/food-treats/|MooLatté® Frozen Beverages (See table footer for legend)|Mocha MooLatte - Small|500|160|18|12|1|30|180|76|1|67|9|M\S
+/en-us/nutrition/food-treats/|MooLatté® Frozen Beverages (See table footer for legend)|Vanilla MooLatte - Large|700|170|19|14|1|45|240|121|0|109|12|M\S
+/en-us/nutrition/food-treats/|MooLatté® Frozen Beverages (See table footer for legend)|Vanilla MooLatte - Medium|560|150|17|12|1|35|190|93|0|84|9|M\S
+/en-us/nutrition/food-treats/|MooLatté® Frozen Beverages (See table footer for legend)|Vanilla MooLatte - Small|450|130|14|11|1|30|150|74|0|67|7|M\S
+#H|/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Extra Large|890|200|22|14|1|75|300|158|0|138|18|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Large|640|140|15|10|1|50|210|115|0|101|12|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Medium|490|110|12|8|0.5|40|170|86|0|75|10|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Small|390|90|10|6|0|30|130|69|0|60|8|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Extra Large|550|5|0|0|0|0|80|138|0|133|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Large|390|0|0|0|0|0|60|99|0|95|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Medium|290|0|0|0|0|0|45|74|0|71|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Small|230|0|0|0|0|0|35|57|0|55|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Freeze - Large|590|140|15|10|1|50|210|102|0|90|12|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Freeze - Medium|450|110|12|8|0.5|40|160|77|0|68|10|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Freeze - Small|360|90|10|6|0|30|130|62|0|55|8|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Slush - Large|340|0|0|0|0|0|55|86|0|85|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Slush - Medium|260|0|0|0|0|0|40|65|0|64|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Slush - Small|200|0|0|0|0|0|35|50|0|50|0|
+#H|/en-us/nutrition/food-treats/|Curl on Top Treats (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Curl on Top Treats (See table footer for legend)|Banana Split|520|120|14|9|0.5|30|150|94|4|74|9|M\S
+/en-us/nutrition/food-treats/|Curl on Top Treats (See table footer for legend)|Brownie and OREO® Cupfection|720|200|23|9|0.5|55|330|122|2|96|10|E\M\S\W
+/en-us/nutrition/food-treats/|Curl on Top Treats (See table footer for legend)|Peanut Buster Parfait|710|270|31|18|0.5|35|340|95|3|68|17|M\P\S
+#H|/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Add DQ Sprinkles|35|10|1.5|1|0|0|0|6|0|3|0|S
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Caramel Sundae - Large|600|140|16|10|1|55|260|102|0|81|12|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Caramel Sundae - Medium|430|100|11|7|0.5|35|190|73|0|58|9|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Caramel Sundae - Small|300|70|8|5|0|25|130|50|0|40|6|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Cherry Sundae - Large|510|120|14|9|0.5|45|200|86|1|73|12|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Cherry Sundae - Medium|360|90|9|6|0|30|135|61|0|52|8|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Cherry Sundae - Small|250|60|7|4.5|0|25|95|42|0|36|6|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Chocolate Sundae - Large|560|130|14|9|0.5|45|220|97|1|84|12|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Chocolate Sundae - Medium|400|90|10|6|0|30|160|70|1|60|8|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Chocolate Sundae - Small|270|60|7|4.5|0|25|110|48|1|41|6|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Hot Fudge Sundae - Large|610|190|21|16|1|50|260|93|1|73|13|M\S
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Hot Fudge Sundae - Medium|430|130|15|11|0.5|35|190|66|1|52|9|M\S
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Hot Fudge Sundae - Small|300|90|10|8|0|25|125|46|0|36|6|M\S
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Peanut Butter Sundae - Large|780|400|44|13|0.5|45|520|79|3|58|18|M\P\(T)
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Peanut Butter Sundae - Medium|560|290|32|10|0|30|380|56|2|40|13|M\P\(T)
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Peanut Butter Sundae - Small|380|190|22|7|0|25|260|39|1|28|9|M\P\(T)
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Pineapple Sundae - Large|480|120|14|9|0.5|45|170|77|1|67|12|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Pineapple Sundae - Medium|330|90|10|6|0|30|120|54|1|47|8|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Pineapple Sundae - Small|230|60|7|4.5|0|25|85|38|0|33|6|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Strawberry Sundae - Large|490|120|14|9|0.5|45|190|80|1|69|12|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Strawberry Sundae - Medium|340|90|10|6|0|30|135|56|1|49|8|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Strawberry Sundae - Small|240|60|7|4.5|0|25|95|39|0|34|6|M
+#H|/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Chocolate Cone - Kids'|160|45|5|3|0|15|60|25|0|17|4|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Chocolate Cone - Large|480|130|15|9|0.5|45|190|73|0|50|12|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Chocolate Cone - Medium|340|90|10|6|0|30|130|52|0|35|8|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Chocolate Cone - Small|240|70|7|4.5|0|25|90|36|0|25|6|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Kids'|210|80|9|7|0|15|65|28|0|20|4|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Large|550|200|22|16|0.5|45|190|76|0|57|12|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Medium|460|200|22|18|0|30|140|58|0|44|8|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Small|320|140|15|12|0|25|95|40|0|31|6|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Kids'|200|80|9|7|0|15|65|28|0|20|4|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Large|640|270|30|23|0.5|45|200|81|1|60|13|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Medium|460|190|22|17|0|30|140|58|1|43|9|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Small|320|130|15|12|0|25|95|40|1|30|6|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Vanilla Cone - Kids'|160|40|4.5|3|0|15|65|25|0|18|4|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Vanilla Cone - Large|450|120|14|9|0.5|45|180|71|0|52|12|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Vanilla Cone - Medium|320|90|10|6|0|30|130|50|0|36|8|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Vanilla Cone - Small|220|60|7|4.5|0|25|90|34|0|26|6|M\W
+#H|/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO23 - Sheet Cake Multi Color Icing Quins and Streamers - RTD|8850|3190|354|265|6|625|4870|1311|49|969|173|M\S\W
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO23 - Sheet Cake Multi Color Icing Quins and Streamers - Store Made|8480|3050|339|256|8|495|3820|1206|23|930|154|M\S\W
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO5a - 10" Dots Blue Orange Yellow Green Icing - RTD|5840|2120|236|178|4.5|460|3150|885|30|646|120|M\S\W
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO5a - 10" Dots Blue Orange Yellow Green Icing - Store Made|5570|2010|223|169|6|365|2410|812|12|618|106|M\S\W
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO5a - 8" Dots Blue Orange Yellow Green Icing - RTD|3920|1450|161|123|3|300|2090|595|20|431|78|M\S\W
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO5a - 8" Dots Blue Orange Yellow Green Icing - Store Made|3760|1380|153|118|4|240|1610|549|8|415|70|M\S\W
+#H|/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|Buster Bar- 6 Pack - Manufactured|2850|1600|177|107|1|95|1090|274|18|223|61|M\P\S
+/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|Buster Bar- 6 Pack - Store Made|2650|1450|161|95|1.5|90|1160|255|18|201|63|M\P\S
+/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|Dilly Bar- 6 Pack - Manufactured|1340|670|74|61|1|85|340|153|4|127|20|M\S
+/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|Dilly Bar- 6 Pack - Store Made|1210|640|71|59|1|75|300|128|3|108|19|M\S\W
+/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|DQ Sandwich - 6 Pack|1100|280|31|18|1|65|780|182|3|104|23|M\S\W
+#H|/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - Large|420|0|0|0|0|0|180|96|1|92|8|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - Medium|330|0|0|0|0|0|135|77|1|74|6|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - Small|250|0|0|0|0|0|90|59|1|56|4|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - XLarge|590|5|0|0|0|0|230|136|1|130|10|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - Large|440|5|0|0|0|0|190|103|3|93|8|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - Medium|350|5|0|0|0|0|140|83|3|75|6|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - Small|260|0|0|0|0|0|100|62|2|56|4|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - XLarge|620|5|0.5|0|0|0|240|144|5|131|11|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - Large|460|0|0|0|0|0|180|107|2|104|8|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - Medium|370|0|0|0|0|0|135|87|2|84|6|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - Small|280|0|0|0|0|0|90|66|1|65|4|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - XLarge|660|0|0|0|0|0|220|153|3|149|10|M
+#H|/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Orange Julius - Large|400|0|0|0|0|0|70|99|0|95|2|E\M
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Orange Julius - Medium|260|0|0|0|0|0|45|65|0|62|1|E\M
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Orange Julius - Small|200|0|0|0|0|0|35|50|0|48|1|E\M
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Strawberry Banana Julius - Large|670|90|9|9|0|0|150|146|4|129|3|E\M\T
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Strawberry Banana Julius - Medium|460|60|7|7|0|0|105|99|3|86|2|E\M\T
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Strawberry Banana Julius - Small|330|40|4.5|4.5|0|0|75|71|2|64|1|E\M\T
+#H|/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Applewood Smoked Bacon|50|35|3.5|1|0|10|190|0|0|0|4|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Banana - Shake, Malt|40|0|0|0|0|0|0|10|1|5|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|BBQ Sauce|30|0|0|0|0|0|110|7|0|6|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Brownie Pieces - Medium/Large Blizzard|120|60|6|3|0|5|95|17|1|9|1|E\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Brownie Pieces - Mini/Small Blizzard|60|30|3|1.5|0|0|50|8|1|5|1|E\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Burger Patty|150|110|12|5|0.5|35|160|0|0|0|9|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Butterfinger® Pieces - Medium/Large Blizzard|170|60|7|3.5|0|0|90|24|1|14|3|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Butterfinger® Pieces - Mini/Small Blizzard|80|30|3.5|1.5|0|0|45|12|1|7|2|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Caramel Topping - Mini/Small Blizzard|45|5|0.5|0|0|0|25|10|0|7|0|M
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Caramel Topping - Sundae, Shake, Malt, Moolatte, Medium/Large Blizzard|90|10|1|0.5|0|5|45|20|0|14|1|M
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Cheesecake Pieces - Medium/Large Blizzard|100|60|6|3.5|0|25|85|9|0|6|2|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Cheesecake Pieces - Mini/Small Blizzard|50|30|3|2|0|15|40|5|0|3|1|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Chili Dog Sauce|40|25|2.5|1|0|5|160|2|0|1|2|S
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Choco Chunks - Medium/Large Blizzard|70|40|4.5|4|0|0|0|9|1|7|1|M\S
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Choco Chunks - Mini/Small Blizzard|35|20|2.5|2|0|0|0|4|0|4|0|M\S
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|ChocolateTopping - Mini/Small Blizzard|50|0|0|0|0|0|15|12|0|11|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|ChocolateTopping - Sundae, Shake, Malt, Medium/Large Blizzard|90|0|0|0|0|0|30|22|1|20|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Cookie Dough Pieces - Medium/Large Blizzard|290|120|14|6|0|5|210|42|1|24|2|M\S\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Cookie Dough Pieces - Mini/Small Blizzard|150|60|7|3|0|0|105|21|0|12|1|M\S\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Diced Tomato|5|0|0|0|0|0|0|1|0|1|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Fudge - Medium/Large Blizzard|100|40|4|4|0|0|50|15|1|13|1|M\S
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Fudge - Mini/Small Blizzard|50|20|2|2|0|0|25|7|0|7|0|M\S
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Jalapeno Bacon|20|15|2|0.5||5|50|0|0|0|1|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Ketchup - Better Burger|10|0|0|0|0|0|85|3|0|2|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Lettuce|5|0|0|0|0|0|0|1|0|0|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|M&M's® Candies - Medium/Large Blizzard|180|60|7|4.5|0|5|25|27|1|24|2|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|M&M's® Candies - Mini/Small Blizzard|90|30|3.5|2|0|0|15|14|0|12|1|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Mayo|110|110|12|2|0|10|65|0|0|0|0|E
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|OREO® Cookie Pieces - Medium/Large Blizzard|180|80|9|3|0|0|115|27|1|17|1|S\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|OREO® Cookie Pieces - Mini/Small Blizzard|120|50|6|2|0|0|75|18|0|11|1|S\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Peanut Butter Topping - Mini/Small Blizzard|45|35|4|0.5|0|0|45|2|0|1|1|P\(T)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Peanut Butter Topping - Sundae, Shake, Malt, Medium/Large Blizzard|120|90|10|1.5|0|0|115|6|1|2|2|P\(T)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Pineapple Topping - Sundae|30|0|0|0|0|0|0|7|0|7|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Ranch|50|50|5|1|0|5|95|1|0|0|0|E\M\S
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Reese's® Peanut Butter Cup Pieces - Medium/Large Blizzard|180|90|10|3.5|0|5|125|20|1|18|4|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Reese's® Peanut Butter Cup Pieces - Mini/Small Blizzard|90|45|5|2|0|0|60|10|1|9|2|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Shredded Cheese|60|40|4.5|2.5|0|15|85|1|0|0|3|M
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Strawberry Topping - Mini/Small Blizzard|25|0|0|0|0|0|10|7|0|6|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Strawberry Topping - Sundae, Shake, Malt, Medium/Large Blizzard|60|0|0|0|0|0|15|14|1|13|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Swiss Cheese|60|40|4.5|3|0|15|30|0|0|0|4|M
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Vanilla Syrup - Shake, Malt, MooLatte|25|0|0|0|0|0|0|6|0|6|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Yellow Mustard|5|5|0|0|0|0|85|0|0|0|0|
+#H|/en-us/nutrition/food-treats/|Limited Time|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Limited Time|Peppermint Bark Blizzard - Mini|350|110|12|9|0|30|110|53|0|46|7|Milk, Soy|
+/en-us/nutrition/food-treats/|Limited Time|Peppermint Bark Blizzard - Small|610|200|22|16|0.5|50|190|94|1|82|13|Milk, Soy|
+/en-us/nutrition/food-treats/|Limited Time|Peppermint Bark Blizzard - Medium|830|270|30|22|1|65|240|128|1|112|16|Milk, Soy|
+/en-us/nutrition/food-treats/|Limited Time|Peppermint Bark Blizzard - Large|1100|350|39|30|1|85|320|168|1|148|22|Milk, Soy|
+/en-us/nutrition/food-treats/|Limited Time|Peanut Butter Blossom made with mini HERSHEY’S KISSES® Blizzard® Treat - Mini|410|160|17|10|0|30|230|55|0|43|9|Milk, Egg, Soy, Wheat, Peanut|
+/en-us/nutrition/food-treats/|Limited Time|Peanut Butter Blossom made with mini HERSHEY’S KISSES® Blizzard® Treat - Small|690|270|30|16|0.5|45|400|90|1|70|15|Milk, Egg, Soy, Wheat, Peanut|
+/en-us/nutrition/food-treats/|Limited Time|Peanut Butter Blossom made with mini HERSHEY’S KISSES® Blizzard® Treat - Medium|1060|440|49|25|1|65|640|134|1|103|22|Milk, Egg, Soy, Wheat, Peanut|
+/en-us/nutrition/food-treats/|Limited Time|Peanut Butter Blossom made with mini HERSHEY’S KISSES® Blizzard® Treat - Large|1390|590|65|32|1|80|860|172|1|130|28|Milk, Egg, Soy, Wheat, Peanut|
+/en-us/nutrition/food-treats/|Limited Time|Dipped Cone, Cherry - Kids|210|0|9|7|0|15|65|28|0|20|4|Milk, Soy, Wheat
+/en-us/nutrition/food-treats/|Limited Time|Dipped Cone, Cherry - Small|320|0|15|12|0|25|95|40|0|31|6|Milk, Soy, Wheat
+/en-us/nutrition/food-treats/|Limited Time|Dipped Cone, Cherry - Medium|460|0|22|18|0|30|140|58|0|44|8|Milk, Soy, Wheat
+/en-us/nutrition/food-treats/|Limited Time|Dipped Cone, Cherry - Large|550|0|22|16|0.5|45|190|76|0|57|12|Milk, Soy, Wheat
+/en-us/nutrition/food-treats/|Limited Time|DQ Cooler Classic Lemonade - Small|420|0|6|4|0|20|95|87|0|81|5|Milk
+/en-us/nutrition/food-treats/|Limited Time|DQ Cooler Classic Lemonade - Medium|540|0|9|6|0|30|130|112|0|103|7|Milk
+/en-us/nutrition/food-treats/|Limited Time|DQ Coolers Classic Lemonade - Large|740|0|11|7|0.5|40|170|154|0|143|9|Milk
+/en-us/nutrition/food-treats/|Limited Time|DQ Sparkler Classic Lemonade - Small|180|0|0|0|0|0|10|45|0|44|0|
+/en-us/nutrition/food-treats/|Limited Time|DQ Sparklers Classic Lemonade - Medium|230|0|0|0|0|0|15|58|0|56|0|
+/en-us/nutrition/food-treats/|Limited Time|DQ Sparklers Classic Lemonade - Large|320|0|0|0|0|0|20|80|0|77|0|
+#H|/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Large|1060|330|37|22|1|85|480|155|2|119|27|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Medium|800|250|28|17|1|65|360|118|2|91|20|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Mini|350|110|12|7|0|30|150|52|1|41|9|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Small|590|190|21|12|0.5|50|270|87|1|68|15|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Large|1330|540|60|33|1.5|85|620|184|7|142|26|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Medium|980|390|43|25|1|70|460|137|5|106|20|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Mini|420|160|18|10|0|30|190|58|2|46|9|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Small|740|290|33|18|1|50|340|103|4|81|15|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Large|1370|490|54|33|1.5|80|740|201|3|151|23|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Medium|1030|360|40|24|1|60|550|151|2|113|18|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Mini|410|140|16|9|0|30|210|60|1|46|8|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Small|710|250|27|16|0.5|45|380|104|1|78|13|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Large|1190|440|49|32|1.5|90|590|168|2|148|23|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Medium|880|330|37|24|1|70|430|124|1|110|17|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Mini|360|130|14|9|0|30|170|52|0|45|8|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Small|640|230|26|16|1|55|310|91|1|79|13|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard - Large|1160|340|38|24|1|85|380|183|3|159|23|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard - Medium|880|260|29|18|1|65|290|135|2|117|18|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard - Small|660|190|21|13|0.5|50|220|103|1|89|14|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard -Mini|370|110|12|8|0|30|125|58|1|50|8|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Mint OREO® Blizzard - Mini|360|110|12|7|0|30|160|56|0|45|8|M\S\W|
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Mint OREO® Blizzard - Small|640|200|22|12|1|50|290|99|1|80|13|M\S\W|
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Mint OREO® Blizzard - Medium|880|270|30|16|1|65|400|137|1|109|17|M\S\W|
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Mint OREO® Blizzard - Large|1140|350|39|20|1.5|80|510|177|1|141|22|M\S\W|
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Mocha Brownie Mudslide Blizzard - Mini|370||15|9|0|30|170|53|1|42|8|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Mocha Brownie Mudslide Blizzard - Small|650||26|17|1|50|310|94|3|73|14|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Mocha Brownie Mudslide Blizzard - Medium|900||37|23|1|70|430|128|4|99|19|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Mocha Brownie Mudslide Blizzard - Large|1170||48|30|1.5|90|570|167|5|128|25|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Large|1050|350|39|20|1.5|80|500|156|1|121|22|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Medium|820|270|30|16|1|65|390|121|1|94|17|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Mini|330|100|12|6|0|30|150|48|0|39|7|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Small|600|200|22|12|1|50|280|89|1|70|13|M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Large|1080|400|45|23|1.5|85|550|148|3|128|28|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Medium|820|300|34|17|1|65|410|113|2|97|21|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Mini|360|130|14|7|0|30|170|50|1|43|9|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Small|610|220|24|13|1|50|300|84|1|72|16|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Large|1320|540|60|28|2|135|690|171|2|135|25|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Medium|1040|410|46|21|1.5|105|530|140|2|112|19|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Mini|450|160|18|8|0.5|40|220|65|1|53|8|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Small|750|290|32|15|1|75|380|102|2|82|14|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Large|1340|540|60|36|1|80|620|186|8|148|25|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Medium|1040|410|45|29|1|65|480|146|5|117|19|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Mini|480|190|21|13|0|30|220|68|2|55|9|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Small|770|300|34|20|0.5|45|350|107|4|86|14|E\M\S\W
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Large|1060|320|36|20|1|80|450|162|2|138|24|E\M\P\S\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Medium|800|250|28|15|1|65|340|120|1|102|19|E\M\P\S\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Mini|350|100|12|7|0|30|150|53|0|45|8|E\M\P\S\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Small|610|180|20|11|0.5|50|260|92|1|78|14|E\M\P\S\(T)
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Large|1370|640|71|41|1.5|85|510|165|4|132|24|M\S\T
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Medium|1020|470|52|29|1|65|390|123|3|99|18|M\S\T
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Mini|430|200|22|14|0|30|160|51|1|42|8|M\S\T
+/en-us/nutrition/food-treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Small|680|300|34|18|0.5|50|270|84|2|68|14|M\S\T
+#H|/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Maple Cookie Shake - Small|590|260|29|16|1|45|380|71|0|59|12|M\S\W|
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Maple Cookie Shake - Medium|770|340|37|19|1.5|60|510|92|0|76|15|M\S\W|
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Banana Shake - Large|750|240|27|19|1.5|75|310|109|2|88|21|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Banana Shake - Medium|590|200|22|16|1|55|240|83|1|68|16|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Banana Shake - Small|470|170|19|13|1|45|190|64|1|53|13|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Caramel Shake - Large|980|280|31|21|1.5|85|450|154|0|124|22|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Caramel Shake - Medium|750|220|25|17|1.5|65|330|115|0|93|17|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Caramel Shake - Small|550|180|20|14|1|50|240|79|0|65|13|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Chocolate Shake - Large|920|250|28|19|1.5|75|390|147|2|128|21|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Chocolate Shake - Medium|710|210|23|16|1|60|290|110|1|96|16|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Chocolate Shake - Small|530|170|19|14|1|45|220|77|1|67|13|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Hot Fudge Shake - Large|990|340|38|29|1.5|75|440|140|1|112|23|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Hot Fudge Shake - Medium|750|270|30|23|1.5|60|330|105|1|85|17|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Hot Fudge Shake - Small|550|200|22|17|1|45|240|75|0|61|13|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Make It A Malt Adds - Large|110|10|1|1|0|5|105|23|1|16|2|M\W
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Make It A Malt Adds - Medium|80|10|1|0.5|0|5|80|18|1|12|1|M\W
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Make It A Malt Adds - Small|60|5|0.5|0|0|0|50|12|0|8|1|M\W
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Peanut Butter Shake - Large|1250|650|72|26|1.5|75|830|119|4|89|30|M\P\S\(T)
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Peanut Butter Shake - Medium|930|480|53|20|1|60|590|91|3|69|22|M\P\S\(T)
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Peanut Butter Shake - Small|640|310|34|16|1|45|370|67|1|54|16|M\P\S\(T)
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Strawberry Shake - Large|800|250|27|19|1.5|75|340|120|1|105|21|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Strawberry Shake - Medium|630|200|23|16|1|60|260|92|1|80|16|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Strawberry Shake - Small|490|170|19|14|1|45|200|68|0|59|13|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Vanilla Shake - Large|860|260|29|20|1.5|80|340|127|0|112|22|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Vanilla Shake - Medium|660|210|23|16|1|60|260|97|0|85|16|M\S
+/en-us/nutrition/food-treats/|Shakes (See table footer for legend)|Vanilla Shake - Small|520|170|19|14|1|50|200|73|0|65|13|M\S
+#H|/en-us/nutrition/food-treats/|DQ® Coffee Coolers|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|DQ® Coffee Coolers|DQ Coffee Cooler Oreo - Small|470|160|18|11|0.5|20|170|72|0|61|6|Milk, Soy, Wheat
+/en-us/nutrition/food-treats/|DQ® Coffee Coolers|DQ Coffee Cooler Oreo - Medium|650|220|24|14|1|30|260|101|1|83|10|Milk, Soy, Wheat|
+/en-us/nutrition/food-treats/|DQ® Coffee Coolers|DQ Coffee Cooler Oreo - Large|850|280|31|17|1|40|350|133|1|108|13|Milk, Soy, Wheat|
+/en-us/nutrition/food-treats/|DQ® Coffee Coolers|DQ Coffee Cooler Salted Caramel - Small|460|130|15|11|1|25|270|78|0|67|6|Milk, Soy|
+/en-us/nutrition/food-treats/|DQ® Coffee Coolers|DQ Coffee Cooler Salted Caramel - Medium|620|150|17|12|1|35|430|110|0|93|8|Milk, Soy|
+/en-us/nutrition/food-treats/|DQ® Coffee Coolers|DQ Coffee Cooler Salted Caramel - Large|780|170|19|13|1|40|570|145|0|123|10|Milk, Soy|
+/en-us/nutrition/food-treats/|DQ® Coffee Coolers|DQ Coffee Cooler Toasted Marshmallow Mocha - Small|520|200|22|12|1|20|170|78|2|69|7|Milk, Soy|
+/en-us/nutrition/food-treats/|DQ® Coffee Coolers|DQ Coffee Cooler Toasted Marshmallow Mocha - Medium|620|220|24|13|1|30|200|97|2|86|9|Milk, Soy|
+/en-us/nutrition/food-treats/|DQ® Coffee Coolers|DQ Coffee Cooler Toasted Marshmallow Mocha - Large|820|280|32|15|1|30|270|131|3|116|11|Milk, Soy|
+#H|/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Extra Large|890|200|22|14|1|75|300|158|0|138|18|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Large|640|140|15|10|1|50|210|115|0|101|12|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Medium|490|110|12|8|0.5|40|170|86|0|75|10|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Small|390|90|10|6|0|30|130|69|0|60|8|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Extra Large|550|5|0|0|0|0|80|138|0|133|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Large|390|0|0|0|0|0|60|99|0|95|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Medium|290|0|0|0|0|0|45|74|0|71|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Small|230|0|0|0|0|0|35|57|0|55|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Freeze - Large|590|140|15|10|1|50|210|102|0|90|12|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Freeze - Medium|450|110|12|8|0.5|40|160|77|0|68|10|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Freeze - Small|360|90|10|6|0|30|130|62|0|55|8|M
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Slush - Large|340|0|0|0|0|0|55|86|0|85|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Slush - Medium|260|0|0|0|0|0|40|65|0|64|0|
+/en-us/nutrition/food-treats/|Misty® Slush (See table footer for legend)|Misty® Slush - Small|200|0|0|0|0|0|35|50|0|50|0|
+#H|/en-us/nutrition/food-treats/|Curl on Top Treats (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Curl on Top Treats (See table footer for legend)|Banana Split|520|120|14|9|0.5|30|150|94|4|74|9|M\S
+/en-us/nutrition/food-treats/|Curl on Top Treats (See table footer for legend)|Brownie and OREO® Cupfection|720|200|23|9|0.5|55|330|122|2|96|10|E\M\S\W
+/en-us/nutrition/food-treats/|Curl on Top Treats (See table footer for legend)|Peanut Buster Parfait|710|270|31|18|0.5|35|340|95|3|68|17|M\P\S
+#H|/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Add DQ Sprinkles|35|10|1.5|1|0|0|0|6|0|3|0|S
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Caramel Sundae - Large|600|140|16|10|1|55|260|102|0|81|12|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Caramel Sundae - Medium|430|100|11|7|0.5|35|190|73|0|58|9|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Caramel Sundae - Small|300|70|8|5|0|25|130|50|0|40|6|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Cherry Sundae - Large|510|120|14|9|0.5|45|200|86|1|73|12|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Cherry Sundae - Medium|360|90|9|6|0|30|135|61|0|52|8|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Cherry Sundae - Small|250|60|7|4.5|0|25|95|42|0|36|6|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Chocolate Sundae - Large|560|130|14|9|0.5|45|220|97|1|84|12|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Chocolate Sundae - Medium|400|90|10|6|0|30|160|70|1|60|8|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Chocolate Sundae - Small|270|60|7|4.5|0|25|110|48|1|41|6|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Hot Fudge Sundae - Large|610|190|21|16|1|50|260|93|1|73|13|M\S
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Hot Fudge Sundae - Medium|430|130|15|11|0.5|35|190|66|1|52|9|M\S
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Hot Fudge Sundae - Small|300|90|10|8|0|25|125|46|0|36|6|M\S
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Peanut Butter Sundae - Large|780|400|44|13|0.5|45|520|79|3|58|18|M\P\(T)
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Peanut Butter Sundae - Medium|560|290|32|10|0|30|380|56|2|40|13|M\P\(T)
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Peanut Butter Sundae - Small|380|190|22|7|0|25|260|39|1|28|9|M\P\(T)
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Pineapple Sundae - Large|480|120|14|9|0.5|45|170|77|1|67|12|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Pineapple Sundae - Medium|330|90|10|6|0|30|120|54|1|47|8|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Pineapple Sundae - Small|230|60|7|4.5|0|25|85|38|0|33|6|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Strawberry Sundae - Large|490|120|14|9|0.5|45|190|80|1|69|12|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Strawberry Sundae - Medium|340|90|10|6|0|30|135|56|1|49|8|M
+/en-us/nutrition/food-treats/|Sundaes (See table footer for legend)|Strawberry Sundae - Small|240|60|7|4.5|0|25|95|39|0|34|6|M
+#H|/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Chocolate Cone - Kids'|160|45|5|3|0|15|60|25|0|17|4|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Chocolate Cone - Large|480|130|15|9|0.5|45|190|73|0|50|12|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Chocolate Cone - Medium|340|90|10|6|0|30|130|52|0|35|8|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Chocolate Cone - Small|240|70|7|4.5|0|25|90|36|0|25|6|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Kids'|210|80|9|7|0|15|65|28|0|20|4|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Large|550|200|22|16|0.5|45|190|76|0|57|12|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Medium|460|200|22|18|0|30|140|58|0|44|8|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Small|320|140|15|12|0|25|95|40|0|31|6|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Kids'|200|80|9|7|0|15|65|28|0|20|4|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Large|640|270|30|23|0.5|45|200|81|1|60|13|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Medium|460|190|22|17|0|30|140|58|1|43|9|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Small|320|130|15|12|0|25|95|40|1|30|6|M\S\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Vanilla Cone - Kids'|160|40|4.5|3|0|15|65|25|0|18|4|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Vanilla Cone - Large|450|120|14|9|0.5|45|180|71|0|52|12|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Vanilla Cone - Medium|320|90|10|6|0|30|130|50|0|36|8|M\W
+/en-us/nutrition/food-treats/|Cones (See table footer for legend)|Vanilla Cone - Small|220|60|7|4.5|0|25|90|34|0|26|6|M\W
+#H|/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO23 - Sheet Cake Multi Color Icing Quins and Streamers - RTD|8850|3190|354|265|6|625|4870|1311|49|969|173|M\S\W
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO23 - Sheet Cake Multi Color Icing Quins and Streamers - Store Made|8480|3050|339|256|8|495|3820|1206|23|930|154|M\S\W
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO5a - 10" Dots Blue Orange Yellow Green Icing - RTD|5840|2120|236|178|4.5|460|3150|885|30|646|120|M\S\W
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO5a - 10" Dots Blue Orange Yellow Green Icing - Store Made|5570|2010|223|169|6|365|2410|812|12|618|106|M\S\W
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO5a - 8" Dots Blue Orange Yellow Green Icing - RTD|3920|1450|161|123|3|300|2090|595|20|431|78|M\S\W
+/en-us/nutrition/food-treats/|DQ Cakes (See table footer for legend)|AO5a - 8" Dots Blue Orange Yellow Green Icing - Store Made|3760|1380|153|118|4|240|1610|549|8|415|70|M\S\W
+#H|/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|Buster Bar- 6 Pack - Manufactured|2850|1600|177|107|1|95|1090|274|18|223|61|M\P\S
+/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|Buster Bar- 6 Pack - Store Made|2650|1450|161|95|1.5|90|1160|255|18|201|63|M\P\S
+/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|Dilly Bar- 6 Pack - Manufactured|1340|670|74|61|1|85|340|153|4|127|20|M\S
+/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|Dilly Bar- 6 Pack - Store Made|1210|640|71|59|1|75|300|128|3|108|19|M\S\W
+/en-us/nutrition/food-treats/|Novelties (See table footer for legend)|DQ Sandwich - 6 Pack|1100|280|31|18|1|65|780|182|3|104|23|M\S\W
+#H|/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - Large|420|0|0|0|0|0|180|96|1|92|8|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - Medium|330|0|0|0|0|0|135|77|1|74|6|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - Small|250|0|0|0|0|0|90|59|1|56|4|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - XLarge|590|5|0|0|0|0|230|136|1|130|10|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - Large|440|5|0|0|0|0|190|103|3|93|8|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - Medium|350|5|0|0|0|0|140|83|3|75|6|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - Small|260|0|0|0|0|0|100|62|2|56|4|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - XLarge|620|5|0.5|0|0|0|240|144|5|131|11|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - Large|460|0|0|0|0|0|180|107|2|104|8|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - Medium|370|0|0|0|0|0|135|87|2|84|6|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - Small|280|0|0|0|0|0|90|66|1|65|4|M
+/en-us/nutrition/food-treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - XLarge|660|0|0|0|0|0|220|153|3|149|10|M
+#H|/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Orange Julius - Large|400|0|0|0|0|0|70|99|0|95|2|E\M
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Orange Julius - Medium|260|0|0|0|0|0|45|65|0|62|1|E\M
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Orange Julius - Small|200|0|0|0|0|0|35|50|0|48|1|E\M
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Strawberry Banana Julius - Large|670|90|9|9|0|0|150|146|4|129|3|E\M\T
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Strawberry Banana Julius - Medium|460|60|7|7|0|0|105|99|3|86|2|E\M\T
+/en-us/nutrition/food-treats/|Julius® Originals (See table footer for legend)|Strawberry Banana Julius - Small|330|40|4.5|4.5|0|0|75|71|2|64|1|E\M\T
+#H|/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Banana - Shake, Malt|40|0|0|0|0|0|0|10|1|5|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Brownie Pieces - Medium/Large Blizzard|120|60|6|3|0|5|95|17|1|9|1|E\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Brownie Pieces - Mini/Small Blizzard|60|30|3|1.5|0|0|50|8|1|5|1|E\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Butterfinger® Pieces - Medium/Large Blizzard|170|60|7|3.5|0|0|90|24|1|14|3|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Butterfinger® Pieces - Mini/Small Blizzard|80|30|3.5|1.5|0|0|45|12|1|7|2|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Caramel Topping - Mini/Small Blizzard|45|5|0.5|0|0|0|25|10|0|7|0|M
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Caramel Topping - Sundae, Shake, Malt, Moolatte, Medium/Large Blizzard|90|10|1|0.5|0|5|45|20|0|14|1|M
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Cheesecake Pieces - Medium/Large Blizzard|100|60|6|3.5|0|25|85|9|0|6|2|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Cheesecake Pieces - Mini/Small Blizzard|50|30|3|2|0|15|40|5|0|3|1|E\M\S\W\(P)\(T)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Choco Chunks - Medium/Large Blizzard|70|40|4.5|4|0|0|0|9|1|7|1|M\S
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Choco Chunks - Mini/Small Blizzard|35|20|2.5|2|0|0|0|4|0|4|0|M\S
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|ChocolateTopping - Mini/Small Blizzard|50|0|0|0|0|0|15|12|0|11|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|ChocolateTopping - Sundae, Shake, Malt, Medium/Large Blizzard|90|0|0|0|0|0|30|22|1|20|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Cookie Dough Pieces - Medium/Large Blizzard|290|120|14|6|0|5|210|42|1|24|2|M\S\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Cookie Dough Pieces - Mini/Small Blizzard|150|60|7|3|0|0|105|21|0|12|1|M\S\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Fudge - Medium/Large Blizzard|100|40|4|4|0|0|50|15|1|13|1|M\S
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Fudge - Mini/Small Blizzard|50|20|2|2|0|0|25|7|0|7|0|M\S
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|M&M's® Candies - Medium/Large Blizzard|180|60|7|4.5|0|5|25|27|1|24|2|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|M&M's® Candies - Mini/Small Blizzard|90|30|3.5|2|0|0|15|14|0|12|1|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|OREO® Cookie Pieces - Medium/Large Blizzard|180|80|9|3|0|0|115|27|1|17|1|S\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|OREO® Cookie Pieces - Mini/Small Blizzard|120|50|6|2|0|0|75|18|0|11|1|S\W
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Peanut Butter Topping - Mini/Small Blizzard|45|35|4|0.5|0|0|45|2|0|1|1|P\(T)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Peanut Butter Topping - Sundae, Shake, Malt, Medium/Large Blizzard|120|90|10|1.5|0|0|115|6|1|2|2|P\(T)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Pineapple Topping - Sundae|30|0|0|0|0|0|0|7|0|7|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Reese's® Peanut Butter Cup Pieces - Medium/Large Blizzard|180|90|10|3.5|0|5|125|20|1|18|4|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Reese's® Peanut Butter Cup Pieces - Mini/Small Blizzard|90|45|5|2|0|0|60|10|1|9|2|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Shredded Cheese|60|40|4.5|2.5|0|15|85|1|0|0|3|M
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Strawberry Topping - Mini/Small Blizzard|25|0|0|0|0|0|10|7|0|6|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Strawberry Topping - Sundae, Shake, Malt, Medium/Large Blizzard|60|0|0|0|0|0|15|14|1|13|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Vanilla Syrup - Shake, Malt, MooLatte|25|0|0|0|0|0|0|6|0|6|0|
+/en-us/nutrition/food-treats/|Mobile Add Ons(See table footer for legend)|Soft Serve Dip Cup|130|0|4|2.5|0|15|55|19|0|16|3|E/M/W
+#H|/en-us/nutrition/food-treats/|Supplemental Facts|Supplemental Facts|Serving Size (g)|Calories|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Vitamin A (%DV)|Vitamin C (%DV)|Calcium (%DV)|Iron (%DV)|Vitamin B6 (%DV)|Vitamin B12 (%DV)|Vitamin E (%DV)|Allergens
+/en-us/nutrition/food-treats/|Supplemental Facts|Add A Banana - Small|30|25|-|-|-|-|-|7|1|4|-|-|4|-|-|6|-|-|
+/en-us/nutrition/food-treats/|Supplemental Facts|Add A Banana - Medium|44|40|-|-|-|-|-|10|1|5|-|-|6|-|-|8|-|-|
+/en-us/nutrition/food-treats/|Supplemental Facts|Add A Banana - Large|59|50|-|-|-|-|-|13|2|7|1|-|8|-|-|10|-|-|
+/en-us/nutrition/food-treats/|Supplemental Facts|Add A Banana - XLarge|74|70|-|-|-|-|-|17|2|9|1|-|10|-|2|15|-|-|
+/en-us/nutrition/food-treats/|Supplemental Facts|Antioxidant Boost|6|20|-|-|-|-|-|5|-|-|-|-|261|-|-|-|-|-|
+/en-us/nutrition/food-treats/|Supplemental Facts|Energy Boost|5|20|-|-|-|-|-|5|-|-|-|-|-|-|-|1235|11208|-|
+/en-us/nutrition/food-treats/|Supplemental Facts|Protein Boost|13|50|-|-|-||90|-|-|-|12|-|-|-|-|-|-|-|M\S
+/en-us/nutrition/food-treats/|Supplemental Facts|Vitamin C Boost|5|20|-|-|-|-|-|5|-|-|-|-|231|-|-|-|-|-|
+#H|/en-us/nutrition/treats/|Limited Time|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|Limited Time|Peppermint Bark Blizzard - Mini|350|110|12|9|0|30|110|53|0|46|7|Milk, Soy|
+/en-us/nutrition/treats/|Limited Time|Peppermint Bark Blizzard - Small|610|200|22|16|0.5|50|190|94|1|82|13|Milk, Soy|
+/en-us/nutrition/treats/|Limited Time|Peppermint Bark Blizzard - Medium|830|270|30|22|1|65|240|128|1|112|16|Milk, Soy|
+/en-us/nutrition/treats/|Limited Time|Peppermint Bark Blizzard - Large|1100|350|39|30|1|85|320|168|1|148|22|Milk, Soy|
+/en-us/nutrition/treats/|Limited Time|Peanut Butter Blossom made with mini HERSHEY’S KISSES® Blizzard® Treat - Mini|410|160|17|10|0|30|230|55|0|43|9|Milk, Egg, Soy, Wheat, Peanut|
+/en-us/nutrition/treats/|Limited Time|Peanut Butter Blossom made with mini HERSHEY’S KISSES® Blizzard® Treat - Small|690|270|30|16|0.5|45|400|90|1|70|15|Milk, Egg, Soy, Wheat, Peanut|
+/en-us/nutrition/treats/|Limited Time|Peanut Butter Blossom made with mini HERSHEY’S KISSES® Blizzard® Treat - Medium|1060|440|49|25|1|65|640|134|1|103|22|Milk, Egg, Soy, Wheat, Peanut|
+/en-us/nutrition/treats/|Limited Time|Peanut Butter Blossom made with mini HERSHEY’S KISSES® Blizzard® Treat - Large|1390|590|65|32|1|80|860|172|1|130|28|Milk, Egg, Soy, Wheat, Peanut|
+/en-us/nutrition/treats/|Limited Time|Dipped Cone, Cherry - Kids|210|0|9|7|0|15|65|28|0|20|4|Milk, Soy, Wheat
+/en-us/nutrition/treats/|Limited Time|Dipped Cone, Cherry - Small|320|0|15|12|0|25|95|40|0|31|6|Milk, Soy, Wheat
+/en-us/nutrition/treats/|Limited Time|Dipped Cone, Cherry - Medium|460|0|22|18|0|30|140|58|0|44|8|Milk, Soy, Wheat
+/en-us/nutrition/treats/|Limited Time|Dipped Cone, Cherry - Large|550|0|22|16|0.5|45|190|76|0|57|12|Milk, Soy, Wheat
+/en-us/nutrition/treats/|Limited Time|DQ Cooler Classic Lemonade - Small|420|0|6|4|0|20|95|87|0|81|5|Milk
+/en-us/nutrition/treats/|Limited Time|DQ Cooler Classic Lemonade - Medium|540|0|9|6|0|30|130|112|0|103|7|Milk
+/en-us/nutrition/treats/|Limited Time|DQ Coolers Classic Lemonade - Large|740|0|11|7|0.5|40|170|154|0|143|9|Milk
+/en-us/nutrition/treats/|Limited Time|DQ Sparkler Classic Lemonade - Small|180|0|0|0|0|0|10|45|0|44|0|
+/en-us/nutrition/treats/|Limited Time|DQ Sparklers Classic Lemonade - Medium|230|0|0|0|0|0|15|58|0|56|0|
+/en-us/nutrition/treats/|Limited Time|DQ Sparklers Classic Lemonade - Large|320|0|0|0|0|0|20|80|0|77|0|
+#H|/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Large|1060|330|37|22|1|85|480|155|2|119|27|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Medium|800|250|28|17|1|65|360|118|2|91|20|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Mini|350|110|12|7|0|30|150|52|1|41|9|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Butterfinger® Blizzard - Small|590|190|21|12|0.5|50|270|87|1|68|15|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Large|1330|540|60|33|1.5|85|620|184|7|142|26|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Medium|980|390|43|25|1|70|460|137|5|106|20|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Mini|420|160|18|10|0|30|190|58|2|46|9|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Choco Brownie Extreme Blizzard - Small|740|290|33|18|1|50|340|103|4|81|15|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Large|1370|490|54|33|1.5|80|740|201|3|151|23|M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Medium|1030|360|40|24|1|60|550|151|2|113|18|M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Mini|410|140|16|9|0|30|210|60|1|46|8|M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Chocolate Chip Cookie Dough Blizzard - Small|710|250|27|16|0.5|45|380|104|1|78|13|M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Large|1190|440|49|32|1.5|90|590|168|2|148|23|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Medium|880|330|37|24|1|70|430|124|1|110|17|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Mini|360|130|14|9|0|30|170|52|0|45|8|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Heath® Blizzard - Small|640|230|26|16|1|55|310|91|1|79|13|M\S\T\(E)\(P)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard - Large|1160|340|38|24|1|85|380|183|3|159|23|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard - Medium|880|260|29|18|1|65|290|135|2|117|18|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard - Small|660|190|21|13|0.5|50|220|103|1|89|14|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|M&M’s® Chocolate Candy Blizzard -Mini|370|110|12|8|0|30|125|58|1|50|8|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Mint OREO® Blizzard - Mini|360|110|12|7|0|30|160|56|0|45|8|M\S\W|
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Mint OREO® Blizzard - Small|640|200|22|12|1|50|290|99|1|80|13|M\S\W|
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Mint OREO® Blizzard - Medium|880|270|30|16|1|65|400|137|1|109|17|M\S\W|
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Mint OREO® Blizzard - Large|1140|350|39|20|1.5|80|510|177|1|141|22|M\S\W|
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Mocha Brownie Mudslide Blizzard - Mini|370||15|9|0|30|170|53|1|42|8|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Mocha Brownie Mudslide Blizzard - Small|650||26|17|1|50|310|94|3|73|14|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Mocha Brownie Mudslide Blizzard - Medium|900||37|23|1|70|430|128|4|99|19|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Mocha Brownie Mudslide Blizzard - Large|1170||48|30|1.5|90|570|167|5|128|25|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Large|1050|350|39|20|1.5|80|500|156|1|121|22|M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Medium|820|270|30|16|1|65|390|121|1|94|17|M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Mini|330|100|12|6|0|30|150|48|0|39|7|M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|OREO® Cookie Blizzard - Small|600|200|22|12|1|50|280|89|1|70|13|M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Large|1080|400|45|23|1.5|85|550|148|3|128|28|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Medium|820|300|34|17|1|65|410|113|2|97|21|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Mini|360|130|14|7|0|30|170|50|1|43|9|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Reese's® Peanut Butter Cups Blizzard - Small|610|220|24|13|1|50|300|84|1|72|16|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Large|1320|540|60|28|2|135|690|171|2|135|25|E\M\S\W\(P)\(T)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Medium|1040|410|46|21|1.5|105|530|140|2|112|19|E\M\S\W\(P)\(T)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Mini|450|160|18|8|0.5|40|220|65|1|53|8|E\M\S\W\(P)\(T)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Royal New York Cheesecake Blizzard Filled with Strawberry - Small|750|290|32|15|1|75|380|102|2|82|14|E\M\S\W\(P)\(T)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Large|1340|540|60|36|1|80|620|186|8|148|25|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Medium|1040|410|45|29|1|65|480|146|5|117|19|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Mini|480|190|21|13|0|30|220|68|2|55|9|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Royal Ultimate Choco Brownie Blizzard Filled with Fudge - Small|770|300|34|20|0.5|45|350|107|4|86|14|E\M\S\W
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Large|1060|320|36|20|1|80|450|162|2|138|24|E\M\P\S\(T)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Medium|800|250|28|15|1|65|340|120|1|102|19|E\M\P\S\(T)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Mini|350|100|12|7|0|30|150|53|0|45|8|E\M\P\S\(T)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Snickers® Blizzard - Small|610|180|20|11|0.5|50|260|92|1|78|14|E\M\P\S\(T)
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Large|1370|640|71|41|1.5|85|510|165|4|132|24|M\S\T
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Medium|1020|470|52|29|1|65|390|123|3|99|18|M\S\T
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Mini|430|200|22|14|0|30|160|51|1|42|8|M\S\T
+/en-us/nutrition/treats/|Blizzard® Treats (See table footer for legend)|Turtle Pecan Cluster Blizzard - Small|680|300|34|18|0.5|50|270|84|2|68|14|M\S\T
+#H|/en-us/nutrition/treats/|Shakes (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Maple Cookie Shake - Small|590|260|29|16|1|45|380|71|0|59|12|M\S\W|
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Maple Cookie Shake - Medium|770|340|37|19|1.5|60|510|92|0|76|15|M\S\W|
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Banana Shake - Large|750|240|27|19|1.5|75|310|109|2|88|21|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Banana Shake - Medium|590|200|22|16|1|55|240|83|1|68|16|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Banana Shake - Small|470|170|19|13|1|45|190|64|1|53|13|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Caramel Shake - Large|980|280|31|21|1.5|85|450|154|0|124|22|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Caramel Shake - Medium|750|220|25|17|1.5|65|330|115|0|93|17|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Caramel Shake - Small|550|180|20|14|1|50|240|79|0|65|13|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Chocolate Shake - Large|920|250|28|19|1.5|75|390|147|2|128|21|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Chocolate Shake - Medium|710|210|23|16|1|60|290|110|1|96|16|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Chocolate Shake - Small|530|170|19|14|1|45|220|77|1|67|13|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Hot Fudge Shake - Large|990|340|38|29|1.5|75|440|140|1|112|23|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Hot Fudge Shake - Medium|750|270|30|23|1.5|60|330|105|1|85|17|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Hot Fudge Shake - Small|550|200|22|17|1|45|240|75|0|61|13|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Make It A Malt Adds - Large|110|10|1|1|0|5|105|23|1|16|2|M\W
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Make It A Malt Adds - Medium|80|10|1|0.5|0|5|80|18|1|12|1|M\W
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Make It A Malt Adds - Small|60|5|0.5|0|0|0|50|12|0|8|1|M\W
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Peanut Butter Shake - Large|1250|650|72|26|1.5|75|830|119|4|89|30|M\P\S\(T)
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Peanut Butter Shake - Medium|930|480|53|20|1|60|590|91|3|69|22|M\P\S\(T)
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Peanut Butter Shake - Small|640|310|34|16|1|45|370|67|1|54|16|M\P\S\(T)
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Strawberry Shake - Large|800|250|27|19|1.5|75|340|120|1|105|21|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Strawberry Shake - Medium|630|200|23|16|1|60|260|92|1|80|16|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Strawberry Shake - Small|490|170|19|14|1|45|200|68|0|59|13|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Vanilla Shake - Large|860|260|29|20|1.5|80|340|127|0|112|22|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Vanilla Shake - Medium|660|210|23|16|1|60|260|97|0|85|16|M\S
+/en-us/nutrition/treats/|Shakes (See table footer for legend)|Vanilla Shake - Small|520|170|19|14|1|50|200|73|0|65|13|M\S
+#H|/en-us/nutrition/treats/|DQ® Coffee Coolers|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|DQ® Coffee Coolers|DQ Coffee Cooler Oreo - Small|470|160|18|11|0.5|20|170|72|0|61|6|Milk, Soy, Wheat
+/en-us/nutrition/treats/|DQ® Coffee Coolers|DQ Coffee Cooler Oreo - Medium|650|220|24|14|1|30|260|101|1|83|10|Milk, Soy, Wheat|
+/en-us/nutrition/treats/|DQ® Coffee Coolers|DQ Coffee Cooler Oreo - Large|850|280|31|17|1|40|350|133|1|108|13|Milk, Soy, Wheat|
+/en-us/nutrition/treats/|DQ® Coffee Coolers|DQ Coffee Cooler Salted Caramel - Small|460|130|15|11|1|25|270|78|0|67|6|Milk, Soy|
+/en-us/nutrition/treats/|DQ® Coffee Coolers|DQ Coffee Cooler Salted Caramel - Medium|620|150|17|12|1|35|430|110|0|93|8|Milk, Soy|
+/en-us/nutrition/treats/|DQ® Coffee Coolers|DQ Coffee Cooler Salted Caramel - Large|780|170|19|13|1|40|570|145|0|123|10|Milk, Soy|
+/en-us/nutrition/treats/|DQ® Coffee Coolers|DQ Coffee Cooler Toasted Marshmallow Mocha - Small|520|200|22|12|1|20|170|78|2|69|7|Milk, Soy|
+/en-us/nutrition/treats/|DQ® Coffee Coolers|DQ Coffee Cooler Toasted Marshmallow Mocha - Medium|620|220|24|13|1|30|200|97|2|86|9|Milk, Soy|
+/en-us/nutrition/treats/|DQ® Coffee Coolers|DQ Coffee Cooler Toasted Marshmallow Mocha - Large|820|280|32|15|1|30|270|131|3|116|11|Milk, Soy|
+#H|/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Extra Large|890|200|22|14|1|75|300|158|0|138|18|M
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Large|640|140|15|10|1|50|210|115|0|101|12|M
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Medium|490|110|12|8|0.5|40|170|86|0|75|10|M
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Mango Misty® Freeze - Small|390|90|10|6|0|30|130|69|0|60|8|M
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Extra Large|550|5|0|0|0|0|80|138|0|133|0|
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Large|390|0|0|0|0|0|60|99|0|95|0|
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Medium|290|0|0|0|0|0|45|74|0|71|0|
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Mango Misty® Slush - Small|230|0|0|0|0|0|35|57|0|55|0|
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Misty® Freeze - Large|590|140|15|10|1|50|210|102|0|90|12|M
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Misty® Freeze - Medium|450|110|12|8|0.5|40|160|77|0|68|10|M
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Misty® Freeze - Small|360|90|10|6|0|30|130|62|0|55|8|M
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Misty® Slush - Large|340|0|0|0|0|0|55|86|0|85|0|
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Misty® Slush - Medium|260|0|0|0|0|0|40|65|0|64|0|
+/en-us/nutrition/treats/|Misty® Slush (See table footer for legend)|Misty® Slush - Small|200|0|0|0|0|0|35|50|0|50|0|
+#H|/en-us/nutrition/treats/|Curl on Top Treats (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|Curl on Top Treats (See table footer for legend)|Banana Split|520|120|14|9|0.5|30|150|94|4|74|9|M\S
+/en-us/nutrition/treats/|Curl on Top Treats (See table footer for legend)|Brownie and OREO® Cupfection|720|200|23|9|0.5|55|330|122|2|96|10|E\M\S\W
+/en-us/nutrition/treats/|Curl on Top Treats (See table footer for legend)|Peanut Buster Parfait|710|270|31|18|0.5|35|340|95|3|68|17|M\P\S
+#H|/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Add DQ Sprinkles|35|10|1.5|1|0|0|0|6|0|3|0|S
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Caramel Sundae - Large|600|140|16|10|1|55|260|102|0|81|12|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Caramel Sundae - Medium|430|100|11|7|0.5|35|190|73|0|58|9|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Caramel Sundae - Small|300|70|8|5|0|25|130|50|0|40|6|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Cherry Sundae - Large|510|120|14|9|0.5|45|200|86|1|73|12|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Cherry Sundae - Medium|360|90|9|6|0|30|135|61|0|52|8|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Cherry Sundae - Small|250|60|7|4.5|0|25|95|42|0|36|6|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Chocolate Sundae - Large|560|130|14|9|0.5|45|220|97|1|84|12|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Chocolate Sundae - Medium|400|90|10|6|0|30|160|70|1|60|8|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Chocolate Sundae - Small|270|60|7|4.5|0|25|110|48|1|41|6|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Hot Fudge Sundae - Large|610|190|21|16|1|50|260|93|1|73|13|M\S
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Hot Fudge Sundae - Medium|430|130|15|11|0.5|35|190|66|1|52|9|M\S
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Hot Fudge Sundae - Small|300|90|10|8|0|25|125|46|0|36|6|M\S
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Peanut Butter Sundae - Large|780|400|44|13|0.5|45|520|79|3|58|18|M\P\(T)
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Peanut Butter Sundae - Medium|560|290|32|10|0|30|380|56|2|40|13|M\P\(T)
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Peanut Butter Sundae - Small|380|190|22|7|0|25|260|39|1|28|9|M\P\(T)
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Pineapple Sundae - Large|480|120|14|9|0.5|45|170|77|1|67|12|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Pineapple Sundae - Medium|330|90|10|6|0|30|120|54|1|47|8|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Pineapple Sundae - Small|230|60|7|4.5|0|25|85|38|0|33|6|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Strawberry Sundae - Large|490|120|14|9|0.5|45|190|80|1|69|12|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Strawberry Sundae - Medium|340|90|10|6|0|30|135|56|1|49|8|M
+/en-us/nutrition/treats/|Sundaes (See table footer for legend)|Strawberry Sundae - Small|240|60|7|4.5|0|25|95|39|0|34|6|M
+#H|/en-us/nutrition/treats/|Cones (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Chocolate Cone - Kids'|160|45|5|3|0|15|60|25|0|17|4|M\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Chocolate Cone - Large|480|130|15|9|0.5|45|190|73|0|50|12|M\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Chocolate Cone - Medium|340|90|10|6|0|30|130|52|0|35|8|M\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Chocolate Cone - Small|240|70|7|4.5|0|25|90|36|0|25|6|M\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Kids'|210|80|9|7|0|15|65|28|0|20|4|M\S\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Large|550|200|22|16|0.5|45|190|76|0|57|12|M\S\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Medium|460|200|22|18|0|30|140|58|0|44|8|M\S\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Dipped Cone, Cherry - Small|320|140|15|12|0|25|95|40|0|31|6|M\S\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Kids'|200|80|9|7|0|15|65|28|0|20|4|M\S\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Large|640|270|30|23|0.5|45|200|81|1|60|13|M\S\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Medium|460|190|22|17|0|30|140|58|1|43|9|M\S\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Dipped Cone, Chocolate - Small|320|130|15|12|0|25|95|40|1|30|6|M\S\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Vanilla Cone - Kids'|160|40|4.5|3|0|15|65|25|0|18|4|M\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Vanilla Cone - Large|450|120|14|9|0.5|45|180|71|0|52|12|M\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Vanilla Cone - Medium|320|90|10|6|0|30|130|50|0|36|8|M\W
+/en-us/nutrition/treats/|Cones (See table footer for legend)|Vanilla Cone - Small|220|60|7|4.5|0|25|90|34|0|26|6|M\W
+#H|/en-us/nutrition/treats/|DQ Cakes (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|DQ Cakes (See table footer for legend)|AO23 - Sheet Cake Multi Color Icing Quins and Streamers - RTD|8850|3190|354|265|6|625|4870|1311|49|969|173|M\S\W
+/en-us/nutrition/treats/|DQ Cakes (See table footer for legend)|AO23 - Sheet Cake Multi Color Icing Quins and Streamers - Store Made|8480|3050|339|256|8|495|3820|1206|23|930|154|M\S\W
+/en-us/nutrition/treats/|DQ Cakes (See table footer for legend)|AO5a - 10" Dots Blue Orange Yellow Green Icing - RTD|5840|2120|236|178|4.5|460|3150|885|30|646|120|M\S\W
+/en-us/nutrition/treats/|DQ Cakes (See table footer for legend)|AO5a - 10" Dots Blue Orange Yellow Green Icing - Store Made|5570|2010|223|169|6|365|2410|812|12|618|106|M\S\W
+/en-us/nutrition/treats/|DQ Cakes (See table footer for legend)|AO5a - 8" Dots Blue Orange Yellow Green Icing - RTD|3920|1450|161|123|3|300|2090|595|20|431|78|M\S\W
+/en-us/nutrition/treats/|DQ Cakes (See table footer for legend)|AO5a - 8" Dots Blue Orange Yellow Green Icing - Store Made|3760|1380|153|118|4|240|1610|549|8|415|70|M\S\W
+#H|/en-us/nutrition/treats/|Novelties (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|Novelties (See table footer for legend)|Buster Bar- 6 Pack - Manufactured|2850|1600|177|107|1|95|1090|274|18|223|61|M\P\S
+/en-us/nutrition/treats/|Novelties (See table footer for legend)|Buster Bar- 6 Pack - Store Made|2650|1450|161|95|1.5|90|1160|255|18|201|63|M\P\S
+/en-us/nutrition/treats/|Novelties (See table footer for legend)|Dilly Bar- 6 Pack - Manufactured|1340|670|74|61|1|85|340|153|4|127|20|M\S
+/en-us/nutrition/treats/|Novelties (See table footer for legend)|Dilly Bar- 6 Pack - Store Made|1210|640|71|59|1|75|300|128|3|108|19|M\S\W
+/en-us/nutrition/treats/|Novelties (See table footer for legend)|DQ Sandwich - 6 Pack|1100|280|31|18|1|65|780|182|3|104|23|M\S\W
+#H|/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - Large|420|0|0|0|0|0|180|96|1|92|8|M
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - Medium|330|0|0|0|0|0|135|77|1|74|6|M
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - Small|250|0|0|0|0|0|90|59|1|56|4|M
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Mango Pineapple Smoothie - XLarge|590|5|0|0|0|0|230|136|1|130|10|M
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - Large|440|5|0|0|0|0|190|103|3|93|8|M
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - Medium|350|5|0|0|0|0|140|83|3|75|6|M
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - Small|260|0|0|0|0|0|100|62|2|56|4|M
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Strawberry Banana Smoothie - XLarge|620|5|0.5|0|0|0|240|144|5|131|11|M
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - Large|460|0|0|0|0|0|180|107|2|104|8|M
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - Medium|370|0|0|0|0|0|135|87|2|84|6|M
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - Small|280|0|0|0|0|0|90|66|1|65|4|M
+/en-us/nutrition/treats/|Premium Fruit Smoothies (See table footer for legend)|Tripleberry Smoothie - XLarge|660|0|0|0|0|0|220|153|3|149|10|M
+#H|/en-us/nutrition/treats/|Julius® Originals (See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|Julius® Originals (See table footer for legend)|Orange Julius - Large|400|0|0|0|0|0|70|99|0|95|2|E\M
+/en-us/nutrition/treats/|Julius® Originals (See table footer for legend)|Orange Julius - Medium|260|0|0|0|0|0|45|65|0|62|1|E\M
+/en-us/nutrition/treats/|Julius® Originals (See table footer for legend)|Orange Julius - Small|200|0|0|0|0|0|35|50|0|48|1|E\M
+/en-us/nutrition/treats/|Julius® Originals (See table footer for legend)|Strawberry Banana Julius - Large|670|90|9|9|0|0|150|146|4|129|3|E\M\T
+/en-us/nutrition/treats/|Julius® Originals (See table footer for legend)|Strawberry Banana Julius - Medium|460|60|7|7|0|0|105|99|3|86|2|E\M\T
+/en-us/nutrition/treats/|Julius® Originals (See table footer for legend)|Strawberry Banana Julius - Small|330|40|4.5|4.5|0|0|75|71|2|64|1|E\M\T
+#H|/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Banana - Shake, Malt|40|0|0|0|0|0|0|10|1|5|0|
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Brownie Pieces - Medium/Large Blizzard|120|60|6|3|0|5|95|17|1|9|1|E\W
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Brownie Pieces - Mini/Small Blizzard|60|30|3|1.5|0|0|50|8|1|5|1|E\W
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Butterfinger® Pieces - Medium/Large Blizzard|170|60|7|3.5|0|0|90|24|1|14|3|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Butterfinger® Pieces - Mini/Small Blizzard|80|30|3.5|1.5|0|0|45|12|1|7|2|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Caramel Topping - Mini/Small Blizzard|45|5|0.5|0|0|0|25|10|0|7|0|M
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Caramel Topping - Sundae, Shake, Malt, Moolatte, Medium/Large Blizzard|90|10|1|0.5|0|5|45|20|0|14|1|M
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Cheesecake Pieces - Medium/Large Blizzard|100|60|6|3.5|0|25|85|9|0|6|2|E\M\S\W\(P)\(T)
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Cheesecake Pieces - Mini/Small Blizzard|50|30|3|2|0|15|40|5|0|3|1|E\M\S\W\(P)\(T)
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Choco Chunks - Medium/Large Blizzard|70|40|4.5|4|0|0|0|9|1|7|1|M\S
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Choco Chunks - Mini/Small Blizzard|35|20|2.5|2|0|0|0|4|0|4|0|M\S
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|ChocolateTopping - Mini/Small Blizzard|50|0|0|0|0|0|15|12|0|11|0|
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|ChocolateTopping - Sundae, Shake, Malt, Medium/Large Blizzard|90|0|0|0|0|0|30|22|1|20|0|
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Cookie Dough Pieces - Medium/Large Blizzard|290|120|14|6|0|5|210|42|1|24|2|M\S\W
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Cookie Dough Pieces - Mini/Small Blizzard|150|60|7|3|0|0|105|21|0|12|1|M\S\W
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Fudge - Medium/Large Blizzard|100|40|4|4|0|0|50|15|1|13|1|M\S
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Fudge - Mini/Small Blizzard|50|20|2|2|0|0|25|7|0|7|0|M\S
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|M&M's® Candies - Medium/Large Blizzard|180|60|7|4.5|0|5|25|27|1|24|2|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|M&M's® Candies - Mini/Small Blizzard|90|30|3.5|2|0|0|15|14|0|12|1|M\S\(E)\(P)\(T)\(W)
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|OREO® Cookie Pieces - Medium/Large Blizzard|180|80|9|3|0|0|115|27|1|17|1|S\W
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|OREO® Cookie Pieces - Mini/Small Blizzard|120|50|6|2|0|0|75|18|0|11|1|S\W
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Peanut Butter Topping - Mini/Small Blizzard|45|35|4|0.5|0|0|45|2|0|1|1|P\(T)
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Peanut Butter Topping - Sundae, Shake, Malt, Medium/Large Blizzard|120|90|10|1.5|0|0|115|6|1|2|2|P\(T)
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Pineapple Topping - Sundae|30|0|0|0|0|0|0|7|0|7|0|
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Reese's® Peanut Butter Cup Pieces - Medium/Large Blizzard|180|90|10|3.5|0|5|125|20|1|18|4|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Reese's® Peanut Butter Cup Pieces - Mini/Small Blizzard|90|45|5|2|0|0|60|10|1|9|2|M\P\S\(E)\(T)\(W)
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Shredded Cheese|60|40|4.5|2.5|0|15|85|1|0|0|3|M
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Strawberry Topping - Mini/Small Blizzard|25|0|0|0|0|0|10|7|0|6|0|
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Strawberry Topping - Sundae, Shake, Malt, Medium/Large Blizzard|60|0|0|0|0|0|15|14|1|13|0|
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Vanilla Syrup - Shake, Malt, MooLatte|25|0|0|0|0|0|0|6|0|6|0|
+/en-us/nutrition/treats/|Mobile Add Ons(See table footer for legend)|Soft Serve Dip Cup|130|0|4|2.5|0|15|55|19|0|16|3|E/M/W
+#H|/en-us/nutrition/treats/|Supplemental Facts|Supplemental Facts|Serving Size (g)|Calories|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Vitamin A (%DV)|Vitamin C (%DV)|Calcium (%DV)|Iron (%DV)|Vitamin B6 (%DV)|Vitamin B12 (%DV)|Vitamin E (%DV)|Allergens
+/en-us/nutrition/treats/|Supplemental Facts|Add A Banana - Small|30|25|-|-|-|-|-|7|1|4|-|-|4|-|-|6|-|-|
+/en-us/nutrition/treats/|Supplemental Facts|Add A Banana - Medium|44|40|-|-|-|-|-|10|1|5|-|-|6|-|-|8|-|-|
+/en-us/nutrition/treats/|Supplemental Facts|Add A Banana - Large|59|50|-|-|-|-|-|13|2|7|1|-|8|-|-|10|-|-|
+/en-us/nutrition/treats/|Supplemental Facts|Add A Banana - XLarge|74|70|-|-|-|-|-|17|2|9|1|-|10|-|2|15|-|-|
+/en-us/nutrition/treats/|Supplemental Facts|Antioxidant Boost|6|20|-|-|-|-|-|5|-|-|-|-|261|-|-|-|-|-|
+/en-us/nutrition/treats/|Supplemental Facts|Energy Boost|5|20|-|-|-|-|-|5|-|-|-|-|-|-|-|1235|11208|-|
+/en-us/nutrition/treats/|Supplemental Facts|Protein Boost|13|50|-|-|-||90|-|-|-|12|-|-|-|-|-|-|-|M\S
+/en-us/nutrition/treats/|Supplemental Facts|Vitamin C Boost|5|20|-|-|-|-|-|5|-|-|-|-|231|-|-|-|-|-|
+#H|/en-us/nutrition/breakfast/|Breakfast|Menu Item|Calories (kcal)|Fat Calories (kcal)|Total Fat (g)|Saturated Fat (g)|Trans Fat (g)|Cholesterol (mg)|Sodium (mg)|Carbohydrates (g)|Fiber (g)|Sugars (g)|Protein (g)|Allergens
+/en-us/nutrition/breakfast/|Breakfast|Bacon (3)|390|320|35|12|0|60|1280|1|0|1|20|
+/en-us/nutrition/breakfast/|Breakfast|Biscuit Sandwich with Bacon|420|240|26|9|0|190|940|19|1|1|14|E\M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Biscuit Sandwich with Ham|350|160|18|6|0|185|980|19|1|1|13|E\M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Biscuit Sandwich with Sausage|410|230|25|9|0|190|750|18|1|1|13|E\M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Breakfast Bowl – Gravy|830|530|59|19|4|360|1690|42|4|2|30|E\M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Chicken and Gravy Burrito|320|140|15|5|1|95|840|31|2|1|15|E\M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Chicken Strips (2)|240|110|12|2|0|30|660|19|1|0|15|S\W
+/en-us/nutrition/breakfast/|Breakfast|Coffee - 12 oz|5|0|0|0|0|0|5|0|0|0|0|
+/en-us/nutrition/breakfast/|Breakfast|Coffee - 16 oz|5|0|0|0|0|0|10|0|0|0|1|
+/en-us/nutrition/breakfast/|Breakfast|Country Platter with Ham|860|380|42|13|0.5|365|2350|60|3|2|28|E\M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Eggs (2)|150|80|9|3|0|340|340|2|0|0|12|E\M
+/en-us/nutrition/breakfast/|Breakfast|Ham (2)|60|15|2|1|0|20|720|2|0|1|9|
+/en-us/nutrition/breakfast/|Breakfast|Hash Browns|180|110|12|2|0|0|360|18|2|0|1|
+/en-us/nutrition/breakfast/|Breakfast|Lil' Donuts|290|130|14|7|0|15|300|37|1|17|3|E\M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Milk - 12 oz|220|80|9|6|0|35|210|21|0|21|15|M
+/en-us/nutrition/breakfast/|Breakfast|Milk - 16 oz|280|100|11|7|0|45|260|27|0|27|18|M
+/en-us/nutrition/breakfast/|Breakfast|Orange Juice Bottle|190|0|0|0|0|0|25|44|0|40|3|
+/en-us/nutrition/breakfast/|Breakfast|Pancake Platter with Bacon|730|380|42|14|0|120|1970|60|3|11|29|E\M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Pancake Platter with Ham|390|80|9|3|0|80|1410|61|3|11|18|E\M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Pancake Platter with Sausage|520|220|24|8|0|100|980|60|4|11|17|E\M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Pancakes (3)|260|45|5|1.5|0|45|530|46|3|8|7|E\M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Sausage Biscuit Twin Pak|690|370|42|14|0|40|1160|34|1|2|13|M\S\W
+/en-us/nutrition/breakfast/|Breakfast|Sausages (2)|190|150|17|6|0|40|290|0|0|0|8|
+/en-us/nutrition/breakfast/|Breakfast|Steak Fingers (2)|230|140|15|4.5|0|25|430|15|1|0|8|E\S\W
+/en-us/nutrition/breakfast/|Breakfast|American Cheese|50|35|4|2.5|0|15|240|1|0|1|2|M\S
+/en-us/nutrition/breakfast/|Breakfast|Pepper Jack Cheese|50|40|4.5|3|0|15|250|0|0|0|3|M\S
+/en-us/nutrition/breakfast/|Breakfast|Shredded Cheese|60|40|4.5|2.5|0|15|85|1|0|0|3|M
+/en-us/nutrition/breakfast/|Breakfast|Swiss Cheese|60|40|4.5|3|0|15|30|0|0|0|4|M

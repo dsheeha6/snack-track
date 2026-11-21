@@ -5,6 +5,44 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-11-21 — Six more chains official (29 of 57); Buffalo Wild Wings refreshed
+
+Supabase had auto-paused after a week idle; restored first.
+
+- **New official:** Subway (251 rows), Panera (601), Zaxby's (233), Dairy Queen
+  (340), In-N-Out (89), Jack in the Box (113). Fetchers: `subway.py`, `panera.py`,
+  `zaxbys.py`, `dairy_queen.py`, `in_n_out.py`, `jack_in_the_box.py`. Details and
+  per-chain traps in `scripts/restaurants/SOURCES.md`.
+- **Buffalo Wild Wings** guide had expired 11-17; reloaded from the 11-18-2026 to
+  02-23-2027 guide (1,031 rows, 965/967 same-name rows agree).
+- **Getting past script blocks:** Subway, Panera, Zaxby's and In-N-Out PDFs were
+  saved through Chrome with Danny's OK (fetch as a blob in a same-site tab, then
+  click a download link). Chrome blocks a second automatic download from the same
+  tab, so use a fresh tab per file. Dairy Queen's three table pages were fetched
+  same-origin from one tab, parsed with DOMParser and saved as one text file.
+- **Column-laid-out PDFs** (Zaxby's, Jack in the Box's poster) are now readable by
+  text position: pypdf's `visitor_text` gives each piece's x/y, rows are rebuilt
+  by height. Jack in the Box also draws some numbers as separate pieces at their
+  column, so each piece is placed by the nearest column header. Rows must pass a
+  column count, calories-from-fat ~ 9 x fat, and 4/4/9, or they're left to the
+  model (36 of ~150 there).
+- **Agreement with the old rows** where names match exactly: DQ 224/225, JITB
+  63/63, Zaxby's 141 (rest are revisions), In-N-Out 41 (Barq's ~10% lower).
+  Subway is the big change: its 2026 guide prices the menu build with cheese and
+  sauce (6" Black Forest Ham 280 -> 480); the bare build is the "Fresh Fit" size.
+  Footlong rows are the guide's own "two 6-inch servings", doubled.
+- **Misprints in chains' own guides,** fixed field by field and commented: BWW
+  6-count teriyaki (180 g carbs on 100 kcal), Zaxby's Cobb fat, bacon fat, peach
+  tea carbs and Grilled Chicken Sandwich calories, DQ's 4-piece Parmesan basket
+  (one cell missing on the page).
+- **Live check, 4 sentences** (footlong steak philly, Panera Fuji apple salad,
+  Zaxby's 5-finger plate, 10 boneless honey BBQ at bdubs): all exact, $0.085.
+- **Still on Nutritionix, checked today:** Applebee's and IHOP are app
+  calculators (API only, Danny's call like Starbucks); Raising Cane's links only
+  allergens.
+
+---
+
 ## 2026-11-08 — Qdoba and Sonic moved to official numbers (23 of 57)
 
 Qdoba: 149 rows, guide dated 11-03-2026. Sonic: 576 rows, Fall 2026 guide, sizes

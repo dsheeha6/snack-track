@@ -1,5 +1,6 @@
 """Buffalo Wild Wings, from its own Nutrition Guide PDF (buffalowildwings.com,
-valid 08-18 to 11-17-2026).
+valid 11-18-2026 to 02-23-2027; the newest file in raw/ is used, and the guide
+is reissued each period, so re-download after the end date).
 
 Two things make this guide its own parser:
 
@@ -41,6 +42,14 @@ PAIR = re.compile(r"\b(\w+)\s*/\s*(\w+)(?:\s+COUNT)?\b", re.I)
 FURNITURE = re.compile(r"^(©|NUTRITION GUIDE|2,000 CALORIES|\* NUTRITION ABBREVIATION|BUFFALO WILD WINGS|"
                        r"Sat Fat|Trans Fat|Cholest|Sodium|Carb|Fiber|Sugar|Protein|\(g\)|\(mg\))")
 
+# Lines the guide itself misprints, mapped to what the same guide prints for
+# the same thing elsewhere. 11-18-2026 guide: teriyaki on 6 boneless reads
+# "100 cal, 180 g carbs, 149 g sugar"; every other 100 cal teriyaki line in it
+# is 22 g carbs / 18 g sugar / 1,080 mg sodium.
+TYPOS = {
+    "NEW Teriyaki 100 3 0 0 0 3885 180 3 149 5": "NEW Teriyaki 100 0 0 0 0 1080 22 0 18 3",
+}
+
 
 def split_numbers(text):
     """'Honey BBQ 140 / 200 0 0 ...' -> ('Honey BBQ', ['140/200', '0', ...]) or None
@@ -77,6 +86,7 @@ def fetch():
             line = re.sub(r"(?<![\d.])\.(\d)", r"0.\1", line)  # ".5" -> "0.5"
             if not line or FURNITURE.match(line):
                 continue
+            line = TYPOS.get(line, line)
             parsed = split_numbers(" ".join(held + [line]))
             if not parsed:
                 if re.search(r"\d+-\d+\s*$", line):  # a range row: skipped, see docstring
