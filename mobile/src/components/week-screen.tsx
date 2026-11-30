@@ -1,18 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Svg, { Circle } from 'react-native-svg';
 
 import { EntryRow } from '@/components/entry-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Brand, Spacing } from '@/constants/theme';
+import { Gingham, InkCard, Knot, Logo } from '@/components/picnic/pieces';
+import { usePicnic } from '@/components/picnic/tokens';
+import { Type } from '@/constants/theme';
 import { fetchEntriesRange, type Entry } from '@/lib/entries';
 import { localDateString, shiftDate } from '@/lib/meals';
 import { supabase } from '@/lib/supabase';
 
 const HISTORY_DAYS = 30; // wide enough window to compute a real streak, not just the 7-day chart
-const DOW = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-const BAR_MAX_HEIGHT = 110;
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 type DayTotal = { date: string; calories: number; protein: number };
 
@@ -50,6 +50,7 @@ function prettyDate(dateStr: string): string {
 }
 
 export function WeekScreen() {
+  const p = usePicnic();
   const today = localDateString();
   const [goal, setGoal] = useState<number | null>(null);
   const [allDays, setAllDays] = useState<DayTotal[]>([]);
@@ -97,7 +98,6 @@ export function WeekScreen() {
   const week = allDays.slice(-7);
   const streak = computeStreak(allDays);
   const goalValue = goal ?? 2000;
-  const maxCalories = Math.max(goalValue * 1.15, 1, ...week.map((d) => d.calories));
 
   const logged = week.filter((d) => d.calories > 0);
   const avgCalories = logged.length ? logged.reduce((a, d) => a + d.calories, 0) / logged.length : 0;
@@ -107,97 +107,162 @@ export function WeekScreen() {
 
   const selectedEntries = entriesByDate.get(selected) ?? [];
 
+  const recent14 = allDays.slice(-14);
+  const loggedOf14 = recent14.filter((d) => d.calories > 0).length;
+  const selectedTotal = selectedEntries.reduce((a, e) => a + Number(e.calories), 0);
+
   return (
-    <ThemedView style={styles.container}>
+    <View style={[styles.container, { backgroundColor: p.bg }]}>
+      <Gingham />
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
         <ScrollView contentContainerStyle={styles.scrollContent}>
-          <ThemedText type="title" style={styles.title}>
-            Week
-          </ThemedText>
+          <Logo height={30} />
+          <Text style={[styles.title, { color: p.ink, backgroundColor: p.labelBg }]}>Week</Text>
 
-          {loadError && <ThemedText style={styles.error}>{loadError}</ThemedText>}
+          {loadError && <Text style={[styles.error, { color: p.cal }]}>{loadError}</Text>}
 
-          <ThemedView type="backgroundElement" style={styles.card}>
-            <View style={styles.streakRow}>
-              <ThemedText type="smallBold">
-                {streak > 0 ? `${streak} day streak` : 'No active streak'}
-              </ThemedText>
-              <ThemedText type="small" themeColor="textSecondary">
-                {streak > 0 ? 'days logged in a row' : 'log today to start one'}
-              </ThemedText>
-            </View>
-          </ThemedView>
-
-          <ThemedView type="backgroundElement" style={styles.card}>
-            <ThemedText type="smallBold">last 7 days</ThemedText>
-            <View style={styles.chart}>
-              <View style={[styles.goalLine, { bottom: (goalValue / maxCalories) * BAR_MAX_HEIGHT }]} />
-              {week.map((day) => {
-                const height = Math.max((day.calories / maxCalories) * BAR_MAX_HEIGHT, 2);
-                const over = day.calories > goalValue;
-                const isSelected = day.date === selected;
-                const [, , d] = day.date.split('-');
-                return (
-                  <Pressable key={day.date} style={styles.barColumn} onPress={() => setSelected(day.date)}>
-                    <ThemedText type="small" themeColor="textSecondary">
-                      {day.calories ? Math.round(day.calories) : ''}
-                    </ThemedText>
-                    <View
-                      style={[
-                        styles.bar,
-                        {
-                          height,
-                          backgroundColor: over ? Brand.coral : isSelected ? Brand.green : Brand.lime,
-                          opacity: day.date === today ? 1 : isSelected ? 1 : 0.85,
-                        },
-                      ]}
-                    />
-                    <ThemedText type="small" themeColor={isSelected ? 'text' : 'textSecondary'}>
-                      {DOW[new Date(Number(day.date.slice(0, 4)), Number(day.date.slice(5, 7)) - 1, Number(d)).getDay()]}
-                    </ThemedText>
-                  </Pressable>
-                );
-              })}
-            </View>
-            <ThemedText type="small" themeColor="textSecondary">
-              goal {Math.round(goalValue)}
-            </ThemedText>
-          </ThemedView>
-
-          <ThemedView type="backgroundElement" style={styles.card}>
-            <View style={styles.statsGrid}>
-              <Stat label="avg cal/day" value={Math.round(avgCalories).toString()} />
-              <Stat label="avg protein" value={`${Math.round(avgProtein)}g`} />
-              <Stat label="week total" value={Math.round(weekTotal).toString()} />
-              <Stat label="on target" value={`${onTarget}/${logged.length}`} />
-            </View>
-          </ThemedView>
-
-          <ThemedView type="backgroundElement" style={styles.card}>
-            <ThemedText type="smallBold">{prettyDate(selected)}</ThemedText>
-            {selectedEntries.length === 0 ? (
-              <ThemedText type="small" themeColor="textSecondary">
-                Nothing logged that day.
-              </ThemedText>
-            ) : (
-              selectedEntries.map((entry) => <EntryRow key={entry.id} entry={entry} />)
+          <InkCard shape={0} style={styles.streakCard}>
+            {streak > 0 && (
+              <View style={styles.knots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                {Array.from({ length: Math.min(streak, 5) }, (_, i) => (
+                  <Knot key={i} size={26} />
+                ))}
+              </View>
             )}
-          </ThemedView>
+            <View style={styles.streakText}>
+              <Text style={[styles.streakTitle, { color: p.ink }]}>
+                {streak > 0 ? `${streak} ${streak === 1 ? 'day' : 'days'} logged in a row` : 'no streak going right now'}
+              </Text>
+              <Text style={[styles.streakSub, { color: p.soft }]}>
+                {streak > 0 ? `${loggedOf14} of the last 14 days` : 'log today to start one'}
+              </Text>
+            </View>
+          </InkCard>
+
+          <View style={styles.section}>
+            <Text style={[styles.sectionTitle, { color: p.ink, backgroundColor: p.labelBg }]}>this week&apos;s table</Text>
+            <InkCard shape={1} fill={p.tray} borderWidth={3} style={styles.runnerOuter}>
+              <View style={[styles.runner, { borderColor: p.stitch }]}>
+                {week.map((day) => {
+                  const isSelected = day.date === selected;
+                  const isToday = day.date === today;
+                  const empty = day.calories === 0;
+                  const over = Math.round(day.calories - goalValue);
+                  const [y, m, d] = day.date.split('-').map(Number);
+                  const dow = DOW[new Date(y, m - 1, d).getDay()];
+                  return (
+                    <Pressable
+                      key={day.date}
+                      onPress={() => setSelected(day.date)}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: isSelected }}
+                      accessibilityLabel={`${prettyDate(day.date)}, ${empty ? 'nothing logged' : `${Math.round(day.calories)} calories`}`}
+                      style={[styles.day, isSelected && styles.dayLifted]}
+                    >
+                      <Text style={[isSelected || isToday ? styles.dowOn : styles.dow, { color: p.ink }]}>
+                        {isToday ? 'today' : dow}
+                      </Text>
+                      <MiniPlate fraction={goalValue > 0 ? day.calories / goalValue : 0} selected={isSelected} empty={empty} />
+                      <Text style={[styles.dayCal, { color: empty ? p.soft : p.ink }]}>
+                        {empty ? '—' : Math.round(day.calories).toLocaleString('en-US')}
+                      </Text>
+                      <Text style={[styles.dayNote, { color: p.soft }]}>
+                        {empty ? (isToday ? '' : 'day off') : over > 0 ? `+${over}` : ''}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </InkCard>
+            <Text style={[styles.caption, { color: p.ink, backgroundColor: p.labelBg }]}>
+              full rim = {Math.round(goalValue).toLocaleString('en-US')} target · tap a plate
+            </Text>
+          </View>
+
+          <Text style={[styles.note, { color: p.ink, backgroundColor: p.labelBg }]}>{weekLine(logged.length)}</Text>
+
+          <InkCard shape={2} fill={p.tray} borderWidth={3} style={styles.stats}>
+            <Stat value={Math.round(avgCalories).toLocaleString('en-US')} unit=" cal" label="average a day" />
+            <Stat value={String(Math.round(avgProtein))} unit=" g" label="average protein" />
+            <Stat value={Math.round(weekTotal).toLocaleString('en-US')} unit=" cal" label="week total" />
+            <Stat value={String(onTarget)} unit={` of ${logged.length}`} label="days near target" />
+          </InkCard>
+
+          <InkCard shape="tag" shadow={3} borderColor={p.cal} style={styles.dayTag}>
+            <View style={styles.dayTagHeader}>
+              <Text style={[styles.dayTagTitle, { color: p.ink }]}>{prettyDate(selected)}</Text>
+              {selectedTotal > 0 && (
+                <Text style={[styles.dayTagTotal, { color: p.ink }]}>{Math.round(selectedTotal).toLocaleString('en-US')}</Text>
+              )}
+            </View>
+            {selectedEntries.length === 0 ? (
+              <Text style={[styles.empty, { color: p.soft }]}>nothing logged that day.</Text>
+            ) : (
+              selectedEntries.map((entry) => (
+                <View key={entry.id} style={[styles.entryDivider, { borderTopColor: p.track }]}>
+                  <EntryRow entry={entry} />
+                </View>
+              ))
+            )}
+          </InkCard>
         </ScrollView>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+// Plain and warm whatever the week looked like: a gap is just a gap.
+function weekLine(loggedDays: number): string {
+  if (loggedDays === 0) return "nothing logged this week yet. today's a fine place to start.";
+  if (loggedDays === 7) return 'every day this week. steady!';
+  return `${loggedDays} of 7 days logged. a day off here and there is fine.`;
+}
+
+function MiniPlate({ fraction, selected, empty }: { fraction: number; selected: boolean; empty: boolean }) {
+  const p = usePicnic();
+  const r = 15;
+  const circ = 2 * Math.PI * r;
+  const filled = Math.max(0, Math.min(1, fraction)) * circ;
   return (
-    <View style={styles.stat}>
-      <ThemedText type="title" style={styles.statValue}>
+    <Svg width={46} height={46} viewBox="0 0 46 46">
+      <Circle cx={24} cy={24} r={20} fill={p.shadow} />
+      <Circle
+        cx={22}
+        cy={22}
+        r={20}
+        fill={p.card}
+        stroke={selected ? p.cal : p.ink}
+        strokeWidth={selected ? 3 : 2}
+        strokeDasharray={empty ? '4 3' : undefined}
+      />
+      <Circle cx={22} cy={22} r={r} fill="none" stroke={p.track} strokeWidth={5} />
+      {filled > 0 && (
+        <Circle
+          cx={22}
+          cy={22}
+          r={r}
+          fill="none"
+          stroke={p.cal}
+          strokeWidth={5}
+          strokeLinecap="round"
+          strokeDasharray={`${filled} ${circ}`}
+          transform="rotate(-90 22 22)"
+        />
+      )}
+      <Circle cx={22} cy={22} r={9} fill={p.card} stroke={empty ? p.track : p.ink} strokeWidth={1.5} />
+    </Svg>
+  );
+}
+
+function Stat({ value, unit, label }: { value: string; unit: string; label: string }) {
+  const p = usePicnic();
+  return (
+    <View style={[styles.stat, { backgroundColor: p.card, borderColor: p.ink }]}>
+      <Text style={[styles.statValue, { color: p.ink }]}>
         {value}
-      </ThemedText>
-      <ThemedText type="small" themeColor="textSecondary">
-        {label}
-      </ThemedText>
+        <Text style={styles.statUnit}>{unit}</Text>
+      </Text>
+      <Text style={[styles.statLabel, { color: p.soft }]}>{label}</Text>
     </View>
   );
 }
@@ -210,64 +275,157 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    paddingHorizontal: Spacing.four,
-    paddingTop: Spacing.three,
-    paddingBottom: Spacing.five,
-    gap: Spacing.three,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 40,
+    gap: 16,
   },
   title: {
-    fontSize: 32,
-    lineHeight: 40,
-  },
-  card: {
-    borderRadius: Spacing.four,
-    padding: Spacing.four,
-    gap: Spacing.two,
+    alignSelf: 'flex-start',
+    fontFamily: Type.display,
+    fontSize: 36,
+    lineHeight: 42,
+    paddingHorizontal: 6,
   },
   error: {
-    color: Brand.coral,
+    fontFamily: Type.bodyMedium,
   },
-  streakRow: {
+  streakCard: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    gap: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
   },
-  chart: {
+  knots: {
     flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
-    height: BAR_MAX_HEIGHT + 40,
-    position: 'relative',
-    paddingTop: Spacing.two,
+    gap: 2,
   },
-  goalLine: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    height: 1,
-    backgroundColor: Brand.ink,
-    opacity: 0.25,
-  },
-  barColumn: {
+  streakText: {
     flex: 1,
+  },
+  streakTitle: {
+    fontFamily: Type.display,
+    fontSize: 17,
+  },
+  streakSub: {
+    fontFamily: Type.body,
+    fontSize: 14,
+  },
+  section: {
+    gap: 8,
+  },
+  sectionTitle: {
+    alignSelf: 'flex-start',
+    fontFamily: Type.display,
+    fontSize: 18,
+    paddingHorizontal: 6,
+  },
+  runnerOuter: {
+    padding: 6,
+  },
+  runner: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderRadius: 12,
+    paddingTop: 12,
+    paddingBottom: 8,
+    paddingHorizontal: 4,
+  },
+  day: {
     alignItems: 'center',
-    gap: Spacing.half,
-    justifyContent: 'flex-end',
+    gap: 4,
+    minWidth: 44,
   },
-  bar: {
-    width: 20,
-    borderRadius: Spacing.one,
+  dayLifted: {
+    transform: [{ translateY: -4 }],
   },
-  statsGrid: {
+  dow: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 13,
+  },
+  dowOn: {
+    fontFamily: Type.display,
+    fontSize: 13,
+  },
+  dayCal: {
+    fontFamily: Type.bodyBold,
+    fontSize: 12,
+  },
+  dayNote: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 11,
+    minHeight: 14,
+  },
+  caption: {
+    alignSelf: 'flex-start',
+    fontFamily: Type.body,
+    fontSize: 13,
+    paddingHorizontal: 6,
+  },
+  note: {
+    alignSelf: 'flex-start',
+    fontFamily: Type.note,
+    fontSize: 22,
+    paddingHorizontal: 8,
+  },
+  stats: {
+    padding: 10,
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: Spacing.three,
+    gap: 10,
   },
   stat: {
-    minWidth: '40%',
+    flexBasis: '46%',
+    flexGrow: 1,
+    borderWidth: 2.5,
+    borderTopLeftRadius: 14,
+    borderTopRightRadius: 10,
+    borderBottomRightRadius: 12,
+    borderBottomLeftRadius: 9,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
   },
   statValue: {
-    fontSize: 24,
-    lineHeight: 28,
+    fontFamily: Type.bodyBold,
+    fontSize: 23,
+  },
+  statUnit: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 13,
+  },
+  statLabel: {
+    fontFamily: Type.displaySemi,
+    fontSize: 14,
+  },
+  dayTag: {
+    paddingTop: 12,
+    paddingBottom: 12,
+    paddingRight: 14,
+    paddingLeft: 46,
+    gap: 4,
+  },
+  dayTagHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'baseline',
+  },
+  dayTagTitle: {
+    fontFamily: Type.display,
+    fontSize: 18,
+  },
+  dayTagTotal: {
+    fontFamily: Type.bodyBold,
+    fontSize: 18,
+  },
+  empty: {
+    fontFamily: Type.note,
+    fontSize: 21,
+  },
+  entryDivider: {
+    borderTopWidth: 1.5,
+    borderStyle: 'dashed',
   },
 });

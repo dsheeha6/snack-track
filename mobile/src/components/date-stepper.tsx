@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Brand, Spacing } from '@/constants/theme';
+import { Spacing, Type } from '@/constants/theme';
 import { dayLabel, localDateString, shiftDate } from '@/lib/meals';
 
 type DateStepperProps = {
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.three,
+    gap: Spacing.one,
   },
   arrow: {
     width: 36,
@@ -70,12 +70,14 @@ const styles = StyleSheet.create({
     opacity: 0.25,
   },
   arrowText: {
-    fontSize: 28,
-    lineHeight: 32,
-    color: Brand.blue,
+    fontSize: 24,
+    lineHeight: 30,
+    fontFamily: Type.bodyBold,
   },
   label: {
     minWidth: 110,
     textAlign: 'center',
+    fontFamily: Type.display,
+    fontSize: 16,
   },
 });

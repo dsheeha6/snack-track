@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DateStepper } from '@/components/date-stepper';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Brand, Spacing } from '@/constants/theme';
+import { Gingham, InkCard } from '@/components/picnic/pieces';
+import { usePicnic } from '@/components/picnic/tokens';
+import { Type } from '@/constants/theme';
 import type { NewEntry } from '@/lib/entries';
 import { searchFoods, type Food } from '@/lib/foods';
-import { MEAL_COLORS, MEAL_LABELS, MEAL_SLOTS, type MealSlot } from '@/lib/meals';
+import { MEAL_LABELS, MEAL_SLOTS, type MealSlot } from '@/lib/meals';
 import { confidenceNote, parseMeal, type ParsedItem } from '@/lib/parse-meal';
 import { rememberFood, touchPersonalFood } from '@/lib/personal-foods';
 
@@ -69,6 +69,7 @@ function AddEntryForm({
   onSave,
   onSaveMany,
 }: Omit<AddEntryModalProps, 'visible'>) {
+  const p = usePicnic();
   const [meal, setMeal] = useState<MealSlot>(defaultMeal);
   // Starts on the day the screen behind is showing, and is the day the food
   // gets logged to. The form remounts on every open, so this never carries
@@ -269,61 +270,76 @@ function AddEntryForm({
     { calories: 0, protein: 0, carbs: 0, fat: 0 }
   );
 
+  const inputStyle = [styles.input, { borderColor: p.inkSoft, backgroundColor: p.field, color: p.ink }];
+
   return (
-    <ThemedView style={styles.container}>
-        <SafeAreaView style={styles.safeArea}>
+    <View style={[styles.container, { backgroundColor: p.card }]}>
+        <View style={[styles.hem, { borderBottomColor: p.ink }]}>
+          <Gingham />
+        </View>
+        <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.scrollContent}>
             <View style={styles.header}>
-              <ThemedText type="subtitle">Add food</ThemedText>
+              <Text style={[styles.title, { color: p.ink }]}>{reviewing ? "here's what i got" : "what'd you eat?"}</Text>
               <Pressable onPress={onClose} hitSlop={10}>
-                <ThemedText type="linkPrimary">Close</ThemedText>
+                <Text style={[styles.quietLink, { color: p.soft }]}>close</Text>
               </Pressable>
             </View>
 
-            <DateStepper date={date} onChange={setDate} />
+            <View style={styles.dateRow}>
+              <InkCard shape={2} shadow={2.5} borderWidth={2} style={styles.datePill}>
+                <DateStepper date={date} onChange={setDate} />
+              </InkCard>
+            </View>
 
-            <View style={styles.mealPicker}>
-              {MEAL_SLOTS.map((slot) => (
-                <Pressable
-                  key={slot}
-                  onPress={() => setMeal(slot)}
-                  style={[
-                    styles.mealChip,
-                    { borderColor: MEAL_COLORS[slot] },
-                    meal === slot && { backgroundColor: MEAL_COLORS[slot] },
-                  ]}
-                >
-                  <ThemedText type="small">{MEAL_LABELS[slot]}</ThemedText>
-                </Pressable>
-              ))}
+            <View style={styles.mealPicker} accessibilityRole="radiogroup">
+              {MEAL_SLOTS.map((slot) => {
+                const on = meal === slot;
+                return (
+                  <Pressable
+                    key={slot}
+                    onPress={() => setMeal(slot)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: on }}
+                    style={[
+                      styles.mealChip,
+                      on
+                        ? { backgroundColor: p.calTint, borderColor: p.ink, borderWidth: 2.5 }
+                        : { backgroundColor: p.card, borderColor: p.inkSoft, borderWidth: 2 },
+                    ]}
+                  >
+                    <Text style={[styles.mealChipText, { color: on ? p.ink : p.soft }]}>
+                      {MEAL_LABELS[slot].toLowerCase()}
+                    </Text>
+                  </Pressable>
+                );
+              })}
             </View>
 
             {reviewing ? (
               <>
-                <ThemedView type="backgroundElement" style={styles.form}>
-                  <ThemedText type="small" themeColor="textSecondary">
-                    Here&apos;s what I got — tap anything to fix it
-                  </ThemedText>
+                <Text style={[styles.hint, { color: p.soft }]}>tap anything to fix it</Text>
 
-                  {parsed.map((item, index) => {
-                    const note = confidenceNote(item);
+                {parsed.map((item, index) => {
+                  const note = confidenceNote(item);
 
-                    if (editingIndex === index) {
-                      return (
-                        <View key={`edit-${index}`} style={styles.editBox}>
+                  if (editingIndex === index) {
+                    return (
+                      <InkCard key={`edit-${index}`} shape="tag" shadow={3} borderColor={p.cal} fill={p.field} style={styles.tagBody}>
+                        <View style={styles.editBox}>
                           <TextInput
                             value={draft.name}
                             onChangeText={(v) => setDraft((d) => ({ ...d, name: v }))}
                             placeholder="What is it?"
-                            placeholderTextColor="#9098a3"
-                            style={styles.input}
+                            placeholderTextColor={p.soft}
+                            style={inputStyle}
                           />
                           <TextInput
                             value={draft.qty}
                             onChangeText={(v) => setDraft((d) => ({ ...d, qty: v }))}
                             placeholder="How much? (e.g. 1 scoop)"
-                            placeholderTextColor="#9098a3"
-                            style={styles.input}
+                            placeholderTextColor={p.soft}
+                            style={inputStyle}
                           />
                           <View style={styles.macroRow}>
                             <NumberField
@@ -332,17 +348,17 @@ function AddEntryForm({
                               onChangeText={(v) => setDraft((d) => ({ ...d, calories: v }))}
                             />
                             <NumberField
-                              label="P"
+                              label="protein"
                               value={draft.protein}
                               onChangeText={(v) => setDraft((d) => ({ ...d, protein: v }))}
                             />
                             <NumberField
-                              label="C"
+                              label="carbs"
                               value={draft.carbs}
                               onChangeText={(v) => setDraft((d) => ({ ...d, carbs: v }))}
                             />
                             <NumberField
-                              label="F"
+                              label="fat"
                               value={draft.fat}
                               onChangeText={(v) => setDraft((d) => ({ ...d, fat: v }))}
                             />
@@ -350,39 +366,39 @@ function AddEntryForm({
                           {/* Said once, at the moment it's true, and never again:
                               the promise is that fixing this is worth the ten
                               seconds because it sticks. */}
-                          <ThemedText type="small" themeColor="textSecondary">
-                            I&apos;ll use these numbers next time too
-                          </ThemedText>
+                          <Text style={[styles.noteText, { color: p.soft }]}>i&apos;ll use these numbers next time too</Text>
                           <View style={styles.editActions}>
                             <Pressable onPress={() => setEditingIndex(null)} hitSlop={8}>
-                              <ThemedText type="small" themeColor="textSecondary">
-                                Cancel
-                              </ThemedText>
+                              <Text style={[styles.quietLink, { color: p.soft }]}>cancel</Text>
                             </Pressable>
-                            <Pressable onPress={commitEdit} hitSlop={8}>
-                              <ThemedText type="linkPrimary">Done</ThemedText>
+                            <Pressable
+                              onPress={commitEdit}
+                              hitSlop={8}
+                              style={[styles.smallButton, { backgroundColor: p.proteinTint, borderColor: p.ink, shadowColor: p.shadow }]}
+                            >
+                              <Text style={[styles.smallButtonText, { color: p.onAccent }]}>done</Text>
                             </Pressable>
                           </View>
                         </View>
-                      );
-                    }
+                      </InkCard>
+                    );
+                  }
 
-                    return (
-                      <View key={`${item.name}-${index}`} style={styles.parsedRow}>
+                  return (
+                    <InkCard key={`${item.name}-${index}`} shape="tag" shadow={3} fill={p.field} style={styles.tagBody}>
+                      <View style={styles.parsedRow}>
                         <Pressable
                           style={styles.parsedMain}
                           onPress={() => startEdit(index)}
                           accessibilityLabel={`Edit ${item.name}`}
                         >
-                          <ThemedText>{item.name}</ThemedText>
-                          <ThemedText type="small" themeColor="textSecondary">
+                          <Text style={[styles.itemName, { color: p.ink }]}>{item.name}</Text>
+                          <Text style={[styles.itemMeta, { color: p.soft }]}>
                             {[item.qty, note].filter(Boolean).join(' · ')}
-                          </ThemedText>
+                          </Text>
                         </Pressable>
                         <Pressable onPress={() => startEdit(index)} hitSlop={8}>
-                          <ThemedText type="small" themeColor="textSecondary">
-                            {Math.round(item.calories)} cal
-                          </ThemedText>
+                          <Text style={[styles.itemCal, { color: p.ink }]}>{Math.round(item.calories)}</Text>
                         </Pressable>
                         <Pressable
                           onPress={() => {
@@ -391,46 +407,43 @@ function AddEntryForm({
                           }}
                           hitSlop={10}
                           accessibilityLabel={`Remove ${item.name}`}
+                          style={styles.removeButton}
                         >
-                          <ThemedText style={styles.remove}>×</ThemedText>
+                          <Text style={[styles.remove, { color: p.soft }]}>×</Text>
                         </Pressable>
                       </View>
-                    );
-                  })}
+                    </InkCard>
+                  );
+                })}
 
+                <InkCard shape={1} shadow={0} fill={p.mustardTint} style={styles.totals}>
                   <View style={styles.totalsRow}>
-                    <ThemedText type="smallBold" style={styles.totalsLabel}>
-                      {Math.round(parsedTotals.calories)} cal
-                    </ThemedText>
-                    <ThemedText type="small" themeColor="textSecondary">
-                      {round1(parsedTotals.protein)}p · {round1(parsedTotals.carbs)}c ·{' '}
-                      {round1(parsedTotals.fat)}f
-                    </ThemedText>
+                    <Text style={[styles.totalsLabel, { color: p.ink }]}>this meal</Text>
+                    <Text style={[styles.totalsCal, { color: p.ink }]}>
+                      {Math.round(parsedTotals.calories).toLocaleString('en-US')}
+                      <Text style={styles.totalsUnit}> cal</Text>
+                    </Text>
                   </View>
-                </ThemedView>
+                  <Text style={[styles.totalsMacros, { color: p.ink }]}>
+                    {round1(parsedTotals.protein)} protein · {round1(parsedTotals.carbs)} carbs · {round1(parsedTotals.fat)} fat
+                  </Text>
+                </InkCard>
 
-                {error && <ThemedText style={styles.error}>{error}</ThemedText>}
+                {error && <Text style={[styles.error, { color: p.cal }]}>{error}</Text>}
 
-                <Pressable
+                <PrimaryButton
                   onPress={handleLogParsed}
                   // Editing blocks the log button on purpose: a half-typed
                   // correction that vanished because the user reached for the
-                  // green button instead of "Done" would lose the one number
+                  // main button instead of "done" would lose the one number
                   // they cared enough to fix.
                   disabled={saving || editingIndex !== null}
-                  style={[
-                    styles.saveButton,
-                    (saving || editingIndex !== null) && styles.saveButtonDisabled,
-                  ]}
-                >
-                  {saving ? (
-                    <ActivityIndicator color="#ffffff" />
-                  ) : (
-                    <ThemedText style={styles.saveButtonText}>
-                      Add {parsed.length === 1 ? 'it' : `all ${parsed.length}`} to {MEAL_LABELS[meal]}
-                    </ThemedText>
-                  )}
-                </Pressable>
+                  busy={saving}
+                  label={`add ${parsed.length === 1 ? 'it' : `all ${parsed.length}`} to ${MEAL_LABELS[meal].toLowerCase()}`}
+                />
+                {editingIndex !== null && (
+                  <Text style={[styles.noteText, { color: p.soft, textAlign: 'center' }]}>tap done to finish your edit first</Text>
+                )}
 
                 <Pressable
                   onPress={() => {
@@ -440,7 +453,7 @@ function AddEntryForm({
                   style={styles.startOver}
                   hitSlop={8}
                 >
-                  <ThemedText type="linkPrimary">Type it again</ThemedText>
+                  <Text style={[styles.quietLink, { color: p.soft }]}>type it again</Text>
                 </Pressable>
               </>
             ) : (
@@ -448,112 +461,136 @@ function AddEntryForm({
                 {/* The sentence box leads, per PRODUCT.md: "typing a sentence is
                     the fastest path and stays the primary one". Search and the
                     manual form stay below it as the fallbacks they are. */}
-                <ThemedView type="backgroundElement" style={styles.form}>
-                  <ThemedText type="small" themeColor="textSecondary">
-                    What did you eat?
-                  </ThemedText>
+                <InkCard shape={0} fill={p.field} style={styles.sentenceCard}>
                   <TextInput
                     value={sentence}
                     onChangeText={setSentence}
                     placeholder="chicken burrito bowl and a latte"
-                    placeholderTextColor="#9098a3"
-                    style={[styles.input, styles.sentenceInput]}
+                    placeholderTextColor={p.soft}
+                    style={[styles.sentenceInput, { color: p.ink }]}
+                    accessibilityLabel="What did you eat?"
                     multiline
                     autoCorrect
                     onSubmitEditing={handleParse}
                     editable={!parsing}
                   />
-                  <Pressable
-                    onPress={handleParse}
-                    disabled={!sentence.trim() || parsing}
-                    style={[
-                      styles.parseButton,
-                      (!sentence.trim() || parsing) && styles.saveButtonDisabled,
-                    ]}
-                  >
-                    {parsing ? (
-                      <ActivityIndicator color="#ffffff" />
-                    ) : (
-                      <ThemedText style={styles.saveButtonText}>Log it</ThemedText>
-                    )}
-                  </Pressable>
-                  {parseError && <ThemedText style={styles.error}>{parseError}</ThemedText>}
-                </ThemedView>
+                  <Text style={[styles.noteText, { color: p.soft }]}>
+                    {parsing ? 'reading your order…' : "say it however you'd say it"}
+                  </Text>
+                </InkCard>
+                <PrimaryButton
+                  onPress={handleParse}
+                  disabled={!sentence.trim() || parsing}
+                  busy={parsing}
+                  label="log it"
+                />
+                {parseError && <Text style={[styles.error, { color: p.cal }]}>{parseError}</Text>}
 
-                <ThemedText type="small" themeColor="textSecondary" style={styles.orLabel}>
-                  or look it up
-                </ThemedText>
+                <Text style={[styles.orLabel, { color: p.soft }]}>or look it up</Text>
 
                 <TextInput
                   value={query}
                   onChangeText={setQuery}
-                  placeholder="Search foods…"
-                  placeholderTextColor="#9098a3"
-                  style={styles.input}
+                  placeholder="search foods…"
+                  placeholderTextColor={p.soft}
+                  style={inputStyle}
                   autoCorrect={false}
                 />
-                {searching && <ActivityIndicator style={styles.searchSpinner} />}
+                {searching && <ActivityIndicator color={p.cal} style={styles.searchSpinner} />}
                 {results.length > 0 && (
-                  <View style={styles.resultsBox}>
-                    {results.map((food) => (
-                      <Pressable key={food.id} onPress={() => pickFood(food)} style={styles.resultRow}>
-                        <ThemedText>{food.name}</ThemedText>
-                        <ThemedText type="small" themeColor="textSecondary">
+                  <InkCard shape={3} shadow={3} style={styles.resultsBox}>
+                    {results.map((food, i) => (
+                      <Pressable
+                        key={food.id}
+                        onPress={() => pickFood(food)}
+                        style={[styles.resultRow, i > 0 && { borderTopWidth: 1.5, borderStyle: 'dashed', borderTopColor: p.track }]}
+                      >
+                        <Text style={[styles.itemName, { color: p.ink }]}>{food.name}</Text>
+                        <Text style={[styles.itemMeta, { color: p.soft }]}>
                           {/* The brand is the whole point once branded products are in
                               the table: searching "quest bar" surfaces a row named only
                               "APPLE PIE", which is unidentifiable without it. */}
                           {food.brand ? `${food.brand} · ` : ''}
                           {Math.round(food.calories)} cal / {food.serving_label}
-                        </ThemedText>
+                        </Text>
                       </Pressable>
                     ))}
-                  </View>
+                  </InkCard>
                 )}
 
-                <ThemedView type="backgroundElement" style={styles.form}>
-                  <ThemedText type="small" themeColor="textSecondary">
-                    Or enter it directly
-                  </ThemedText>
+                <InkCard shape={1} style={styles.form}>
+                  <Text style={[styles.formTitle, { color: p.ink }]}>or enter it by hand</Text>
                   <TextInput
                     value={form.name}
                     onChangeText={(v) => setField('name', v)}
                     placeholder="What did you eat?"
-                    placeholderTextColor="#9098a3"
-                    style={styles.input}
+                    placeholderTextColor={p.soft}
+                    style={inputStyle}
                   />
                   <TextInput
                     value={form.qty}
                     onChangeText={(v) => setField('qty', v)}
                     placeholder="Quantity (optional, e.g. 1 cup)"
-                    placeholderTextColor="#9098a3"
-                    style={styles.input}
+                    placeholderTextColor={p.soft}
+                    style={inputStyle}
                   />
                   <View style={styles.macroRow}>
                     <NumberField label="cal" value={form.calories} onChangeText={(v) => setField('calories', v)} />
-                    <NumberField label="P" value={form.protein} onChangeText={(v) => setField('protein', v)} />
-                    <NumberField label="C" value={form.carbs} onChangeText={(v) => setField('carbs', v)} />
-                    <NumberField label="F" value={form.fat} onChangeText={(v) => setField('fat', v)} />
+                    <NumberField label="protein" value={form.protein} onChangeText={(v) => setField('protein', v)} />
+                    <NumberField label="carbs" value={form.carbs} onChangeText={(v) => setField('carbs', v)} />
+                    <NumberField label="fat" value={form.fat} onChangeText={(v) => setField('fat', v)} />
                   </View>
-                </ThemedView>
+                </InkCard>
 
-                {error && <ThemedText style={styles.error}>{error}</ThemedText>}
+                {error && <Text style={[styles.error, { color: p.cal }]}>{error}</Text>}
 
-                <Pressable
+                <PrimaryButton
                   onPress={handleSave}
                   disabled={!isValid || saving}
-                  style={[styles.saveButton, (!isValid || saving) && styles.saveButtonDisabled]}
-                >
-                  {saving ? (
-                    <ActivityIndicator color="#ffffff" />
-                  ) : (
-                    <ThemedText style={styles.saveButtonText}>Add to {MEAL_LABELS[meal]}</ThemedText>
-                  )}
-                </Pressable>
+                  busy={saving}
+                  label={`add to ${MEAL_LABELS[meal].toLowerCase()}`}
+                />
               </>
             )}
           </ScrollView>
       </SafeAreaView>
-    </ThemedView>
+    </View>
+  );
+}
+
+/** The big tangerine button with the hard ink shadow. */
+function PrimaryButton({
+  label,
+  onPress,
+  disabled,
+  busy,
+}: {
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+  busy?: boolean;
+}) {
+  const p = usePicnic();
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!disabled, busy: !!busy }}
+      style={({ pressed }) => [
+        styles.primary,
+        { backgroundColor: p.cal, borderColor: p.ink, shadowColor: p.shadow },
+        disabled && styles.disabled,
+        // Pressing pushes it into the paper: it moves onto its own shadow.
+        pressed && styles.primaryPressed,
+      ]}
+    >
+      {busy ? (
+        <ActivityIndicator color={p.onAccent} />
+      ) : (
+        <Text style={[styles.primaryText, { color: p.onAccent }]}>{label}</Text>
+      )}
+    </Pressable>
   );
 }
 
@@ -566,18 +603,18 @@ function NumberField({
   value: string;
   onChangeText: (v: string) => void;
 }) {
+  const p = usePicnic();
   return (
     <View style={styles.numberField}>
-      <ThemedText type="small" themeColor="textSecondary">
-        {label}
-      </ThemedText>
+      <Text style={[styles.numberLabel, { color: p.soft }]}>{label}</Text>
       <TextInput
         value={value}
         onChangeText={onChangeText}
         placeholder="0"
-        placeholderTextColor="#9098a3"
+        placeholderTextColor={p.soft}
         keyboardType="numeric"
-        style={styles.numberInput}
+        accessibilityLabel={label}
+        style={[styles.numberInput, { borderColor: p.inkSoft, backgroundColor: p.field, color: p.ink }]}
       />
     </View>
   );
@@ -631,146 +668,250 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  hem: {
+    height: 16,
+    overflow: 'hidden',
+    borderBottomWidth: 2,
+    borderStyle: 'dashed',
+  },
   safeArea: {
     flex: 1,
   },
   scrollContent: {
-    padding: Spacing.four,
-    gap: Spacing.three,
+    padding: 20,
+    paddingBottom: 40,
+    gap: 14,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  title: {
+    fontFamily: Type.display,
+    fontSize: 26,
+  },
+  quietLink: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 15,
+    textDecorationLine: 'underline',
+  },
+  dateRow: {
+    flexDirection: 'row',
+  },
+  datePill: {
+    paddingHorizontal: 6,
+  },
   mealPicker: {
     flexDirection: 'row',
-    gap: Spacing.two,
+    flexWrap: 'wrap',
+    gap: 6,
   },
   mealChip: {
-    borderWidth: 2,
-    borderRadius: Spacing.four,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.one,
+    minHeight: 38,
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+    borderTopLeftRadius: 19,
+    borderBottomLeftRadius: 19,
+    borderTopRightRadius: 8,
+    borderBottomRightRadius: 8,
+  },
+  mealChipText: {
+    fontFamily: Type.display,
+    fontSize: 14,
+  },
+  hint: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 14,
+    marginTop: -6,
   },
   input: {
-    borderWidth: 1,
-    borderColor: '#1E1B1622',
-    borderRadius: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two + 2,
+    borderWidth: 2,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     fontSize: 16,
-    color: Brand.ink,
-    backgroundColor: Brand.paper,
+    fontFamily: Type.bodyMedium,
+  },
+  sentenceCard: {
+    padding: 14,
+    gap: 6,
   },
   sentenceInput: {
-    minHeight: 72,
+    minHeight: 84,
     textAlignVertical: 'top',
+    fontFamily: Type.bodyMedium,
+    fontSize: 18,
+    lineHeight: 25,
   },
-  parseButton: {
-    backgroundColor: Brand.blue,
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
+  noteText: {
+    fontFamily: Type.note,
+    fontSize: 19,
   },
   orLabel: {
     textAlign: 'center',
+    fontFamily: Type.note,
+    fontSize: 21,
+    marginTop: 4,
+  },
+  tagBody: {
+    paddingVertical: 10,
+    paddingRight: 8,
+    paddingLeft: 42,
   },
   parsedRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.two,
-    paddingVertical: Spacing.one,
-    borderBottomWidth: 1,
-    borderBottomColor: '#1E1B1614',
+    gap: 8,
   },
   parsedMain: {
     flex: 1,
     gap: 2,
   },
+  itemName: {
+    fontFamily: Type.bodyBold,
+    fontSize: 15,
+  },
+  itemMeta: {
+    fontFamily: Type.body,
+    fontSize: 13,
+  },
+  itemCal: {
+    fontFamily: Type.bodyBold,
+    fontSize: 16,
+  },
+  removeButton: {
+    width: 36,
+    height: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  remove: {
+    fontFamily: Type.bodyBold,
+    fontSize: 22,
+    lineHeight: 26,
+  },
   editBox: {
-    gap: Spacing.two,
-    paddingVertical: Spacing.two,
-    borderBottomWidth: 1,
-    borderBottomColor: '#1E1B1614',
+    gap: 8,
+    paddingRight: 6,
   },
   editActions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center',
-    gap: Spacing.four,
+    gap: 16,
   },
-  remove: {
-    fontSize: 22,
-    lineHeight: 24,
-    color: Brand.coral,
-    paddingHorizontal: Spacing.one,
+  smallButton: {
+    borderWidth: 2,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 9,
+    borderBottomRightRadius: 13,
+    borderBottomLeftRadius: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    shadowOffset: { width: 2, height: 2 },
+  },
+  smallButtonText: {
+    fontFamily: Type.display,
+    fontSize: 15,
+  },
+  totals: {
+    padding: 12,
+    gap: 4,
   },
   totalsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingTop: Spacing.one,
+    alignItems: 'baseline',
   },
   totalsLabel: {
-    flex: 1,
+    fontFamily: Type.display,
+    fontSize: 16,
+  },
+  totalsCal: {
+    fontFamily: Type.bodyBold,
+    fontSize: 26,
+  },
+  totalsUnit: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 14,
+  },
+  totalsMacros: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 14,
+    textAlign: 'right',
   },
   startOver: {
     alignItems: 'center',
   },
   searchSpinner: {
-    marginTop: -Spacing.two,
+    marginTop: -6,
   },
   resultsBox: {
-    borderWidth: 1,
-    borderColor: '#1E1B1622',
-    borderRadius: Spacing.two,
     overflow: 'hidden',
   },
   resultRow: {
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
-    borderBottomWidth: 1,
-    borderBottomColor: '#1E1B1614',
+    paddingHorizontal: 14,
+    paddingVertical: 10,
     gap: 2,
   },
   form: {
-    borderRadius: Spacing.four,
-    padding: Spacing.four,
-    gap: Spacing.two,
+    padding: 16,
+    gap: 8,
+  },
+  formTitle: {
+    fontFamily: Type.display,
+    fontSize: 16,
   },
   macroRow: {
     flexDirection: 'row',
-    gap: Spacing.two,
+    gap: 6,
   },
   numberField: {
     flex: 1,
-    gap: 2,
+    gap: 3,
+  },
+  numberLabel: {
+    fontFamily: Type.bodyBold,
+    fontSize: 12,
   },
   numberInput: {
-    borderWidth: 1,
-    borderColor: '#1E1B1622',
-    borderRadius: Spacing.two,
-    paddingHorizontal: Spacing.two,
-    paddingVertical: Spacing.two,
-    fontSize: 16,
-    color: Brand.ink,
-    backgroundColor: Brand.paper,
+    borderWidth: 2,
+    borderRadius: 9,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
+    fontSize: 15,
+    fontFamily: Type.bodyBold,
   },
   error: {
-    color: Brand.coral,
+    fontFamily: Type.bodyMedium,
   },
-  saveButton: {
-    backgroundColor: Brand.green,
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
+  primary: {
+    minHeight: 54,
     alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2.5,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 12,
+    borderBottomRightRadius: 17,
+    borderBottomLeftRadius: 11,
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    shadowOffset: { width: 4, height: 4 },
+    marginRight: 4,
+    marginBottom: 4,
   },
-  saveButtonDisabled: {
+  primaryPressed: {
+    transform: [{ translateX: 3 }, { translateY: 3 }],
+    shadowOffset: { width: 1, height: 1 },
+  },
+  primaryText: {
+    fontFamily: Type.display,
+    fontSize: 20,
+  },
+  disabled: {
     opacity: 0.5,
-  },
-  saveButtonText: {
-    color: '#ffffff',
-    fontWeight: '600',
   },
 });

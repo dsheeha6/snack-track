@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { Modal, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+
+import { InkCard, MasonJar } from '@/components/picnic/pieces';
+import { usePicnic } from '@/components/picnic/tokens';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Brand, Spacing } from '@/constants/theme';
+import { Brand, Spacing, Type } from '@/constants/theme';
 import { TAP_OUNCES } from '@/lib/water';
 
 type WaterCardProps = {
@@ -29,42 +32,41 @@ export function WaterCard({ ounces, target, onAdd, onUndo, onChangeTarget }: Wat
     setSheetKey((k) => k + 1);
     setSheetOpen(true);
   };
+  const p = usePicnic();
   const pct = target > 0 ? ounces / target : 0;
-  const widthPct = Math.max(0, Math.min(1, pct)) * 100;
   const remaining = target - ounces;
 
   return (
-    <ThemedView type="backgroundElement" style={styles.card}>
-      <View style={styles.headerRow}>
-        <View style={styles.headerLeft}>
-          <View style={styles.dot} />
-          <ThemedText type="smallBold">water</ThemedText>
+    <InkCard shape={3} style={styles.card}>
+      <View style={styles.row}>
+        <MasonJar fraction={pct} width={56} />
+        <View style={styles.body}>
+          <View style={styles.headerRow}>
+            <Text style={[styles.title, { color: p.ink }]}>water</Text>
+            <Text style={[styles.amount, { color: p.soft }]}>
+              {round(ounces)} of {round(target)} oz
+            </Text>
+          </View>
+          <Text style={[styles.amount, { color: p.soft }]}>
+            {remaining > 0 ? `${round(remaining)} oz to go` : "jar's full. nice."}
+          </Text>
+          <View style={styles.actions}>
+            <Pressable
+              onPress={() => onAdd(TAP_OUNCES)}
+              style={[styles.addButton, { backgroundColor: p.water, borderColor: p.ink, shadowColor: p.shadow }]}
+            >
+              <Text style={[styles.addButtonText, { color: p.onAccent }]}>+ {TAP_OUNCES} oz</Text>
+            </Pressable>
+            <Pressable onPress={openSheet} hitSlop={8} style={styles.secondary}>
+              <Text style={[styles.secondaryText, { color: p.soft }]}>custom</Text>
+            </Pressable>
+            {onUndo && (
+              <Pressable onPress={onUndo} hitSlop={8} style={styles.secondary}>
+                <Text style={[styles.secondaryText, { color: p.soft }]}>undo</Text>
+              </Pressable>
+            )}
+          </View>
         </View>
-        <ThemedText type="small" themeColor="textSecondary">
-          {round(ounces)} / {round(target)} oz
-        </ThemedText>
-      </View>
-
-      <View style={styles.track}>
-        <View style={[styles.fill, { width: `${widthPct}%` }]} />
-      </View>
-
-      <ThemedText type="small" themeColor="textSecondary">
-        {remaining > 0 ? `${round(remaining)} oz to go` : 'Goal reached — nice.'}
-      </ThemedText>
-
-      <View style={styles.actions}>
-        <Pressable onPress={() => onAdd(TAP_OUNCES)} style={styles.addButton}>
-          <ThemedText style={styles.addButtonText}>+ {TAP_OUNCES} oz</ThemedText>
-        </Pressable>
-        <Pressable onPress={openSheet} hitSlop={8} style={styles.secondary}>
-          <ThemedText type="linkPrimary">custom</ThemedText>
-        </Pressable>
-        {onUndo && (
-          <Pressable onPress={onUndo} hitSlop={8} style={styles.secondary}>
-            <ThemedText type="linkPrimary">undo</ThemedText>
-          </Pressable>
-        )}
       </View>
 
       <WaterSheet
@@ -81,7 +83,7 @@ export function WaterCard({ ounces, target, onAdd, onUndo, onChangeTarget }: Wat
           setSheetOpen(false);
         }}
       />
-    </ThemedView>
+    </InkCard>
   );
 }
 
@@ -188,9 +190,30 @@ function round(n: number): number {
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: Spacing.four,
-    padding: Spacing.four,
-    gap: Spacing.two,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+  },
+  body: {
+    flex: 1,
+    gap: 6,
+  },
+  title: {
+    fontFamily: Type.display,
+    fontSize: 18,
+  },
+  amount: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 14,
+  },
+  secondaryText: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 14,
+    textDecorationLine: 'underline',
   },
   headerRow: {
     flexDirection: 'row',
@@ -227,14 +250,20 @@ const styles = StyleSheet.create({
     marginTop: Spacing.one,
   },
   addButton: {
-    backgroundColor: Brand.blue,
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.two + 2,
-    paddingHorizontal: Spacing.four,
+    borderWidth: 2.5,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 9,
+    borderBottomRightRadius: 13,
+    borderBottomLeftRadius: 10,
+    paddingVertical: 7,
+    paddingHorizontal: 16,
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    shadowOffset: { width: 3, height: 3 },
   },
   addButtonText: {
-    color: '#ffffff',
-    fontWeight: '600',
+    fontFamily: Type.display,
+    fontSize: 16,
   },
   secondary: {
     paddingVertical: Spacing.two,

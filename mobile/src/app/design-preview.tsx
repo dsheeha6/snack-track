@@ -1,0 +1,91 @@
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AddEntryModal } from '@/components/add-entry-modal';
+import { DateStepper } from '@/components/date-stepper';
+import { Bento, Gingham, InkCard, Knot, Logo, Plate, Twist } from '@/components/picnic/pieces';
+import { usePicnic } from '@/components/picnic/tokens';
+import { WaterCard } from '@/components/water-card';
+import { Type } from '@/constants/theme';
+import { localDateString } from '@/lib/meals';
+
+/**
+ * Dev-only page at /design-preview: the picnic pieces with sample numbers, so
+ * the look can be checked without signing in. Renders nothing in a release build.
+ */
+export default function DesignPreview() {
+  const p = usePicnic();
+  const [sheetOpen, setSheetOpen] = useState(false);
+  if (!__DEV__) return null;
+  const today = localDateString();
+  return (
+    <View style={{ flex: 1, backgroundColor: p.bg }}>
+      <Gingham />
+      <SafeAreaView style={{ flex: 1 }}>
+        <ScrollView contentContainerStyle={styles.content}>
+          <Logo height={30} />
+          <Pressable onPress={() => setSheetOpen(true)} accessibilityRole="button">
+            <Text style={{ fontFamily: Type.display, color: p.ink, textDecorationLine: 'underline' }}>open the add sheet</Text>
+          </Pressable>
+          <View style={{ flexDirection: 'row' }}>
+            <InkCard shape={2} shadow={2.5} borderWidth={2} style={{ paddingHorizontal: 6 }}>
+              <DateStepper date={today} onChange={() => {}} max={today} />
+            </InkCard>
+          </View>
+          <View style={{ alignSelf: 'center', marginTop: 18 }}>
+            <Plate size={250} fraction={0.56}>
+              <Text style={[styles.label, { color: p.ink }]}>on the plate</Text>
+              <Text style={[styles.number, { color: p.ink }]}>1,615</Text>
+              <Text style={[styles.of, { color: p.soft }]}>of 2,900 cal</Text>
+              <Text style={[styles.left, { color: p.ink }]}>1,285 left</Text>
+            </Plate>
+            <View style={{ position: 'absolute', right: -22, top: -40 }}>
+              <Twist size={78} pose="sit" />
+            </View>
+          </View>
+          <Text style={[styles.note, { color: p.ink, backgroundColor: p.labelBg }]}>nice! 1,285 left on the plate.</Text>
+          <Bento
+            items={[
+              { key: 'protein', label: 'protein', current: 118, target: 180, unit: ' g', color: p.protein },
+              { key: 'carbs', label: 'carbs', current: 210, target: 365, unit: ' g', color: p.carbs },
+              { key: 'fat', label: 'fat', current: 52, target: 80, unit: ' g', color: p.fat },
+              { key: 'fiber', label: 'fiber', current: 22, target: 38, unit: ' g', color: p.fiber },
+            ]}
+          />
+          <WaterCard ounces={48} target={100} onAdd={() => {}} onUndo={() => {}} onChangeTarget={() => {}} />
+          <InkCard shape="tag" shadow={3} tilt={-0.8} style={styles.tag}>
+            <Text style={[styles.meal, { color: p.ink }]}>lunch</Text>
+            <Text style={{ fontFamily: Type.body, fontSize: 15, color: p.ink }}>chipotle chicken bowl, extra rice · 880</Text>
+          </InkCard>
+          <View style={{ flexDirection: 'row', gap: 4 }}>
+            <Knot />
+            <Knot />
+            <Knot />
+            <Twist size={60} pose="dance" />
+            <Twist size={60} pose="wave" />
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+      <AddEntryModal
+        visible={sheetOpen}
+        defaultMeal="dinner"
+        eatenOn={today}
+        onClose={() => setSheetOpen(false)}
+        onSave={async () => setSheetOpen(false)}
+        onSaveMany={async () => setSheetOpen(false)}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: { padding: 20, gap: 16, paddingBottom: 60 },
+  label: { fontFamily: Type.displaySemi, fontSize: 14 },
+  number: { fontFamily: Type.bodyBold, fontSize: 42, lineHeight: 46, letterSpacing: -1 },
+  of: { fontFamily: Type.body, fontSize: 14 },
+  left: { fontFamily: Type.bodyBold, fontSize: 15, marginTop: 6 },
+  note: { alignSelf: 'center', fontFamily: Type.note, fontSize: 23, paddingHorizontal: 10 },
+  tag: { paddingTop: 10, paddingBottom: 12, paddingRight: 14, paddingLeft: 46, gap: 4 },
+  meal: { fontFamily: Type.display, fontSize: 18 },
+});

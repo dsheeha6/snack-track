@@ -7,22 +7,24 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
-// Brand tokens from PRODUCT.md / reference/prototype/index.html. Full hand-drawn
-// treatment (wobble borders, offset shadows) is deferred — see PRODUCT.md's
-// porting note — this is just the color/type swap so the app isn't template-blue.
+// Muted "picnic" palette, picked by Danny 2026-11-29 on the design canvas
+// (https://claude.ai/artifact/3wFj1FdF1vKqtujifkyvtA, page "Direction v3").
+// The old bright keys are kept so screens not yet restyled still compile and
+// pick up the muted shades: green = matcha, coral = tangerine, blue/teal = sky.
+// The full per-mode token set for restyled screens is in components/picnic/tokens.ts.
 export const Brand = {
-  cream: '#FFF3D6',
-  paper: '#FFFCF2',
-  ink: '#1E1B16',
-  green: '#12A150',
-  lime: '#C9E870',
-  yellow: '#FFC53D',
-  coral: '#FF6B4A',
-  pink: '#FF9EC4',
-  teal: '#2BB5AF',
-  blue: '#4C7DFF',
-  purple: '#9B6BFF',
-  clay: '#E8663C',
+  cream: '#F3ECDD',
+  paper: '#FBF7EE',
+  ink: '#2A2521',
+  green: '#7E9A4E',
+  lime: '#DDE5CC',
+  yellow: '#DDAA3B',
+  coral: '#D97A45',
+  pink: '#C48797',
+  teal: '#6E9FBF',
+  blue: '#6E9FBF',
+  purple: '#9C7A54',
+  clay: '#C2553F',
 } as const;
 
 export const Colors = {
@@ -30,16 +32,28 @@ export const Colors = {
     text: Brand.ink,
     background: Brand.cream,
     backgroundElement: Brand.paper,
-    backgroundSelected: '#F5EFD9',
-    textSecondary: '#6B6558',
+    backgroundSelected: '#F4DCCB',
+    textSecondary: '#6B6259',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#EFE7D8',
+    background: '#1B1916',
+    backgroundElement: '#26221E',
+    backgroundSelected: '#4A2F20',
+    textSecondary: '#A99F91',
   },
+} as const;
+
+// Loaded in app/_layout.tsx from @expo-google-fonts. Numbers always use the
+// body family (the design's rule: numbers are never hand-drawn).
+export const Type = {
+  display: 'ShantellSans_700Bold',
+  displaySemi: 'ShantellSans_600SemiBold',
+  body: 'DMSans_400Regular',
+  bodyMedium: 'DMSans_500Medium',
+  bodyBold: 'DMSans_700Bold',
+  note: 'Caveat_700Bold',
+  logo: 'BagelFatOne_400Regular',
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;

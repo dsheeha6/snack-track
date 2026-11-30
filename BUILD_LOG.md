@@ -5,6 +5,78 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-11-29 — Upgraded to Expo SDK 58
+
+Danny's phone updated Expo Go to SDK 58, which refuses SDK 57 projects (and iPhone
+Expo Go only ever runs the newest SDK), so the app moved to SDK 58: expo 58.1,
+react-native 0.88.1, react 19.3, gesture-handler 3.3, reanimated 4.7,
+worklets 0.13, react-native-svg 15.16, all expo-* packages ~58.
+
+- **Install trap:** `expo install expo@^58` then `--fix` failed with npm
+  ERESOLVE because `package-lock.json` still pinned SDK 57 packages. Fix was to
+  delete the lock file and `node_modules` and `npm install` fresh (the new lock
+  file belongs in the same commit). `@types/react` needed a separate `npm install -D
+  @types/react@~19.3.0`; `expo install --check` is now clean.
+- **Code change:** React Native 0.88's `useColorScheme()` returns
+  `'light' | 'dark' | null` (no more `'unspecified'`), which broke `use-theme.ts`.
+- **Verified:** `tsc` clean, `expo install --check` clean, web bundle runs
+  (`/design-preview`, all fonts and SVGs). **Not verified:** the native bundle
+  on the phone; Danny is opening it in Expo Go.
+
+---
+
+## 2026-11-29 — Design: picnic look chosen, Today restyled (first build step)
+
+Danny ran a design pass on the canvas https://claude.ai/artifact/3wFj1FdF1vKqtujifkyvtA
+(pages Direction v1-v3) and picked: **muted palette, Twist the pretzel mascot,
+logo B (salted pretzel-dough Bagel Fat One), knot app icon (tangerine light /
+ink dark), picnic style** (gingham, calories as a plate whose rim fills, macros
+as a bento box, water as a mason jar, meals as luggage tags). Direction v3 also
+has designs for logging a meal, Week, and onboarding. The Figma file
+"Snack Track — Hand-Drawn" exists but is empty (the Starter MCP cap was used up).
+
+- **Foundations:** `react-native-svg` + four `@expo-google-fonts` packages
+  (Shantell Sans, DM Sans, Caveat, Bagel Fat One), loaded in `app/_layout.tsx`.
+  `constants/theme.ts` now holds the muted palette (old `Brand` keys kept, so
+  unrestyled screens pick up muted shades) and a `Type` font map; `ThemedText`
+  uses it. Per-mode tokens in `components/picnic/tokens.ts`.
+- **Pieces** in `components/picnic/pieces.tsx`: Gingham, InkCard (uneven corners +
+  hard offset shadow drawn as a second box), Twist (sit/wave/dance), Knot, Logo,
+  Plate, MasonJar, Bento.
+- **Restyled:** Today (`today-screen.tsx`), WaterCard, DateStepper, tab bar.
+  Today also gets a "what did you eat?" bar at the bottom that opens the add
+  sheet for the current meal. The "Signed in as" line is gone.
+- **Web gotchas:** an `<Svg>` is not position:relative on web, so an absolutely
+  positioned View sibling paints over it (the plate's shadow is now a circle
+  inside the SVG). Use `transform="..."` strings, not `rotation`/`origin`/`translate`
+  props, which become invalid DOM attributes. Gingham's `<Svg>` needs explicit
+  `width="100%" height="100%"`.
+- **Verified:** `tsc` clean. `/design-preview` (dev-only route, renders nothing
+  in release) shows the pieces with sample numbers; checked on web in light and
+  dark: all seven fonts load, plate/bento/jar/tag render. **Not verified:** the
+  real Today screen with live data (needs a signed-in account), and on a phone.
+  Twist's cream "sticker" edge in dark mode only works on iOS (shadow-based).
+- **Later the same day — add sheet and Week restyled.** `add-entry-modal.tsx`:
+  gingham hem, "what'd you eat?" / "here's what i got" titles, tag-shaped meal
+  chips, the sentence box as an ink card, parsed items as luggage tags (the one
+  being edited gets a tangerine edge), a mustard "this meal" totals card, and a
+  shared tangerine `PrimaryButton` that presses into its shadow. Logic untouched.
+  `week-screen.tsx`: the bar chart is now seven mini plates on a stitched table
+  runner (rim = share of target; unlogged past days say "day off"; over shows
+  "+N" with no red), a pretzel-knot streak card ("N of the last 14 days"), a
+  warm one-line summary, the four stats in a bento tray, and the picked day as a
+  luggage tag. "on target" is relabeled "days near target" (same ±10% rule).
+- **Verified:** `tsc` clean; the add sheet opens from `/design-preview` and
+  renders as designed (meal chips fixed to fit one row at 375px). **Not
+  verified:** the review step (needs a signed-in parse) and Week with real data.
+  On Android, the primary button's hard shadow won't show (it uses iOS/web
+  shadow props); cards use InkCard's drawn shadow and are fine everywhere.
+- **Next:** onboarding (its new strictness step waits on Danny's OK to amend
+  PRODUCT.md's "no red states" rule), app icon, then the nutrient and water
+  sheets that still use the old plain style.
+
+---
+
 ## 2026-11-21 — Six more chains official (29 of 57); Buffalo Wild Wings refreshed
 
 Supabase had auto-paused after a week idle; restored first.

@@ -1,3 +1,8 @@
+import { BagelFatOne_400Regular } from '@expo-google-fonts/bagel-fat-one';
+import { Caveat_700Bold } from '@expo-google-fonts/caveat';
+import { DMSans_400Regular, DMSans_500Medium, DMSans_700Bold } from '@expo-google-fonts/dm-sans';
+import { ShantellSans_600SemiBold, ShantellSans_700Bold } from '@expo-google-fonts/shantell-sans';
+import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, usePathname, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
@@ -34,6 +39,19 @@ function OnboardingGate({ children }: { children: React.ReactNode }) {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const [fontsLoaded, fontError] = useFonts({
+    ShantellSans_600SemiBold,
+    ShantellSans_700Bold,
+    DMSans_400Regular,
+    DMSans_500Medium,
+    DMSans_700Bold,
+    Caveat_700Bold,
+    BagelFatOne_400Regular,
+  });
+  // Hold the splash until the fonts are in, so nothing flashes in the system
+  // font first. A font that fails to load falls back to the system font
+  // rather than blocking the app.
+  if (!fontsLoaded && !fontError) return null;
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <AuthProvider>

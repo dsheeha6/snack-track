@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AddEntryModal } from '@/components/add-entry-modal';
 import { DateStepper } from '@/components/date-stepper';
 import { EntryRow } from '@/components/entry-row';
-import { MacroBar } from '@/components/macro-bar';
 import { NutrientSheet } from '@/components/nutrient-sheet';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import { Bento, Gingham, InkCard, Logo, Plate, Twist, type BentoItem } from '@/components/picnic/pieces';
+import { usePicnic } from '@/components/picnic/tokens';
 import { WaterCard } from '@/components/water-card';
-import { Brand, Spacing } from '@/constants/theme';
+import { Spacing, Type } from '@/constants/theme';
 import { useAuth } from '@/lib/auth-context';
 import { biometricLabel } from '@/lib/biometrics';
 import { addEntries, addEntry, deleteEntry, fetchEntries, type Entry, type NewEntry } from '@/lib/entries';
-import { dayLabel, guessMealSlot, localDateString, MEAL_COLORS, MEAL_LABELS, MEAL_SLOTS, type MealSlot } from '@/lib/meals';
+import { guessMealSlot, localDateString, MEAL_LABELS, MEAL_SLOTS, type MealSlot } from '@/lib/meals';
 import {
   fiberTargetFor,
   NUTRIENT_INFO,
@@ -81,16 +81,9 @@ function missingNote(shown: NutrientKey[], missingFiber: number, missingSugar: n
   return `${n} ${n === 1 ? 'item has' : 'items have'} no ${names.join(' or ')} info, so ${names.length === 1 ? 'that total' : 'those totals'} may read a little low.`;
 }
 
-const BAR_COLORS: Partial<Record<NutrientKey, string>> = {
-  protein: Brand.coral,
-  carbs: Brand.yellow,
-  fat: Brand.teal,
-  fiber: Brand.green,
-  sugar: Brand.pink,
-};
-
 export function TodayScreen() {
-  const { session, signOut, biometricKind, biometricEnabled, setBiometricEnabled } = useAuth();
+  const { signOut, biometricKind, biometricEnabled, setBiometricEnabled } = useAuth();
+  const p = usePicnic();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [water, setWater] = useState<WaterEntry[]>([]);
@@ -272,42 +265,80 @@ export function TodayScreen() {
     }
   };
 
+  const calTarget = profile?.target_calories ?? 0;
+  const calLeft = calTarget - totals.calories;
+  const bentoItems: BentoItem[] =
+    profile && nutrientPrefs
+      ? nutrientPrefs.shown
+          .filter((k) => k !== 'calories')
+          .map((k) => ({
+            key: k,
+            label: NUTRIENT_INFO[k].label,
+            current: totals[k],
+            target: targetFor(k, profile, nutrientPrefs),
+            unit: NUTRIENT_INFO[k].unit,
+            color: p[BENTO_COLOR[k]],
+          }))
+      : [];
+
   return (
-    <ThemedView style={styles.container}>
+    <View style={[styles.container, { backgroundColor: p.bg }]}>
+      <Gingham />
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
         <ScrollView contentContainerStyle={styles.scrollContent}>
-          <ThemedText type="small" themeColor="textSecondary">
-            Signed in as {session?.user.email}
-          </ThemedText>
-          <ThemedText type="title" style={styles.title}>
-            {dayLabel(eatenOn, today)}
-          </ThemedText>
-          <DateStepper date={eatenOn} onChange={viewDate} max={today} />
+          <View style={styles.headerRow}>
+            <Logo height={30} />
+          </View>
 
-          {loadError && <ThemedText style={styles.error}>{loadError}</ThemedText>}
+          <View style={styles.dateRow}>
+            <InkCard shape={2} shadow={2.5} borderWidth={2} style={styles.datePill}>
+              <DateStepper date={eatenOn} onChange={viewDate} max={today} />
+            </InkCard>
+          </View>
+
+          {loadError && <ThemedText style={[styles.error, { color: p.cal }]}>{loadError}</ThemedText>}
 
           {profile && nutrientPrefs ? (
             <>
-              <ThemedView type="backgroundElement" style={styles.card}>
-                {nutrientPrefs.shown.map((k) => (
-                  <MacroBar
-                    key={k}
-                    label={NUTRIENT_INFO[k].label}
-                    current={totals[k]}
-                    target={targetFor(k, profile, nutrientPrefs)}
-                    unit={NUTRIENT_INFO[k].unit}
-                    color={BAR_COLORS[k]}
-                  />
-                ))}
-                {missingNote(nutrientPrefs.shown, totals.missingFiber, totals.missingSugar) && (
-                  <ThemedText type="small" themeColor="textSecondary">
-                    {missingNote(nutrientPrefs.shown, totals.missingFiber, totals.missingSugar)}
-                  </ThemedText>
-                )}
+              <View style={styles.plateWrap}>
+                <Plate size={250} fraction={calTarget > 0 ? totals.calories / calTarget : 0}>
+                  <Text style={[styles.plateLabel, { color: p.ink }]}>on the plate</Text>
+                  <Text style={[styles.plateNumber, { color: p.ink }]}>{fmt(totals.calories)}</Text>
+                  <Text style={[styles.plateOf, { color: p.soft }]}>of {fmt(calTarget)} cal</Text>
+                  <Text style={[styles.plateLeft, { color: p.ink }]}>
+                    {calLeft >= 0 ? `${fmt(calLeft)} left` : `${fmt(-calLeft)} over`}
+                  </Text>
+                </Plate>
+                <View style={[styles.twist, p.dark && styles.twistSticker]} pointerEvents="none">
+                  <Twist size={78} pose="sit" />
+                </View>
+              </View>
+
+              <Text style={[styles.note, { color: p.ink, backgroundColor: p.labelBg }]}>
+                {plateLine(entries.length, totals.calories, calTarget)}
+              </Text>
+
+              {bentoItems.length > 0 && (
+                <View style={styles.section}>
+                  <View style={styles.sectionHeader}>
+                    <Text style={[styles.sectionTitle, { color: p.ink, backgroundColor: p.labelBg }]}>macros</Text>
+                    <Pressable onPress={openNutrientSheet} hitSlop={8}>
+                      <Text style={[styles.link, { color: p.ink, backgroundColor: p.labelBg }]}>choose what you track</Text>
+                    </Pressable>
+                  </View>
+                  <Bento items={bentoItems} />
+                  {missingNote(nutrientPrefs.shown, totals.missingFiber, totals.missingSugar) && (
+                    <ThemedText type="small" themeColor="textSecondary" style={{ backgroundColor: p.labelBg }}>
+                      {missingNote(nutrientPrefs.shown, totals.missingFiber, totals.missingSugar)}
+                    </ThemedText>
+                  )}
+                </View>
+              )}
+              {bentoItems.length === 0 && (
                 <Pressable onPress={openNutrientSheet} hitSlop={8} style={styles.customize}>
-                  <ThemedText type="linkPrimary">choose what you track</ThemedText>
+                  <Text style={[styles.link, { color: p.ink, backgroundColor: p.labelBg }]}>choose what you track</Text>
                 </Pressable>
-              </ThemedView>
+              )}
 
               <WaterCard
                 ounces={waterOunces}
@@ -317,27 +348,28 @@ export function TodayScreen() {
                 onChangeTarget={handleWaterTarget}
               />
 
-              {MEAL_SLOTS.map((slot) => {
+              {MEAL_SLOTS.map((slot, i) => {
                 const mealEntries = entries.filter((e) => e.meal === slot);
+                const mealCal = mealEntries.reduce((a, e) => a + Number(e.calories), 0);
                 return (
-                  <ThemedView key={slot} type="backgroundElement" style={styles.card}>
-                    <ThemedView style={styles.mealHeader}>
-                      <ThemedView style={[styles.mealDot, { backgroundColor: MEAL_COLORS[slot] }]} />
-                      <ThemedText type="smallBold" style={styles.mealTitle}>
-                        {MEAL_LABELS[slot]}
-                      </ThemedText>
+                  <InkCard key={slot} shape="tag" shadow={3} tilt={TILTS[i % TILTS.length]} style={styles.tag}>
+                    <View style={styles.mealHeader}>
+                      <Text style={[styles.mealTitle, { color: p.ink }]}>{MEAL_LABELS[slot].toLowerCase()}</Text>
+                      {mealCal > 0 && <Text style={[styles.mealTotal, { color: p.soft }]}>{fmt(mealCal)}</Text>}
                       <Pressable onPress={() => setModalMeal(slot)} hitSlop={8}>
-                        <ThemedText type="linkPrimary">+ add</ThemedText>
+                        <Text style={[styles.addLink, { color: p.ink }]}>+ add</Text>
                       </Pressable>
-                    </ThemedView>
+                    </View>
                     {mealEntries.length === 0 ? (
-                      <ThemedText type="small" themeColor="textSecondary">
-                        Nothing here yet.
-                      </ThemedText>
+                      <Text style={[styles.empty, { color: p.soft }]}>nothing yet. just say what you ate.</Text>
                     ) : (
-                      mealEntries.map((entry) => <EntryRow key={entry.id} entry={entry} onDelete={handleDelete} />)
+                      mealEntries.map((entry) => (
+                        <View key={entry.id} style={[styles.entryDivider, { borderTopColor: p.track }]}>
+                          <EntryRow entry={entry} onDelete={handleDelete} />
+                        </View>
+                      ))
                     )}
-                  </ThemedView>
+                  </InkCard>
                 );
               })}
             </>
@@ -351,18 +383,32 @@ export function TodayScreen() {
               style={styles.signOut}
               hitSlop={8}
             >
-              <ThemedText type="linkPrimary">
+              <Text style={[styles.link, { color: p.ink, backgroundColor: p.labelBg }]}>
                 {biometricEnabled
                   ? `Turn off ${biometricLabel(biometricKind)} lock`
                   : `Lock with ${biometricLabel(biometricKind)}`}
-              </ThemedText>
+              </Text>
             </Pressable>
           )}
 
           <Pressable onPress={signOut} style={styles.signOut}>
-            <ThemedText type="linkPrimary">Sign out</ThemedText>
+            <Text style={[styles.link, { color: p.ink, backgroundColor: p.labelBg }]}>Sign out</Text>
           </Pressable>
         </ScrollView>
+
+        <View style={[styles.dock, { backgroundColor: p.card, borderTopColor: p.ink }]}>
+          <Pressable
+            onPress={() => setModalMeal(guessMealSlot())}
+            accessibilityRole="button"
+            accessibilityLabel="Log something you ate"
+            style={[styles.sayIt, { backgroundColor: p.bg, borderColor: p.ink, shadowColor: p.shadow }]}
+          >
+            <Text style={[styles.sayItText, { color: p.soft }]}>what did you eat?</Text>
+            <View style={[styles.sendButton, { backgroundColor: p.cal, borderColor: p.ink }]}>
+              <Text style={[styles.sendArrow, { color: p.onAccent }]}>↑</Text>
+            </View>
+          </Pressable>
+        </View>
       </SafeAreaView>
 
       <AddEntryModal
@@ -387,8 +433,35 @@ export function TodayScreen() {
           onSave={handleSaveNutrients}
         />
       )}
-    </ThemedView>
+    </View>
   );
+}
+
+const BENTO_COLOR: Record<NutrientKey, 'cal' | 'protein' | 'carbs' | 'fat' | 'fiber' | 'sugar'> = {
+  calories: 'cal',
+  protein: 'protein',
+  carbs: 'carbs',
+  fat: 'fat',
+  fiber: 'fiber',
+  sugar: 'sugar',
+};
+
+// Tags sit a touch crooked, like they were hung by hand.
+const TILTS = [-0.8, 0.6, -0.4, 0.9];
+
+function fmt(n: number): string {
+  return Math.round(n).toLocaleString('en-US');
+}
+
+// Twist's line under the plate. Plain and warm in every case: going over is
+// information, not a failure, and an empty day is just an empty day.
+function plateLine(count: number, eaten: number, target: number): string {
+  if (count === 0) return 'fresh plate. just say what you ate.';
+  if (target <= 0) return 'nice! keep it coming.';
+  const left = target - eaten;
+  if (left < 0) return `${fmt(-left)} over today. no biggie.`;
+  if (left < target * 0.15) return 'almost a full plate. nice one!';
+  return `nice! ${fmt(left)} left on the plate.`;
 }
 
 const styles = StyleSheet.create({
@@ -399,35 +472,122 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    paddingHorizontal: Spacing.four,
+    paddingHorizontal: 20,
     paddingTop: Spacing.three,
-    gap: Spacing.three,
+    paddingBottom: 110,
+    gap: 16,
   },
-  title: {
-    fontSize: 32,
-    lineHeight: 40,
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
-  card: {
-    borderRadius: Spacing.four,
-    padding: Spacing.four,
-    gap: Spacing.two,
+  dateRow: {
+    flexDirection: 'row',
+  },
+  datePill: {
+    paddingHorizontal: 6,
+  },
+  plateWrap: {
+    alignSelf: 'center',
+    marginTop: 18,
+  },
+  twist: {
+    position: 'absolute',
+    right: -22,
+    top: -40,
+  },
+  twistSticker: {
+    // Cream "sticker" edge so his dark ink doesn't vanish on dark paper.
+    shadowColor: '#EFE7D8',
+    shadowOpacity: 1,
+    shadowRadius: 1.5,
+    shadowOffset: { width: 0, height: 0 },
+  },
+  plateLabel: {
+    fontFamily: Type.displaySemi,
+    fontSize: 14,
+  },
+  plateNumber: {
+    fontFamily: Type.bodyBold,
+    fontSize: 42,
+    lineHeight: 46,
+    letterSpacing: -1,
+  },
+  plateOf: {
+    fontFamily: Type.body,
+    fontSize: 14,
+  },
+  plateLeft: {
+    fontFamily: Type.bodyBold,
+    fontSize: 15,
+    marginTop: 6,
+  },
+  note: {
+    alignSelf: 'center',
+    fontFamily: Type.note,
+    fontSize: 23,
+    paddingHorizontal: 10,
+    paddingVertical: 2,
+    marginTop: -4,
+  },
+  section: {
+    gap: 8,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  sectionTitle: {
+    fontFamily: Type.display,
+    fontSize: 18,
+    paddingHorizontal: 6,
+  },
+  link: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 14,
+    textDecorationLine: 'underline',
+    paddingHorizontal: 6,
+  },
+  tag: {
+    paddingTop: 10,
+    paddingBottom: 12,
+    paddingRight: 14,
+    paddingLeft: 46,
+    gap: 4,
   },
   mealHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.two,
-    backgroundColor: 'transparent',
-  },
-  mealDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
+    gap: 8,
+    minHeight: 36,
   },
   mealTitle: {
     flex: 1,
+    fontFamily: Type.display,
+    fontSize: 18,
+  },
+  mealTotal: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 14,
+  },
+  addLink: {
+    fontFamily: Type.display,
+    fontSize: 15,
+    textDecorationLine: 'underline',
+    paddingLeft: 6,
+  },
+  empty: {
+    fontFamily: Type.note,
+    fontSize: 21,
+  },
+  entryDivider: {
+    borderTopWidth: 1.5,
+    borderStyle: 'dashed',
   },
   error: {
-    color: Brand.coral,
+    fontFamily: Type.bodyMedium,
   },
   customize: {
     alignSelf: 'flex-start',
@@ -436,6 +596,51 @@ const styles = StyleSheet.create({
   signOut: {
     alignItems: 'center',
     marginTop: Spacing.three,
-    marginBottom: Spacing.four,
+  },
+  dock: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 12,
+    borderTopWidth: 2.5,
+    borderStyle: 'dashed',
+  },
+  sayIt: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderWidth: 2.5,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 16,
+    borderBottomRightRadius: 22,
+    borderBottomLeftRadius: 14,
+    paddingVertical: 6,
+    paddingRight: 6,
+    paddingLeft: 16,
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    shadowOffset: { width: 3, height: 3 },
+    elevation: 0,
+  },
+  sayItText: {
+    flex: 1,
+    fontFamily: Type.bodyMedium,
+    fontSize: 17,
+  },
+  sendButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 2.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sendArrow: {
+    fontFamily: Type.bodyBold,
+    fontSize: 22,
+    lineHeight: 26,
   },
 });

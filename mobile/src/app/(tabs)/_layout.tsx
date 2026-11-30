@@ -1,6 +1,6 @@
 import { Redirect, Tabs } from 'expo-router';
 
-import { Brand } from '@/constants/theme';
+import { Type } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth-context';
 
@@ -21,9 +21,12 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: Brand.green,
+        tabBarActiveTintColor: theme.text,
         tabBarInactiveTintColor: theme.textSecondary,
-        tabBarStyle: { backgroundColor: theme.backgroundElement },
+        tabBarActiveBackgroundColor: theme.backgroundSelected,
+        tabBarStyle: { backgroundColor: theme.backgroundElement, borderTopWidth: 2.5, borderTopColor: theme.text },
+        tabBarLabelStyle: { fontFamily: Type.display, fontSize: 16 },
+        tabBarItemStyle: { borderRadius: 18, marginHorizontal: 24, marginVertical: 6 },
         // With no icon supplied, React Navigation renders a placeholder that
         // shows as a "⏷" glyph on web and reads as a broken asset. Two text
         // labels are enough for two tabs, and installing a whole icon font for
