@@ -12,8 +12,9 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Brand, Spacing } from '@/constants/theme';
+import { Gingham, InkCard, Logo, Twist } from '@/components/picnic/pieces';
+import { usePicnic } from '@/components/picnic/tokens';
+import { Brand, Spacing, Type } from '@/constants/theme';
 import { useAuth } from '@/lib/auth-context';
 
 // Two ways in, code first.
@@ -27,6 +28,8 @@ type Mode = 'code' | 'password';
 type Step = 'email' | 'code-sent';
 
 export function SignInScreen() {
+  const p = usePicnic();
+  const inputColors = { color: p.ink, backgroundColor: p.field, borderColor: p.inkSoft };
   const { sendCode, verifyCode, signInWithPassword, signUpWithPassword } = useAuth();
   const [mode, setMode] = useState<Mode>('code');
   const [step, setStep] = useState<Step>('email');
@@ -132,7 +135,8 @@ export function SignInScreen() {
   };
 
   return (
-    <ThemedView style={styles.container}>
+    <View style={[styles.container, { backgroundColor: p.bg }]}>
+      <Gingham />
       <SafeAreaView style={styles.safeArea}>
         {/* The iOS number pad has no Return key, so on the code step the button is
             the only way to submit -- and the keyboard was sitting on top of it.
@@ -148,11 +152,12 @@ export function SignInScreen() {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
         >
-        <ThemedText type="title" style={styles.title}>
-          SNACK TRACK
-        </ThemedText>
+        <View style={styles.brand}>
+          <Twist size={96} pose="wave" />
+          <Logo height={44} />
+        </View>
 
-        <ThemedView type="backgroundElement" style={styles.card}>
+        <InkCard shape={1} style={styles.card}>
           {step === 'code-sent' ? (
             <>
               <ThemedText type="subtitle">Enter your code</ThemedText>
@@ -163,14 +168,14 @@ export function SignInScreen() {
                 value={code}
                 onChangeText={(v) => setCode(v.replace(/\D/g, '').slice(0, 10))}
                 placeholder="12345678"
-                placeholderTextColor="#9098a3"
+                placeholderTextColor={p.soft}
                 keyboardType="number-pad"
                 textContentType="oneTimeCode"
                 autoComplete="one-time-code"
                 autoFocus
                 returnKeyType="done"
                 onSubmitEditing={() => codeOk && handleVerify()}
-                style={[styles.input, styles.codeInput]}
+                style={[styles.input, inputColors, styles.codeInput]}
               />
               <Feedback error={error} notice={notice} />
               <Button label="Sign in" onPress={handleVerify} disabled={!codeOk} busy={busy} />
@@ -214,12 +219,12 @@ export function SignInScreen() {
                 value={email}
                 onChangeText={setEmail}
                 placeholder="you@example.com"
-                placeholderTextColor="#9098a3"
+                placeholderTextColor={p.soft}
                 autoCapitalize="none"
                 autoCorrect={false}
                 keyboardType="email-address"
                 textContentType="emailAddress"
-                style={styles.input}
+                style={[styles.input, inputColors]}
               />
 
               {mode === 'password' && (
@@ -227,11 +232,11 @@ export function SignInScreen() {
                   value={password}
                   onChangeText={setPassword}
                   placeholder="Password (8+ characters)"
-                  placeholderTextColor="#9098a3"
+                  placeholderTextColor={p.soft}
                   secureTextEntry
                   autoCapitalize="none"
                   textContentType={isSignUp ? 'newPassword' : 'password'}
-                  style={styles.input}
+                  style={[styles.input, inputColors]}
                 />
               )}
 
@@ -274,11 +279,11 @@ export function SignInScreen() {
               </View>
             </>
           )}
-        </ThemedView>
+        </InkCard>
         </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
@@ -305,7 +310,7 @@ function Button({
       disabled={disabled || busy}
       style={[styles.button, (disabled || busy) && styles.buttonDisabled]}
     >
-      {busy ? <ActivityIndicator color="#ffffff" /> : <ThemedText style={styles.buttonText}>{label}</ThemedText>}
+      {busy ? <ActivityIndicator color={Brand.ink} /> : <ThemedText style={styles.buttonText}>{label}</ThemedText>}
     </Pressable>
   );
 }
@@ -327,23 +332,21 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.four,
     gap: Spacing.four,
   },
-  title: {
-    textAlign: 'center',
+  brand: {
+    alignItems: 'center',
+    gap: Spacing.one,
   },
   card: {
-    borderRadius: Spacing.four,
     padding: Spacing.four,
     gap: Spacing.three,
   },
   input: {
-    borderWidth: 1,
-    borderColor: '#1E1B1622',
-    borderRadius: Spacing.two,
+    borderWidth: 2,
+    borderRadius: 12,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two + 2,
     fontSize: 16,
-    color: Brand.ink,
-    backgroundColor: Brand.paper,
+    fontFamily: Type.bodyMedium,
   },
   codeInput: {
     fontSize: 28,
@@ -351,8 +354,13 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   button: {
-    backgroundColor: Brand.green,
-    borderRadius: Spacing.two,
+    backgroundColor: Brand.coral,
+    borderWidth: 2.5,
+    borderColor: Brand.ink,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 12,
+    borderBottomRightRadius: 17,
+    borderBottomLeftRadius: 11,
     paddingVertical: Spacing.three,
     alignItems: 'center',
   },
@@ -360,8 +368,9 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   buttonText: {
-    color: '#ffffff',
-    fontWeight: '600',
+    color: Brand.ink,
+    fontFamily: Type.display,
+    fontSize: 18,
   },
   linkRow: {
     flexDirection: 'row',

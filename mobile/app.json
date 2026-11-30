@@ -8,11 +8,14 @@
     "scheme": "snacktrack",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": {
+        "light": "./assets/images/icon.png",
+        "dark": "./assets/images/icon-dark.png"
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#FFF3D6",
+        "backgroundColor": "#D97A45",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -28,9 +31,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FFF3D6",
+          "backgroundColor": "#F3ECDD",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 120,
+          "dark": {
+            "backgroundColor": "#1B1916",
+            "image": "./assets/images/splash-icon.png"
+          }
         }
       ],
       [

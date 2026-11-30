@@ -14,8 +14,8 @@ import { AddEntryModal } from '@/components/add-entry-modal';
 import { ChoiceGroup, NumberField, StepShell } from '@/components/onboarding/onboarding-ui';
 import { TargetsReview } from '@/components/onboarding/targets-review';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Brand, Spacing } from '@/constants/theme';
+import { InkCard } from '@/components/picnic/pieces';
+import { Brand, Spacing, Type } from '@/constants/theme';
 import { useAuth } from '@/lib/auth-context';
 import { addEntries, addEntry, type NewEntry } from '@/lib/entries';
 import { guessMealSlot, localDateString } from '@/lib/meals';
@@ -57,7 +57,7 @@ const CARDIO_OPTIONS: { value: number; label: string; caption: string }[] = [
 const GOAL_OPTIONS: { value: Goal; label: string; caption: string; color: string }[] = [
   { value: 'cut', label: 'Lose weight', caption: 'A steady deficit, nothing drastic', color: Brand.blue },
   { value: 'recomp', label: 'Stay about the same', caption: 'Recomp — a little under, plenty of protein', color: Brand.green },
-  { value: 'bulk', label: 'Gain weight', caption: 'A small surplus', color: Brand.purple },
+  { value: 'bulk', label: 'Gain weight', caption: 'A small surplus', color: Brand.pink },
   { value: 'track', label: 'Just curious', caption: 'No target to hit, just the numbers', color: Brand.yellow },
 ];
 
@@ -395,7 +395,7 @@ export function OnboardingFlow() {
                 <ThemedText style={styles.secondaryButtonText}>Log something</ThemedText>
               </Pressable>
             )}
-            <ThemedView type="backgroundElement" style={styles.tipCard}>
+            <InkCard shape={1} style={styles.tipCard}>
               <ThemedText type="smallBold">Two things worth knowing</ThemedText>
               <ThemedText type="small" themeColor="textSecondary">
                 Going over your target isn&apos;t a failure — it&apos;s just information, and the app will never
@@ -404,7 +404,7 @@ export function OnboardingFlow() {
               <ThemedText type="small" themeColor="textSecondary">
                 Missing days is normal. Come back after a week off and you&apos;ll get a normal screen.
               </ThemedText>
-            </ThemedView>
+            </InkCard>
           </StepShell>
 
           <AddEntryModal
@@ -433,19 +433,20 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.one,
   },
   secondaryButton: {
-    borderWidth: 2,
-    borderColor: Brand.green,
-    borderRadius: Spacing.three,
+    borderWidth: 2.5,
+    borderColor: Brand.coral,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 12,
+    borderBottomRightRadius: 17,
+    borderBottomLeftRadius: 11,
     paddingVertical: Spacing.three,
     alignItems: 'center',
   },
   secondaryButtonText: {
-    color: Brand.green,
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 18,
+    fontFamily: Type.display,
   },
   tipCard: {
-    borderRadius: Spacing.four,
     padding: Spacing.four,
     gap: Spacing.two,
   },

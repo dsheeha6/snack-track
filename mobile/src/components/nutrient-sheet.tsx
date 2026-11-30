@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
+import { usePicnic } from '@/components/picnic/tokens';
 import { ThemedView } from '@/components/themed-view';
-import { Brand, Spacing } from '@/constants/theme';
+import { Brand, Spacing, Type } from '@/constants/theme';
 import {
   defaultFiberTarget,
   defaultSugarTarget,
@@ -47,6 +48,7 @@ export function NutrientSheet({ visible, prefs, goal, calorieTarget, saving, err
     setShown((prev) => sortNutrients(prev.includes(k) ? prev.filter((x) => x !== k) : [...prev, k]));
   };
 
+  const pc = usePicnic();
   const pickPreset = (p: PresetKey) => setShown(sortNutrients(PRESETS[p].shown));
 
   const fiberValue = parseTarget(fiber);
@@ -57,7 +59,7 @@ export function NutrientSheet({ visible, prefs, goal, calorieTarget, saving, err
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose}>
         <Pressable style={styles.sheetWrap} onPress={() => {}}>
-          <ThemedView type="backgroundElement" style={styles.sheet}>
+          <ThemedView type="backgroundElement" style={[styles.sheet, { borderColor: pc.ink }]}>
             <ScrollView contentContainerStyle={styles.sheetContent} keyboardShouldPersistTaps="handled">
               <View style={styles.headerRow}>
                 <ThemedText type="subtitle">What you track</ThemedText>
@@ -138,7 +140,7 @@ export function NutrientSheet({ visible, prefs, goal, calorieTarget, saving, err
                   valid && onSave({ shown, fiberTarget: fiberValue ?? null, sugarTarget: sugarValue ?? null })
                 }
                 disabled={!valid || saving}
-                style={[styles.saveButton, (!valid || saving) && styles.disabled]}
+                style={[styles.saveButton, { borderColor: pc.ink }, (!valid || saving) && styles.disabled]}
               >
                 <ThemedText style={styles.saveText}>{saving ? 'Saving…' : 'Save'}</ThemedText>
               </Pressable>
@@ -161,6 +163,7 @@ function TargetField({
   onChange: (v: string) => void;
   placeholder: string;
 }) {
+  const pc = usePicnic();
   return (
     <View style={styles.targetRow}>
       <ThemedText type="small" themeColor="textSecondary" style={styles.targetLabel}>
@@ -170,9 +173,9 @@ function TargetField({
         value={value}
         onChangeText={onChange}
         placeholder={placeholder}
-        placeholderTextColor="#9098a3"
+        placeholderTextColor={pc.soft}
         keyboardType="numeric"
-        style={styles.input}
+        style={[styles.input, { color: pc.ink, backgroundColor: pc.field, borderColor: pc.inkSoft }]}
       />
       <ThemedText themeColor="textSecondary">g</ThemedText>
     </View>
@@ -197,8 +200,11 @@ const styles = StyleSheet.create({
     maxHeight: '90%',
   },
   sheet: {
-    borderTopLeftRadius: Spacing.four,
-    borderTopRightRadius: Spacing.four,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 24,
+    borderTopWidth: 3,
+    borderLeftWidth: 3,
+    borderRightWidth: 3,
   },
   sheetContent: {
     padding: Spacing.four,
@@ -216,22 +222,25 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   chip: {
-    borderWidth: 1,
-    borderColor: '#1E1B1633',
-    borderRadius: 999,
+    borderWidth: 2,
+    borderColor: '#8A7F72',
+    borderTopLeftRadius: 18,
+    borderBottomLeftRadius: 18,
+    borderTopRightRadius: 8,
+    borderBottomRightRadius: 8,
     paddingVertical: Spacing.one + 2,
     paddingHorizontal: Spacing.three,
   },
   chipOn: {
-    backgroundColor: Brand.ink,
+    backgroundColor: Brand.coral,
     borderColor: Brand.ink,
   },
   chipTextOn: {
-    color: Brand.paper,
+    color: Brand.ink,
   },
   divider: {
     height: 1,
-    backgroundColor: '#1E1B1614',
+    backgroundColor: '#8A7F7240',
     marginVertical: Spacing.two,
   },
   nutrientBlock: {
@@ -251,7 +260,7 @@ const styles = StyleSheet.create({
     height: 22,
     borderRadius: 6,
     borderWidth: 2,
-    borderColor: '#1E1B1655',
+    borderColor: '#8A7F72',
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 1,
@@ -264,10 +273,10 @@ const styles = StyleSheet.create({
     opacity: 0.55,
   },
   tick: {
-    color: '#ffffff',
+    color: '#FBF7EE',
     fontSize: 14,
     lineHeight: 16,
-    fontWeight: '700',
+    fontFamily: Type.bodyBold,
   },
   targetRow: {
     flexDirection: 'row',
@@ -280,28 +289,31 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    borderWidth: 1,
-    borderColor: '#1E1B1622',
-    borderRadius: Spacing.two,
+    borderWidth: 2,
+    borderRadius: 12,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
     fontSize: 16,
-    color: Brand.ink,
-    backgroundColor: Brand.paper,
+    fontFamily: Type.bodyBold,
   },
   error: {
     color: Brand.coral,
   },
   saveButton: {
-    backgroundColor: Brand.green,
-    borderRadius: Spacing.two,
+    backgroundColor: Brand.coral,
+    borderWidth: 2.5,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 12,
+    borderBottomRightRadius: 17,
+    borderBottomLeftRadius: 11,
     paddingVertical: Spacing.three,
     alignItems: 'center',
     marginTop: Spacing.two,
   },
   saveText: {
-    color: '#ffffff',
-    fontWeight: '600',
+    color: Brand.ink,
+    fontFamily: Type.display,
+    fontSize: 18,
   },
   disabled: {
     opacity: 0.5,

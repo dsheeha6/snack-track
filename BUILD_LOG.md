@@ -5,6 +5,33 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-11-29 — Picnic look on the rest of the app + knot app icon
+
+Danny confirmed the SDK 58 build works on his phone. Committed that (605f26a),
+then restyled everything still on the old look:
+
+- **Onboarding** (`onboarding-ui.tsx`): gingham, pretzel-knot progress, Twist
+  waving with one line per step, a napkin-hemmed sheet, choices as luggage tags
+  (goal colors: sky / matcha / rose / mustard), tangerine "next" button. Cards in
+  the steps and the targets screen are InkCards. **The strictness step from the
+  design is not built**: it changes behavior and PRODUCT.md's "no red states"
+  rule, which waits on Danny's OK.
+- **Water and "what you track" sheets:** inked top edge, theme-aware inputs,
+  tangerine/sky buttons; preset chips are tags (tangerine when picked).
+- **Sign-in and lock screens:** gingham, Twist + salted logo, InkCard, tangerine buttons.
+- **App icon:** pretzel knot (thinner rope plus one strand drawn over the
+  other so the twist reads) on tangerine, and a dark-mode version on near-black
+  with a cream edge. `app.json` now uses `ios.icon: { light, dark }` PNGs instead
+  of the Expo template's `expo.icon`; Android adaptive icon, monochrome, splash
+  (cream, with a dark variant) and favicon regenerated. The rendering script
+  isn't in the repo (scratch, uses `sharp`); the PNGs are. Icons only show in a
+  real build, not in Expo Go.
+- **Verified:** `tsc` clean; on web, sign-in and an onboarding step
+  (`/design-preview?show=onboarding`) match the canvas. **Not verified:** the
+  rest of onboarding end to end (needs a fresh account), and the icons in a build.
+
+---
+
 ## 2026-11-29 — Upgraded to Expo SDK 58
 
 Danny's phone updated Expo Go to SDK 58, which refuses SDK 57 projects (and iPhone

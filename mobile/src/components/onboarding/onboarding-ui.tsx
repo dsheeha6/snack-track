@@ -1,19 +1,44 @@
-// Shared furniture for the onboarding steps: the page frame with its progress
-// dots and Back/Next, a choice grid, and a labelled number box. Kept in one
+// Shared furniture for the onboarding steps: the page frame with its pretzel
+// progress and Back/Next, a choice list, and a labelled number box. Kept in one
 // place so every step looks identical and no step invents its own layout.
+//
+// Picnic look (design canvas, Direction v3 row 4): gingham behind, a napkin-
+// hemmed sheet holding the step, Twist peeking over its edge with a line per step.
 
-import { Pressable, ScrollView, StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type KeyboardTypeOptions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Brand, MaxContentWidth, Spacing } from '@/constants/theme';
+import { Gingham, Knot, Twist } from '@/components/picnic/pieces';
+import { TAG_RADII, usePicnic } from '@/components/picnic/tokens';
+import { MaxContentWidth, Type } from '@/constants/theme';
+
+// One line per step, in step order. Warm and short; never about the numbers.
+const TWIST_LINES = [
+  'hi! i’m twist.',
+  'quick math stuff, promise.',
+  'nearly done with the boring bits.',
+  'every bit counts.',
+  'zero’s a fine answer.',
+  'no wrong answers here.',
+  'that’s your plate!',
+  'go on, what’d you have?',
+];
 
 export function ProgressDots({ step, total }: { step: number; total: number }) {
+  const p = usePicnic();
   return (
-    <View style={styles.dots}>
+    <View
+      style={[styles.dots, { backgroundColor: p.labelBg, borderColor: p.ink }]}
+      accessibilityRole="progressbar"
+      accessibilityLabel={`Step ${step + 1} of ${total}`}
+    >
       {Array.from({ length: total }, (_, i) => (
-        <View key={i} style={[styles.dot, i <= step && styles.dotFilled]} />
+        <Knot
+          key={i}
+          size={24}
+          fill={i < step ? '#C68A4A' : i === step ? '#E2B47A' : p.card}
+          outline={i < step ? '#2A2521' : i === step ? p.cal : p.track}
+        />
       ))}
     </View>
   );
@@ -50,64 +75,77 @@ export function StepShell({
   onSkip,
   skipLabel = 'Skip for now',
 }: StepShellProps) {
+  const p = usePicnic();
   return (
-    <ThemedView style={styles.container}>
+    <View style={[styles.container, { backgroundColor: p.bg }]}>
+      <Gingham />
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-          <View style={styles.inner}>
+          <View style={styles.top}>
             <ProgressDots step={step} total={total} />
-            <ThemedText type="subtitle" style={styles.title}>
-              {title}
-            </ThemedText>
-            {subtitle ? (
-              <ThemedText themeColor="textSecondary" style={styles.subtitle}>
-                {subtitle}
-              </ThemedText>
-            ) : null}
+          </View>
 
-            <View style={styles.body}>{children}</View>
+          <View style={styles.twistRow}>
+            <Text style={[styles.twistLine, { color: p.ink, backgroundColor: p.labelBg }]}>
+              {TWIST_LINES[Math.min(step, TWIST_LINES.length - 1)]}
+            </Text>
+            <Twist size={74} pose="wave" />
+          </View>
 
-            {hint ? (
-              <ThemedText type="small" themeColor="textSecondary" style={styles.hint}>
-                {hint}
-              </ThemedText>
-            ) : null}
+          <View style={[styles.sheet, { backgroundColor: p.card, borderColor: p.ink }]}>
+            <View style={[styles.hem, { borderBottomColor: p.ink }]}>
+              <Gingham />
+            </View>
+            <View style={styles.inner}>
+              <Text style={[styles.title, { color: p.ink }]}>{title}</Text>
+              {subtitle ? <Text style={[styles.subtitle, { color: p.soft }]}>{subtitle}</Text> : null}
 
-            <Pressable
-              onPress={onNext}
-              disabled={nextDisabled}
-              style={[styles.primary, nextDisabled && styles.disabled]}
-            >
-              <ThemedText style={styles.primaryText}>{nextLabel}</ThemedText>
-            </Pressable>
+              <View style={styles.body}>{children}</View>
 
-            <View style={styles.footer}>
-              {onBack ? (
-                <Pressable onPress={onBack} hitSlop={8} style={styles.footerButton}>
-                  <ThemedText type="linkPrimary">Back</ThemedText>
-                </Pressable>
-              ) : (
-                <View style={styles.footerButton} />
-              )}
-              {onSkip ? (
-                <Pressable onPress={onSkip} hitSlop={8} style={styles.footerButton}>
-                  <ThemedText type="link" themeColor="textSecondary" style={styles.skip}>
-                    {skipLabel}
-                  </ThemedText>
-                </Pressable>
-              ) : (
-                <View style={styles.footerButton} />
-              )}
+              {hint ? <Text style={[styles.hint, { color: p.soft }]}>{hint}</Text> : null}
+
+              <Pressable
+                onPress={onNext}
+                disabled={nextDisabled}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: nextDisabled }}
+                style={({ pressed }) => [
+                  styles.primary,
+                  { backgroundColor: p.cal, borderColor: p.ink, shadowColor: p.shadow },
+                  nextDisabled && styles.disabled,
+                  pressed && styles.primaryPressed,
+                ]}
+              >
+                <Text style={[styles.primaryText, { color: p.onAccent }]}>{nextLabel.toLowerCase()}</Text>
+              </Pressable>
+
+              <View style={styles.footer}>
+                {onBack ? (
+                  <Pressable onPress={onBack} hitSlop={8} style={styles.footerButton}>
+                    <Text style={[styles.footerText, { color: p.soft }]}>‹ back</Text>
+                  </Pressable>
+                ) : (
+                  <View style={styles.footerButton} />
+                )}
+                {onSkip ? (
+                  <Pressable onPress={onSkip} hitSlop={8} style={styles.footerButton}>
+                    <Text style={[styles.footerText, styles.skip, { color: p.soft }]}>{skipLabel.toLowerCase()}</Text>
+                  </Pressable>
+                ) : (
+                  <View style={styles.footerButton} />
+                )}
+              </View>
             </View>
           </View>
         </ScrollView>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
 export type Choice<T> = { value: T; label: string; caption?: string; color?: string };
 
+/** Choices as luggage tags; the picked one goes tangerine-tinted with a hard shadow. */
 export function ChoiceGroup<T extends string | number>({
   options,
   value,
@@ -119,26 +157,36 @@ export function ChoiceGroup<T extends string | number>({
   onChange: (value: T) => void;
   columns?: number;
 }) {
+  const p = usePicnic();
   return (
-    <View style={[styles.choices, columns > 1 && styles.choicesGrid]}>
+    <View style={[styles.choices, columns > 1 && styles.choicesGrid]} accessibilityRole="radiogroup">
       {options.map((option) => {
         const selected = option.value === value;
         return (
           <Pressable
             key={String(option.value)}
             onPress={() => onChange(option.value)}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: selected }}
             style={[
               styles.choice,
-              columns > 1 && { flexBasis: `${100 / columns}%`, flexGrow: 1 },
+              TAG_RADII,
+              columns > 1 && { flexBasis: `${90 / columns}%`, flexGrow: 1 },
+              selected
+                ? { backgroundColor: p.calTint, borderColor: p.cal, borderWidth: 2.5, shadowColor: p.shadow }
+                : { backgroundColor: p.card, borderColor: p.ink, borderWidth: 2 },
               selected && styles.choiceSelected,
-              selected && option.color ? { borderColor: option.color, backgroundColor: `${option.color}22` } : null,
             ]}
           >
-            <ThemedText type="smallBold">{option.label}</ThemedText>
+            <View
+              style={[
+                styles.choiceHole,
+                { borderColor: p.ink, backgroundColor: option.color ?? p.bg },
+              ]}
+            />
+            <Text style={[styles.choiceLabel, { color: p.ink }]}>{option.label.toLowerCase()}</Text>
             {option.caption ? (
-              <ThemedText type="small" themeColor="textSecondary">
-                {option.caption}
-              </ThemedText>
+              <Text style={[styles.choiceCaption, { color: p.soft }]}>{option.caption}</Text>
             ) : null}
           </Pressable>
         );
@@ -166,28 +214,22 @@ export function NumberField({
   maxLength?: number;
   flex?: number;
 }) {
+  const p = usePicnic();
   return (
     <View style={[styles.fieldWrap, { flex }]}>
-      {label ? (
-        <ThemedText type="small" themeColor="textSecondary">
-          {label}
-        </ThemedText>
-      ) : null}
+      {label ? <Text style={[styles.fieldLabel, { color: p.ink }]}>{label}</Text> : null}
       <View style={styles.fieldRow}>
         <TextInput
           value={value}
           onChangeText={onChange}
           placeholder={placeholder}
-          placeholderTextColor="#9098a3"
+          placeholderTextColor={p.soft}
           keyboardType={keyboardType}
           maxLength={maxLength}
-          style={styles.input}
+          accessibilityLabel={label}
+          style={[styles.input, { borderColor: p.inkSoft, backgroundColor: p.field, color: p.ink }]}
         />
-        {suffix ? (
-          <ThemedText themeColor="textSecondary" style={styles.suffix}>
-            {suffix}
-          </ThemedText>
-        ) : null}
+        {suffix ? <Text style={[styles.suffix, { color: p.soft }]}>{suffix}</Text> : null}
       </View>
     </View>
   );
@@ -202,58 +244,105 @@ export const styles = StyleSheet.create({
   },
   scroll: {
     flexGrow: 1,
-    paddingHorizontal: Spacing.four,
-    paddingTop: Spacing.four,
-    paddingBottom: Spacing.five,
+    paddingTop: 12,
   },
-  inner: {
-    flex: 1,
-    width: '100%',
-    maxWidth: MaxContentWidth,
-    alignSelf: 'center',
-    gap: Spacing.three,
+  top: {
+    paddingHorizontal: 16,
+    alignItems: 'center',
   },
   dots: {
     flexDirection: 'row',
-    gap: Spacing.one + 2,
+    gap: 3,
+    borderWidth: 2,
+    borderRadius: 18,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
   },
-  dot: {
-    width: 22,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: '#1E1B1614',
+  twistRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 18,
+    marginTop: 6,
+    marginBottom: -26,
+    zIndex: 2,
   },
-  dotFilled: {
-    backgroundColor: Brand.green,
+  twistLine: {
+    flexShrink: 1,
+    fontFamily: Type.note,
+    fontSize: 22,
+    paddingHorizontal: 6,
+    textAlign: 'right',
+  },
+  sheet: {
+    flexGrow: 1,
+    borderTopWidth: 3,
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 26,
+    overflow: 'hidden',
+  },
+  hem: {
+    height: 14,
+    overflow: 'hidden',
+    borderBottomWidth: 2,
+    borderStyle: 'dashed',
+  },
+  inner: {
+    flexGrow: 1,
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    alignSelf: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 18,
+    paddingBottom: 32,
+    gap: 14,
   },
   title: {
+    fontFamily: Type.display,
     fontSize: 28,
-    lineHeight: 36,
+    lineHeight: 34,
   },
   subtitle: {
-    marginTop: -Spacing.two,
+    fontFamily: Type.body,
+    fontSize: 15,
+    lineHeight: 22,
+    marginTop: -6,
   },
   body: {
-    gap: Spacing.three,
-    paddingTop: Spacing.one,
+    gap: 12,
+    paddingTop: 2,
   },
   hint: {
-    marginTop: -Spacing.one,
+    fontFamily: Type.bodyMedium,
+    fontSize: 14,
+    marginTop: -4,
   },
   primary: {
     marginTop: 'auto',
-    backgroundColor: Brand.green,
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
+    minHeight: 56,
     alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2.5,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 12,
+    borderBottomRightRadius: 17,
+    borderBottomLeftRadius: 11,
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    shadowOffset: { width: 4, height: 4 },
+    marginRight: 4,
+  },
+  primaryPressed: {
+    transform: [{ translateX: 3 }, { translateY: 3 }],
+    shadowOffset: { width: 1, height: 1 },
   },
   primaryText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '700',
+    fontFamily: Type.display,
+    fontSize: 20,
   },
   disabled: {
-    opacity: 0.4,
+    opacity: 0.45,
   },
   footer: {
     flexDirection: 'row',
@@ -262,50 +351,78 @@ export const styles = StyleSheet.create({
   },
   footerButton: {
     minWidth: 80,
+    minHeight: 36,
+    justifyContent: 'center',
+  },
+  footerText: {
+    fontFamily: Type.bodyMedium,
+    fontSize: 15,
   },
   skip: {
     textAlign: 'right',
+    textDecorationLine: 'underline',
   },
   choices: {
-    gap: Spacing.two,
+    gap: 10,
   },
   choicesGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
   },
   choice: {
-    borderWidth: 2,
-    borderColor: '#1E1B1622',
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
-    paddingHorizontal: Spacing.three,
-    backgroundColor: Brand.paper,
-    gap: 2,
+    paddingVertical: 10,
+    paddingRight: 14,
+    paddingLeft: 42,
+    gap: 1,
+    marginRight: 3,
   },
   choiceSelected: {
-    borderColor: Brand.green,
-    backgroundColor: '#12A15015',
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    shadowOffset: { width: 3, height: 3 },
+  },
+  choiceHole: {
+    position: 'absolute',
+    left: 13,
+    top: '50%',
+    marginTop: -7.5,
+    width: 15,
+    height: 15,
+    borderRadius: 8,
+    borderWidth: 2.5,
+  },
+  choiceLabel: {
+    fontFamily: Type.display,
+    fontSize: 16,
+  },
+  choiceCaption: {
+    fontFamily: Type.body,
+    fontSize: 13,
   },
   fieldWrap: {
-    gap: Spacing.one,
+    gap: 4,
+  },
+  fieldLabel: {
+    fontFamily: Type.display,
+    fontSize: 15,
   },
   fieldRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.two,
+    gap: 8,
   },
   input: {
     flex: 1,
     borderWidth: 2,
-    borderColor: '#1E1B1622',
-    borderRadius: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two + 4,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
     fontSize: 18,
-    color: Brand.ink,
-    backgroundColor: Brand.paper,
+    fontFamily: Type.bodyBold,
   },
   suffix: {
     minWidth: 28,
+    fontFamily: Type.bodyMedium,
+    fontSize: 15,
   },
 });

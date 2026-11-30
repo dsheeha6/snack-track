@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useLocalSearchParams } from 'expo-router';
+
 import { AddEntryModal } from '@/components/add-entry-modal';
+import { ChoiceGroup, NumberField, StepShell } from '@/components/onboarding/onboarding-ui';
 import { DateStepper } from '@/components/date-stepper';
 import { Bento, Gingham, InkCard, Knot, Logo, Plate, Twist } from '@/components/picnic/pieces';
 import { usePicnic } from '@/components/picnic/tokens';
@@ -17,7 +20,27 @@ import { localDateString } from '@/lib/meals';
 export default function DesignPreview() {
   const p = usePicnic();
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [goal, setGoal] = useState<string | null>('recomp');
+  const { show } = useLocalSearchParams<{ show?: string }>();
   if (!__DEV__) return null;
+  // /design-preview?show=onboarding: one onboarding step with sample answers.
+  if (show === 'onboarding') {
+    return (
+      <StepShell step={5} total={8} title="What are you after?" subtitle="All four are equally valid, and you can switch whenever you like." onNext={() => {}} onBack={() => {}}>
+        <ChoiceGroup
+          value={goal}
+          onChange={setGoal}
+          options={[
+            { value: 'cut', label: 'Lose weight', caption: 'A steady deficit, nothing drastic', color: p.water },
+            { value: 'recomp', label: 'Stay about the same', caption: 'Recomp — a little under, plenty of protein', color: p.protein },
+            { value: 'bulk', label: 'Gain weight', caption: 'A small surplus', color: p.fat },
+            { value: 'track', label: 'Just curious', caption: 'No target to hit, just the numbers', color: p.carbs },
+          ]}
+        />
+        <NumberField label="Goal weight, if you have one" value="" onChange={() => {}} placeholder="optional" suffix="lb" />
+      </StepShell>
+    );
+  }
   const today = localDateString();
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>

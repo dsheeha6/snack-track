@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Brand, Spacing } from '@/constants/theme';
+import { Gingham, InkCard, Logo, Twist } from '@/components/picnic/pieces';
+import { usePicnic } from '@/components/picnic/tokens';
+import { Brand, Spacing, Type } from '@/constants/theme';
 import { useAuth } from '@/lib/auth-context';
 import { biometricLabel } from '@/lib/biometrics';
 
@@ -12,6 +13,7 @@ import { biometricLabel } from '@/lib/biometrics';
 // once automatically -- the whole point is that reopening the app is one glance,
 // not a tap then a glance -- and leaves a manual button if that's dismissed.
 export function LockScreen() {
+  const p = usePicnic();
   const { unlock, biometricKind, signOut } = useAuth();
   const [failed, setFailed] = useState(false);
   const prompted = useRef(false);
@@ -33,12 +35,14 @@ export function LockScreen() {
   };
 
   return (
-    <ThemedView style={styles.container}>
+    <View style={[styles.container, { backgroundColor: p.bg }]}>
+      <Gingham />
       <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="title" style={styles.title}>
-          SNACK TRACK
-        </ThemedText>
-        <ThemedView type="backgroundElement" style={styles.card}>
+        <View style={styles.title}>
+          <Twist size={84} pose="sit" />
+          <Logo height={40} />
+        </View>
+        <InkCard shape={2} style={styles.card}>
           <ThemedText type="subtitle">Locked</ThemedText>
           <ThemedText type="small" themeColor="textSecondary">
             {failed ? `Unlock with ${label} to pick up where you left off.` : `Waiting for ${label}…`}
@@ -49,9 +53,9 @@ export function LockScreen() {
           <Pressable onPress={signOut} hitSlop={8} style={styles.signOut}>
             <ThemedText type="linkPrimary">Sign out instead</ThemedText>
           </Pressable>
-        </ThemedView>
+        </InkCard>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
@@ -63,21 +67,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.four,
     gap: Spacing.four,
   },
-  title: { textAlign: 'center' },
+  title: { alignItems: 'center', gap: Spacing.one },
   card: {
-    borderRadius: Spacing.four,
     padding: Spacing.four,
     gap: Spacing.three,
   },
   button: {
-    backgroundColor: Brand.green,
-    borderRadius: Spacing.two,
+    backgroundColor: Brand.coral,
+    borderWidth: 2.5,
+    borderColor: Brand.ink,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 12,
+    borderBottomRightRadius: 17,
+    borderBottomLeftRadius: 11,
     paddingVertical: Spacing.three,
     alignItems: 'center',
   },
   buttonText: {
-    color: '#ffffff',
-    fontWeight: '600',
+    color: Brand.ink,
+    fontFamily: Type.display,
+    fontSize: 18,
   },
   signOut: {
     alignItems: 'center',

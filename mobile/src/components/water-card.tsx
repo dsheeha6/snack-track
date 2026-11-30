@@ -106,6 +106,7 @@ function WaterSheet({
   onAdd: (ounces: number) => void;
   onChangeTarget: (ounces: number) => void;
 }) {
+  const p = usePicnic();
   const [amount, setAmount] = useState('');
   const [goal, setGoal] = useState(String(round(target)));
 
@@ -124,7 +125,7 @@ function WaterSheet({
       <Pressable style={styles.backdrop} onPress={onClose}>
         {/* Swallows taps so pressing inside the sheet doesn't dismiss it. */}
         <Pressable style={styles.sheetWrap} onPress={() => {}}>
-          <ThemedView type="backgroundElement" style={styles.sheet}>
+          <ThemedView type="backgroundElement" style={[styles.sheet, { borderColor: p.ink }]}>
             <View style={styles.headerRow}>
               <ThemedText type="subtitle">Water</ThemedText>
               <Pressable onPress={onClose} hitSlop={10}>
@@ -140,15 +141,15 @@ function WaterSheet({
                 value={amount}
                 onChangeText={setAmount}
                 placeholder="12"
-                placeholderTextColor="#9098a3"
+                placeholderTextColor={p.soft}
                 keyboardType="numeric"
-                style={styles.input}
+                style={[styles.input, { color: p.ink, backgroundColor: p.field, borderColor: p.inkSoft }]}
               />
               <ThemedText themeColor="textSecondary">oz</ThemedText>
               <Pressable
                 onPress={() => amountValid && onAdd(amountValue)}
                 disabled={!amountValid}
-                style={[styles.sheetButton, !amountValid && styles.disabled]}
+                style={[styles.sheetButton, { backgroundColor: p.water, borderColor: p.ink }, !amountValid && styles.disabled]}
               >
                 <ThemedText style={styles.sheetButtonText}>Add</ThemedText>
               </Pressable>
@@ -164,15 +165,15 @@ function WaterSheet({
                 value={goal}
                 onChangeText={setGoal}
                 placeholder="64"
-                placeholderTextColor="#9098a3"
+                placeholderTextColor={p.soft}
                 keyboardType="numeric"
-                style={styles.input}
+                style={[styles.input, { color: p.ink, backgroundColor: p.field, borderColor: p.inkSoft }]}
               />
               <ThemedText themeColor="textSecondary">oz</ThemedText>
               <Pressable
                 onPress={() => goalValid && onChangeTarget(goalValue)}
                 disabled={!goalValid}
-                style={[styles.sheetButton, !goalValid && styles.disabled]}
+                style={[styles.sheetButton, { backgroundColor: p.cal, borderColor: p.ink }, !goalValid && styles.disabled]}
               >
                 <ThemedText style={styles.sheetButtonText}>Save</ThemedText>
               </Pressable>
@@ -277,8 +278,11 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   sheet: {
-    borderTopLeftRadius: Spacing.four,
-    borderTopRightRadius: Spacing.four,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 24,
+    borderTopWidth: 3,
+    borderLeftWidth: 3,
+    borderRightWidth: 3,
     padding: Spacing.four,
     paddingBottom: Spacing.six,
     gap: Spacing.two,
@@ -290,31 +294,33 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    borderWidth: 1,
-    borderColor: '#1E1B1622',
-    borderRadius: Spacing.two,
+    borderWidth: 2,
+    borderRadius: 12,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two + 2,
     fontSize: 16,
-    color: Brand.ink,
-    backgroundColor: Brand.paper,
+    fontFamily: Type.bodyBold,
   },
   sheetButton: {
-    backgroundColor: Brand.blue,
-    borderRadius: Spacing.two,
+    borderWidth: 2.5,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 9,
+    borderBottomRightRadius: 13,
+    borderBottomLeftRadius: 10,
     paddingVertical: Spacing.two + 2,
     paddingHorizontal: Spacing.four,
   },
   sheetButtonText: {
-    color: '#ffffff',
-    fontWeight: '600',
+    color: Brand.ink,
+    fontFamily: Type.display,
+    fontSize: 16,
   },
   disabled: {
     opacity: 0.5,
   },
   divider: {
     height: 1,
-    backgroundColor: '#1E1B1614',
+    backgroundColor: '#8A7F7240',
     marginVertical: Spacing.two,
   },
 });

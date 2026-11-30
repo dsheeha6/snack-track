@@ -8,8 +8,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { NumberField, StepShell } from '@/components/onboarding/onboarding-ui';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Brand, Spacing } from '@/constants/theme';
+import { InkCard } from '@/components/picnic/pieces';
+import { Brand, Spacing, Type } from '@/constants/theme';
 import {
   CALORIE_FLOOR,
   type ActivityTier,
@@ -98,17 +98,17 @@ export function TargetsReview({ step, total, draft, targets, saving, error, onBa
       nextDisabled={saving || (editing && !editsValid)}
       hint={error ?? floorWarning}
     >
-      <ThemedView type="backgroundElement" style={styles.headline}>
+      <InkCard shape={1} style={styles.headline}>
         <ThemedText style={styles.bigNumber}>{final.calories}</ThemedText>
         <ThemedText themeColor="textSecondary">calories a day</ThemedText>
         <View style={styles.macroRow}>
-          <Macro label="protein" grams={final.protein} color={Brand.coral} />
+          <Macro label="protein" grams={final.protein} color={Brand.green} />
           <Macro label="carbs" grams={final.carbs} color={Brand.yellow} />
-          <Macro label="fat" grams={final.fat} color={Brand.teal} />
+          <Macro label="fat" grams={final.fat} color={Brand.pink} />
         </View>
-      </ThemedView>
+      </InkCard>
 
-      <ThemedView type="backgroundElement" style={styles.card}>
+      <InkCard shape={1} style={styles.card}>
         <ThemedText type="smallBold">The maths</ThemedText>
         <Line
           label="What your body burns at rest"
@@ -130,10 +130,10 @@ export function TargetsReview({ step, total, draft, targets, saving, error, onBa
         <Line label="Protein" detail="about 1 g per pound of bodyweight" value={`${targets.protein} g`} />
         <Line label="Fat" detail="about 0.45 g per pound" value={`${targets.fat} g`} />
         <Line label="Carbs" detail="whatever calories are left over" value={`${targets.carbs} g`} />
-      </ThemedView>
+      </InkCard>
 
       {editing ? (
-        <ThemedView type="backgroundElement" style={styles.card}>
+        <InkCard shape={1} style={styles.card}>
           <ThemedText type="smallBold">Your numbers</ThemedText>
           <View style={styles.editRow}>
             <NumberField
@@ -167,7 +167,7 @@ export function TargetsReview({ step, total, draft, targets, saving, error, onBa
               Those need to be plain numbers.
             </ThemedText>
           ) : null}
-        </ThemedView>
+        </InkCard>
       ) : (
         <Pressable onPress={() => setEditing(true)} hitSlop={8} style={styles.editToggle}>
           <ThemedText type="linkPrimary">Set my own numbers instead</ThemedText>
@@ -180,13 +180,13 @@ export function TargetsReview({ step, total, draft, targets, saving, error, onBa
         </ThemedText>
       ) : null}
 
-      <ThemedView type="backgroundElement" style={styles.card}>
+      <InkCard shape={1} style={styles.card}>
         <ThemedText type="smallBold">What you'll see each day</ThemedText>
         <ThemedText type="small">{trackedList(draft.goal)}</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
           {PRESETS[presetForGoal(draft.goal)].why} Add or drop anything from the Today screen.
         </ThemedText>
-      </ThemedView>
+      </InkCard>
 
       <ThemedText type="small" themeColor="textSecondary">
         You can change all of this later, as often as you like.
@@ -238,7 +238,6 @@ function Line({
 
 const styles = StyleSheet.create({
   headline: {
-    borderRadius: Spacing.four,
     padding: Spacing.four,
     alignItems: 'center',
     gap: Spacing.one,
@@ -246,8 +245,8 @@ const styles = StyleSheet.create({
   bigNumber: {
     fontSize: 56,
     lineHeight: 64,
-    fontWeight: '700',
-    color: Brand.ink,
+    fontFamily: Type.bodyBold,
+    letterSpacing: -1,
   },
   macroRow: {
     flexDirection: 'row',
@@ -265,7 +264,6 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   card: {
-    borderRadius: Spacing.four,
     padding: Spacing.four,
     gap: Spacing.two,
   },
@@ -280,7 +278,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: '#1E1B1614',
+    backgroundColor: '#8A7F7240',
     marginVertical: Spacing.two,
   },
   editRow: {
