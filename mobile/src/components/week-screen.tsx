@@ -10,6 +10,7 @@ import { Type } from '@/constants/theme';
 import { fetchEntriesRange, type Entry } from '@/lib/entries';
 import { localDateString, shiftDate } from '@/lib/meals';
 import { supabase } from '@/lib/supabase';
+import { DEFAULT_TONE, readTone, type Tone } from '@/lib/tone';
 
 const HISTORY_DAYS = 30; // wide enough window to compute a real streak, not just the 7-day chart
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -53,6 +54,7 @@ export function WeekScreen() {
   const p = usePicnic();
   const today = localDateString();
   const [goal, setGoal] = useState<number | null>(null);
+  const [tone, setTone] = useState<Tone>(DEFAULT_TONE);
   const [allDays, setAllDays] = useState<DayTotal[]>([]);
   const [entriesByDate, setEntriesByDate] = useState<Map<string, Entry[]>>(new Map());
   const [selected, setSelected] = useState(today);
@@ -79,12 +81,15 @@ export function WeekScreen() {
     let cancelled = false;
     supabase
       .from('profiles')
-      .select('target_calories')
+      .select('target_calories, food_preferences')
       .single()
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) setLoadError(error.message);
-        else setGoal(data.target_calories);
+        else {
+          setGoal(data.target_calories);
+          setTone(readTone(data.food_preferences));
+        }
       });
     return () => {
       cancelled = true;
@@ -162,12 +167,17 @@ export function WeekScreen() {
                       <Text style={[isSelected || isToday ? styles.dowOn : styles.dow, { color: p.ink }]}>
                         {isToday ? 'today' : dow}
                       </Text>
-                      <MiniPlate fraction={goalValue > 0 ? day.calories / goalValue : 0} selected={isSelected} empty={empty} />
+                      <MiniPlate
+                        fraction={goalValue > 0 ? day.calories / goalValue : 0}
+                        selected={isSelected}
+                        empty={empty}
+                        color={tone === 'coach' && over > 0 ? p.over : undefined}
+                      />
                       <Text style={[styles.dayCal, { color: empty ? p.soft : p.ink }]}>
                         {empty ? '—' : Math.round(day.calories).toLocaleString('en-US')}
                       </Text>
-                      <Text style={[styles.dayNote, { color: p.soft }]}>
-                        {empty ? (isToday ? '' : 'day off') : over > 0 ? `+${over}` : ''}
+                      <Text style={[styles.dayNote, { color: tone === 'coach' && over > 0 ? p.overText : p.soft }]}>
+                        {empty ? (isToday ? '' : 'day off') : over > 0 && tone !== 'easygoing' ? `+${over}` : ''}
                       </Text>
                     </Pressable>
                   );
@@ -218,7 +228,7 @@ function weekLine(loggedDays: number): string {
   return `${loggedDays} of 7 days logged. a day off here and there is fine.`;
 }
 
-function MiniPlate({ fraction, selected, empty }: { fraction: number; selected: boolean; empty: boolean }) {
+function MiniPlate({ fraction, selected, empty, color }: { fraction: number; selected: boolean; empty: boolean; color?: string }) {
   const p = usePicnic();
   const r = 15;
   const circ = 2 * Math.PI * r;
@@ -242,7 +252,7 @@ function MiniPlate({ fraction, selected, empty }: { fraction: number; selected: 
           cy={22}
           r={r}
           fill="none"
-          stroke={p.cal}
+          stroke={color ?? p.cal}
           strokeWidth={5}
           strokeLinecap="round"
           strokeDasharray={`${filled} ${circ}`}

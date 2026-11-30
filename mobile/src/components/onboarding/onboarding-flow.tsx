@@ -13,6 +13,7 @@ import { useRouter } from 'expo-router';
 import { AddEntryModal } from '@/components/add-entry-modal';
 import { ChoiceGroup, NumberField, StepShell } from '@/components/onboarding/onboarding-ui';
 import { TargetsReview } from '@/components/onboarding/targets-review';
+import { TonePicker } from '@/components/picnic/tone-picker';
 import { ThemedText } from '@/components/themed-text';
 import { InkCard } from '@/components/picnic/pieces';
 import { Brand, Spacing, Type } from '@/constants/theme';
@@ -33,7 +34,7 @@ import {
 } from '@/lib/onboarding';
 import type { Goal, LifestyleFallback, Sex } from '@/lib/targets';
 
-const TOTAL_STEPS = 8;
+const TOTAL_STEPS = 9;
 
 const SEX_OPTIONS: { value: Sex; label: string; caption?: string }[] = [
   { value: 'female', label: 'Female' },
@@ -343,12 +344,26 @@ export function OnboardingFlow() {
       );
 
     case 6:
+      return (
+        <StepShell
+          step={6}
+          total={TOTAL_STEPS}
+          title="When you go over, how should we say it?"
+          subtitle="Same day, three ways. The number always shows, and nothing ever stops you logging. Change it any time."
+          onBack={back}
+          onNext={next}
+        >
+          <TonePicker value={draft.tone} onChange={(v) => set('tone', v)} />
+        </StepShell>
+      );
+
+    case 7:
       if (!targets) {
         // Only reachable if an earlier answer got cleared; send them back to it
         // rather than showing a broken sum.
         return (
           <StepShell
-            step={6}
+            step={7}
             total={TOTAL_STEPS}
             title="One thing's missing"
             subtitle="Go back a step or two and we'll have everything we need."
@@ -362,7 +377,7 @@ export function OnboardingFlow() {
       }
       return (
         <TargetsReview
-          step={6}
+          step={7}
           total={TOTAL_STEPS}
           draft={draft}
           targets={targets}
@@ -377,7 +392,7 @@ export function OnboardingFlow() {
       return (
         <>
           <StepShell
-            step={7}
+            step={8}
             total={TOTAL_STEPS}
             title={logged ? 'That’s it — you’re tracking' : 'Want to log something now?'}
             subtitle={

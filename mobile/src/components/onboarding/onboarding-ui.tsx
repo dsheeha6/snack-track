@@ -20,6 +20,7 @@ const TWIST_LINES = [
   'every bit counts.',
   'zero’s a fine answer.',
   'no wrong answers here.',
+  'chill or coach-y. your call.',
   'that’s your plate!',
   'go on, what’d you have?',
 ];

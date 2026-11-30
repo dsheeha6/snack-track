@@ -70,8 +70,15 @@ that are the same food said two ways. Danny ran it and reports it did well.
 ### No judgement
 This is the differentiator and the thing most trackers get wrong.
 
-- **No red states for going over.** Over is information, not failure. Show the
-  number plainly and move on.
+- **No red states for going over — unless the person asks for them.** Over is
+  information, not failure. Show the number plainly and move on.
+  **Danny's call, 2026-11-29:** people pick how strict the app is about "over"
+  during onboarding and can change it any time: *easygoing* (just the number),
+  *straight-up* (the default: says "N over" once, plainly, no red), or *coach
+  mode* (red when over, plus a heads-up on a log that would cross the target).
+  Coach mode is opt-in only, never a default. In every mode: the number always
+  shows, logging is never blocked or slowed, the copy never shames, and the
+  ~1,200 floor warning stays on.
 - **No shaming copy. Ever.** Not in empty states, not in notifications, not in
   streak breaks. Never "you blew it", "oops", "you were over again", or a sad face.
 - **No moralised food language.** No "good"/"bad", "clean", "cheat", "guilt-free",

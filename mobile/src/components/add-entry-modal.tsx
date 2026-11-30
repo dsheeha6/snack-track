@@ -11,6 +11,7 @@ import { searchFoods, type Food } from '@/lib/foods';
 import { MEAL_LABELS, MEAL_SLOTS, type MealSlot } from '@/lib/meals';
 import { confidenceNote, parseMeal, type ParsedItem } from '@/lib/parse-meal';
 import { rememberFood, touchPersonalFood } from '@/lib/personal-foods';
+import type { Tone } from '@/lib/tone';
 
 type AddEntryModalProps = {
   visible: boolean;
@@ -19,6 +20,11 @@ type AddEntryModalProps = {
   onClose: () => void;
   onSave: (entry: NewEntry) => Promise<void>;
   onSaveMany: (entries: NewEntry[]) => Promise<void>;
+  /** For the "today after this" line and coach mode's heads-up. All optional. */
+  tone?: Tone;
+  /** Calories already logged on `eatenOn`. */
+  dayCalories?: number;
+  calorieTarget?: number;
 };
 
 type Field = 'name' | 'qty' | 'calories' | 'protein' | 'carbs' | 'fat';
@@ -68,6 +74,9 @@ function AddEntryForm({
   onClose,
   onSave,
   onSaveMany,
+  tone,
+  dayCalories,
+  calorieTarget,
 }: Omit<AddEntryModalProps, 'visible'>) {
   const p = usePicnic();
   const [meal, setMeal] = useState<MealSlot>(defaultMeal);
@@ -270,6 +279,13 @@ function AddEntryForm({
     { calories: 0, protein: 0, carbs: 0, fat: 0 }
   );
 
+  // Only meaningful for the day the screen behind is showing; if the sheet's
+  // date was changed, we don't know that day's total, so say nothing.
+  const dayAfter =
+    dayCalories !== undefined && calorieTarget && date === eatenOn ? dayCalories + parsedTotals.calories : null;
+  const crossesTarget =
+    dayAfter !== null && calorieTarget !== undefined && dayCalories !== undefined && dayCalories <= calorieTarget && dayAfter > calorieTarget;
+
   const inputStyle = [styles.input, { borderColor: p.inkSoft, backgroundColor: p.field, color: p.ink }];
 
   return (
@@ -427,7 +443,25 @@ function AddEntryForm({
                   <Text style={[styles.totalsMacros, { color: p.ink }]}>
                     {round1(parsedTotals.protein)} protein · {round1(parsedTotals.carbs)} carbs · {round1(parsedTotals.fat)} fat
                   </Text>
+                  {dayAfter !== null && calorieTarget ? (
+                    <Text style={[styles.totalsMacros, { color: p.ink }]}>
+                      today → {Math.round(dayAfter).toLocaleString('en-US')} / {Math.round(calorieTarget).toLocaleString('en-US')}
+                    </Text>
+                  ) : null}
                 </InkCard>
+
+                {/* Coach mode only, and only on the log that crosses the line.
+                    It informs and never blocks: the add button is right below. */}
+                {tone === 'coach' && crossesTarget && dayAfter !== null && calorieTarget ? (
+                  <InkCard shape={3} shadow={3} fill={p.calTint} borderColor={p.over} style={styles.totals}>
+                    <Text style={[styles.totalsLabel, { color: p.ink }]}>heads up before this one</Text>
+                    <Text style={[styles.headsUp, { color: p.ink }]}>
+                      This puts today at {Math.round(dayAfter).toLocaleString('en-US')}, which is{' '}
+                      {Math.round(dayAfter - calorieTarget).toLocaleString('en-US')} past your{' '}
+                      {Math.round(calorieTarget).toLocaleString('en-US')}. Log it as is, or change an amount above.
+                    </Text>
+                  </InkCard>
+                ) : null}
 
                 {error && <Text style={[styles.error, { color: p.cal }]}>{error}</Text>}
 
@@ -842,6 +876,11 @@ const styles = StyleSheet.create({
     fontFamily: Type.bodyMedium,
     fontSize: 14,
     textAlign: 'right',
+  },
+  headsUp: {
+    fontFamily: Type.body,
+    fontSize: 15,
+    lineHeight: 21,
   },
   startOver: {
     alignItems: 'center',

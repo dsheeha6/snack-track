@@ -6,6 +6,8 @@ import { useLocalSearchParams } from 'expo-router';
 
 import { AddEntryModal } from '@/components/add-entry-modal';
 import { ChoiceGroup, NumberField, StepShell } from '@/components/onboarding/onboarding-ui';
+import { TonePicker } from '@/components/picnic/tone-picker';
+import type { Tone } from '@/lib/tone';
 import { DateStepper } from '@/components/date-stepper';
 import { Bento, Gingham, InkCard, Knot, Logo, Plate, Twist } from '@/components/picnic/pieces';
 import { usePicnic } from '@/components/picnic/tokens';
@@ -21,8 +23,17 @@ export default function DesignPreview() {
   const p = usePicnic();
   const [sheetOpen, setSheetOpen] = useState(false);
   const [goal, setGoal] = useState<string | null>('recomp');
+  const [tone, setTone] = useState<Tone>('straight');
   const { show } = useLocalSearchParams<{ show?: string }>();
   if (!__DEV__) return null;
+  // /design-preview?show=tone: the strictness step.
+  if (show === 'tone') {
+    return (
+      <StepShell step={6} total={9} title="When you go over, how should we say it?" subtitle="Same day, three ways. The number always shows, and nothing ever stops you logging. Change it any time." onNext={() => {}} onBack={() => {}}>
+        <TonePicker value={tone} onChange={setTone} />
+      </StepShell>
+    );
+  }
   // /design-preview?show=onboarding: one onboarding step with sample answers.
   if (show === 'onboarding') {
     return (

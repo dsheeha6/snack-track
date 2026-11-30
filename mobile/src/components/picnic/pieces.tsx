@@ -164,11 +164,13 @@ type PlateProps = {
   size?: number;
   /** 0..1+, how full the rim is. Over 1 just reads as a full rim. */
   fraction: number;
+  /** Rim color; defaults to the calorie tangerine. Coach mode passes red when over. */
+  color?: string;
   children?: ReactNode;
 };
 
 /** The calorie counter: a plate whose rim fills as the day fills. */
-export function Plate({ size = 250, fraction, children }: PlateProps) {
+export function Plate({ size = 250, fraction, color, children }: PlateProps) {
   const p = usePicnic();
   const r = 106;
   const circ = 2 * Math.PI * r;
@@ -185,7 +187,7 @@ export function Plate({ size = 250, fraction, children }: PlateProps) {
             cy={128}
             r={r}
             fill="none"
-            stroke={p.cal}
+            stroke={color ?? p.cal}
             strokeWidth={16}
             strokeLinecap="round"
             strokeDasharray={`${filled} ${circ}`}

@@ -12,6 +12,7 @@ import {
   type TargetResult,
 } from '@/lib/targets';
 import { localDateString } from '@/lib/meals';
+import { DEFAULT_TONE, type Tone } from '@/lib/tone';
 
 // Numeric answers are held as strings so a half-typed "17" doesn't get parsed
 // into a target and shown back to the person mid-keystroke.
@@ -33,6 +34,8 @@ export type OnboardingDraft = {
   cardioMinutesPerWeek: number;
   goal: Goal | null;
   goalWeightLb: string;
+  /** How strict the app is about going over. See lib/tone.ts. */
+  tone: Tone;
 };
 
 export const EMPTY_DRAFT: OnboardingDraft = {
@@ -53,6 +56,7 @@ export const EMPTY_DRAFT: OnboardingDraft = {
   cardioMinutesPerWeek: 0,
   goal: null,
   goalWeightLb: '',
+  tone: DEFAULT_TONE,
 };
 
 const CM_PER_INCH = 2.54;
@@ -197,6 +201,7 @@ export async function saveOnboarding(draft: OnboardingDraft, targets: FinalTarge
       cardio_minutes_per_week: draft.cardioMinutesPerWeek,
       goal: draft.goal,
       goal_weight_lb: goalWeight,
+      food_preferences: await mergedFoodPreferences(userId, { tone: draft.tone }),
       target_calories: targets.calories,
       target_protein: targets.protein,
       target_carbs: targets.carbs,
@@ -230,6 +235,13 @@ export async function saveOnboarding(draft: OnboardingDraft, targets: FinalTarge
     reason,
   });
   if (historyError) throw historyError;
+}
+
+// food_preferences is shared (nutrients live there too), so merge rather than overwrite.
+async function mergedFoodPreferences(userId: string, patch: Record<string, unknown>): Promise<Record<string, unknown>> {
+  const { data } = await supabase.from('profiles').select('food_preferences').eq('id', userId).maybeSingle();
+  const base = data?.food_preferences && typeof data.food_preferences === 'object' ? (data.food_preferences as Record<string, unknown>) : {};
+  return { ...base, ...patch };
 }
 
 /** Whether this account has finished onboarding. Drives the redirect on launch. */

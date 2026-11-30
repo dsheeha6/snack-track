@@ -5,6 +5,30 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-11-29 — Strictness setting ("when you go over")
+
+Danny said yes to the opt-in strictness setting, so PRODUCT.md's "no red states"
+rule now reads "unless the person asks for them" and spells out the guarantees.
+
+- **`lib/tone.ts`:** `easygoing` / `straight` (default) / `coach`, stored at
+  `profiles.food_preferences.tone` (merged, no migration); `plateLine` and
+  `overLabel` moved here and now depend on the tone.
+- **Onboarding:** new step 6 between the goal and the numbers (now 9 steps),
+  using `TonePicker` (three tags, each with a sample over-target bar).
+  `saveOnboarding` merges the tone into food_preferences.
+- **Today:** easygoing says "N past your target" in soft gray; straight-up says
+  "N over"; coach turns the plate rim red and "N over" red. A "going over:
+  straight-up · change" link opens `ToneSheet` to switch any time.
+- **Add sheet:** the totals card shows "today → X / target" in every tone. In
+  coach mode only, a log that crosses the target shows a "heads up" card above
+  the add button. It never blocks or adds a step.
+- **Week:** coach mode reds over-target rims and "+N"; easygoing hides "+N".
+- **Verified:** `tsc` clean; the onboarding step renders and switches
+  selection on web (`/design-preview?show=tone`). **Not verified:** saving and
+  the Today/Week/sheet behavior with real data (needs signing in).
+
+---
+
 ## 2026-11-29 — Picnic look on the rest of the app + knot app icon
 
 Danny confirmed the SDK 58 build works on his phone. Committed that (605f26a),

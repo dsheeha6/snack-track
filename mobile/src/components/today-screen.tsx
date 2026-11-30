@@ -8,6 +8,7 @@ import { EntryRow } from '@/components/entry-row';
 import { NutrientSheet } from '@/components/nutrient-sheet';
 import { ThemedText } from '@/components/themed-text';
 import { Bento, Gingham, InkCard, Logo, Plate, Twist, type BentoItem } from '@/components/picnic/pieces';
+import { ToneSheet } from '@/components/picnic/tone-picker';
 import { usePicnic } from '@/components/picnic/tokens';
 import { WaterCard } from '@/components/water-card';
 import { Spacing, Type } from '@/constants/theme';
@@ -25,6 +26,7 @@ import {
   type NutrientPrefs,
 } from '@/lib/nutrients';
 import { supabase } from '@/lib/supabase';
+import { overLabel, plateLine, readTone, saveTone, type Tone } from '@/lib/tone';
 import type { Goal } from '@/lib/targets';
 import {
   addWater,
@@ -93,6 +95,10 @@ export function TodayScreen() {
   const [nutrientSheetOpen, setNutrientSheetOpen] = useState(false);
   const [nutrientSaving, setNutrientSaving] = useState(false);
   const [nutrientError, setNutrientError] = useState<string | null>(null);
+  const [toneSheetKey, setToneSheetKey] = useState(0);
+  const [toneSheetOpen, setToneSheetOpen] = useState(false);
+  const [toneSaving, setToneSaving] = useState(false);
+  const [toneError, setToneError] = useState<string | null>(null);
 
   // null means "follow today", so leaving the app open past midnight still
   // rolls over to the new day. Only a day the user stepped back to is pinned.
@@ -267,6 +273,29 @@ export function TodayScreen() {
 
   const calTarget = profile?.target_calories ?? 0;
   const calLeft = calTarget - totals.calories;
+  const tone: Tone = readTone(profile?.food_preferences);
+  const coachOver = tone === 'coach' && calLeft < 0;
+
+  const openToneSheet = () => {
+    setToneSheetKey((k) => k + 1);
+    setToneError(null);
+    setToneSheetOpen(true);
+  };
+
+  const handleSaveTone = async (t: Tone) => {
+    if (!profile) return;
+    setToneSaving(true);
+    setToneError(null);
+    try {
+      const saved = await saveTone(t, profile.food_preferences);
+      setProfile((p0) => (p0 ? { ...p0, food_preferences: saved } : p0));
+      setToneSheetOpen(false);
+    } catch (e) {
+      setToneError(e instanceof Error ? e.message : 'Could not save that setting.');
+    } finally {
+      setToneSaving(false);
+    }
+  };
   const bentoItems: BentoItem[] =
     profile && nutrientPrefs
       ? nutrientPrefs.shown
@@ -301,12 +330,17 @@ export function TodayScreen() {
           {profile && nutrientPrefs ? (
             <>
               <View style={styles.plateWrap}>
-                <Plate size={250} fraction={calTarget > 0 ? totals.calories / calTarget : 0}>
+                <Plate size={250} fraction={calTarget > 0 ? totals.calories / calTarget : 0} color={coachOver ? p.over : undefined}>
                   <Text style={[styles.plateLabel, { color: p.ink }]}>on the plate</Text>
                   <Text style={[styles.plateNumber, { color: p.ink }]}>{fmt(totals.calories)}</Text>
                   <Text style={[styles.plateOf, { color: p.soft }]}>of {fmt(calTarget)} cal</Text>
-                  <Text style={[styles.plateLeft, { color: p.ink }]}>
-                    {calLeft >= 0 ? `${fmt(calLeft)} left` : `${fmt(-calLeft)} over`}
+                  <Text
+                    style={[
+                      styles.plateLeft,
+                      { color: coachOver ? p.overText : tone === 'easygoing' && calLeft < 0 ? p.soft : p.ink },
+                    ]}
+                  >
+                    {calLeft >= 0 ? `${fmt(calLeft)} left` : overLabel(tone, -calLeft)}
                   </Text>
                 </Plate>
                 <View style={[styles.twist, p.dark && styles.twistSticker]} pointerEvents="none">
@@ -315,7 +349,7 @@ export function TodayScreen() {
               </View>
 
               <Text style={[styles.note, { color: p.ink, backgroundColor: p.labelBg }]}>
-                {plateLine(entries.length, totals.calories, calTarget)}
+                {plateLine(tone, entries.length, totals.calories, calTarget)}
               </Text>
 
               {bentoItems.length > 0 && (
@@ -391,6 +425,14 @@ export function TodayScreen() {
             </Pressable>
           )}
 
+          {profile && (
+            <Pressable onPress={openToneSheet} style={styles.signOut} hitSlop={8}>
+              <Text style={[styles.link, { color: p.ink, backgroundColor: p.labelBg }]}>
+                going over: {TONE_NAME[tone]} · change
+              </Text>
+            </Pressable>
+          )}
+
           <Pressable onPress={signOut} style={styles.signOut}>
             <Text style={[styles.link, { color: p.ink, backgroundColor: p.labelBg }]}>Sign out</Text>
           </Pressable>
@@ -418,7 +460,22 @@ export function TodayScreen() {
         onClose={() => setModalMeal(null)}
         onSave={handleSave}
         onSaveMany={handleSaveMany}
+        tone={tone}
+        dayCalories={totals.calories}
+        calorieTarget={calTarget}
       />
+
+      {profile && (
+        <ToneSheet
+          key={`tone-${toneSheetKey}`}
+          visible={toneSheetOpen}
+          value={tone}
+          saving={toneSaving}
+          error={toneError}
+          onClose={() => setToneSheetOpen(false)}
+          onSave={handleSaveTone}
+        />
+      )}
 
       {profile && nutrientPrefs && (
         <NutrientSheet
@@ -446,22 +503,13 @@ const BENTO_COLOR: Record<NutrientKey, 'cal' | 'protein' | 'carbs' | 'fat' | 'fi
   sugar: 'sugar',
 };
 
+const TONE_NAME: Record<Tone, string> = { easygoing: 'easygoing', straight: 'straight-up', coach: 'coach mode' };
+
 // Tags sit a touch crooked, like they were hung by hand.
 const TILTS = [-0.8, 0.6, -0.4, 0.9];
 
 function fmt(n: number): string {
   return Math.round(n).toLocaleString('en-US');
-}
-
-// Twist's line under the plate. Plain and warm in every case: going over is
-// information, not a failure, and an empty day is just an empty day.
-function plateLine(count: number, eaten: number, target: number): string {
-  if (count === 0) return 'fresh plate. just say what you ate.';
-  if (target <= 0) return 'nice! keep it coming.';
-  const left = target - eaten;
-  if (left < 0) return `${fmt(-left)} over today. no biggie.`;
-  if (left < target * 0.15) return 'almost a full plate. nice one!';
-  return `nice! ${fmt(left)} left on the plate.`;
 }
 
 const styles = StyleSheet.create({

@@ -15,6 +15,9 @@ const light = {
   track: '#E4D9C3',
   cal: '#D97A45',
   calTint: '#F4DCCB',
+  /** Coach mode only: the red for going over, and darker red for text on paper. */
+  over: '#C2553F',
+  overText: '#A9402C',
   proteinTint: '#DDE5CC',
   mustardTint: '#F5E4BC',
   water: '#6E9FBF',
@@ -44,6 +47,8 @@ const dark: typeof light = {
   track: '#3A332C',
   cal: '#E8925F',
   calTint: '#4A2F20',
+  over: '#E07A63',
+  overText: '#E07A63',
   proteinTint: '#9DB86B',
   mustardTint: '#3D3322',
   water: '#8FB8D4',
