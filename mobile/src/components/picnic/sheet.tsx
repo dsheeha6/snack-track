@@ -116,20 +116,28 @@ export function InkButton({
   label,
   onPress,
   strong = false,
+  disabled = false,
+  accessibilityLabel,
 }: {
   label: string;
   onPress: () => void;
   strong?: boolean;
+  disabled?: boolean;
+  accessibilityLabel?: string;
 }) {
   const p = usePicnic();
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled }}
       hitSlop={4}
       style={[
         styles.small,
         { backgroundColor: strong ? p.cal : p.calTint, borderColor: p.ink, shadowColor: p.shadow },
+        disabled && styles.disabled,
       ]}
     >
       <Text style={[styles.smallText, { color: strong ? p.onAccent : p.ink }]}>{label}</Text>

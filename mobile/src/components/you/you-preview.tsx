@@ -1,10 +1,11 @@
-// Sample data for /design-preview?show=you and ?show=edit. Dev only: nothing
+// Sample data for /design-preview?show=you, ?show=edit and ?show=suggest. Dev only: nothing
 // here reads or writes the database, so every button is safe to press.
 
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { EditEntrySheet } from '@/components/edit-entry-sheet';
+import { SuggestSheet } from '@/components/suggest-sheet';
 import { YouView } from '@/components/you/you-view';
 import type { Entry } from '@/lib/entries';
 import { localDateString, shiftDate } from '@/lib/meals';
@@ -125,6 +126,60 @@ export function EditPreview() {
           setResult('deleted');
           setOpen(false);
         }}
+      />
+    </View>
+  );
+}
+
+const SUGGEST_DATA = {
+  history: [
+    ['salmon filet', '6 oz', 280, 34, 0, 15],
+    ['jasmine rice', '1 1/2 cups', 310, 6, 68, 1],
+    ['roasted broccoli', '1 cup', 90, 4, 10, 4],
+  ].map(([name, qty, calories, protein, carbs, fat], i) => ({
+    id: `h${i}`,
+    eaten_on: shiftDate(localDateString(), -6),
+    meal: 'dinner',
+    name,
+    qty,
+    calories,
+    protein,
+    carbs,
+    fat,
+    sugar: null,
+    fiber: null,
+    source: 'ai',
+    food_id: null,
+    created_at: '',
+  })) as Entry[],
+  feedback: [],
+};
+const DAY_TARGET = { calories: 2900, protein: 180, carbs: 365, fat: 80 };
+const LOGGED = new Set(['breakfast', 'lunch'] as const);
+
+/** `left` is the calories still to go; the macros follow in proportion. */
+export function SuggestPreview({ left }: { left: number }) {
+  const [result, setResult] = useState<string[]>([]);
+  const [eaten] = useState(() => {
+    const part = 1 - left / DAY_TARGET.calories;
+    return { calories: 2900 * part, protein: 180 * part, carbs: 365 * part, fat: 80 * part };
+  });
+  const [note] = useState(() => (line: string) => setResult((r) => [...r, line]));
+  const [onFeedback] = useState(() => (names: string[], action: string) => note(`${action}: ${names.join(' | ')}`));
+  return (
+    <View style={{ flex: 1, padding: 20 }}>
+      <Text testID="result">{result.join('\n')}</Text>
+      <SuggestSheet
+        visible
+        data={SUGGEST_DATA}
+        target={DAY_TARGET}
+        eaten={eaten}
+        loggedMeals={LOGGED}
+        today={localDateString()}
+        onClose={() => {}}
+        onLog={async (s) => note(`log ${s.items.length}: ${s.name}`)}
+        onFeedback={onFeedback}
+        onUndoReject={(name) => note(`undo: ${name}`)}
       />
     </View>
   );

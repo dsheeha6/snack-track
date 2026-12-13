@@ -650,11 +650,20 @@ Where it already touches the plan:
 
 **Goal:** "what should I eat" on real data.
 
-- [ ] Port the macro-shape scoring from `reference/prototype/suggest.py`
-- [ ] Nine-at-a-time batching, three cards shown, background refill
-- [ ] One-tap accept-to-log
-- [ ] Skip and reject feedback into `suggestion_feedback`
-- [ ] The two guardrails: nothing under ~200 cal left, never suggest past the target
+- [x] Port the macro-shape scoring from `reference/prototype/suggest.py` —
+      `mobile/src/lib/suggest.ts` (2026-12-13), over a built-in food list plus
+      the person's own past meals
+- [x] Three cards shown, "show me others" for the next three. The
+      nine-at-a-time batching and background refill were for a paid AI call;
+      scoring runs on the phone, so every set is ready at once and there is
+      nothing to refill
+- [x] One-tap accept-to-log
+- [x] Skip and reject feedback into `suggestion_feedback`
+- [x] The two guardrails: nothing under 200 cal left, never suggest past the target
+- [ ] Tried on a phone, signed in
+- [ ] Food preferences (allergies, vegetarian, dislikes). Nothing asks yet; "not
+      for me" only drops one card at a time. The skipped onboarding screen in
+      Phase 3 is where this would go
 
 **Done when:** the cards fit the shape of the remaining macros, not just the calories.
 

@@ -5,6 +5,31 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-12-13 — Suggestions ("what should i eat?")
+
+Button under the plate on Today opens three cards that fit what's left. One tap
+logs, "not for me" drops a food for good (with undo), "show me others" moves on.
+
+- **No AI call.** `lib/suggest.ts` scores on the phone, so it's free and instant.
+  Foods come from `lib/suggest-library.ts` (the prototype's list plus bigger
+  plates, hand-estimated numbers) and the person's own meals from the last 60
+  days, put back together as whole meals.
+- **Changed from the prototype:** a food can't be bigger than the calories left
+  (it allowed 1.3x); each meal is scored against its share of the day rather
+  than all of it; extra protein is barely penalised; carbs count for more.
+- **Only for today, and only once today's food has loaded.** Without it the
+  calories left are wrong and a card could go past the target.
+- **Verified:** `tsc` clean. `node evals/suggest_check.mjs` (free, no network)
+  passes, including a sweep of every meal from 200 to 2,900 cal left. The real
+  Today screen driven in the browser with sample data: log a card, log a past
+  meal as its separate foods, skip, reject, undo, failed save keeps the sheet
+  open, failed load and past days hide the button. Light and dark.
+- **Not verified:** on a phone, signed in, or a real write to
+  `suggestion_feedback` (the read query was accepted by the live API).
+- **Known gap:** it doesn't know allergies or diets.
+
+---
+
 ## 2026-12-13 — You tab, weigh-ins, editing a logged food
 
 Built from the design canvas page "v4: you + edit food", as drawn. Until now

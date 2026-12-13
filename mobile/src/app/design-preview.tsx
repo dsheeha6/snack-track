@@ -12,7 +12,7 @@ import { DateStepper } from '@/components/date-stepper';
 import { Bento, Gingham, InkCard, Knot, Logo, Plate, Twist } from '@/components/picnic/pieces';
 import { usePicnic } from '@/components/picnic/tokens';
 import { WaterCard } from '@/components/water-card';
-import { EditPreview, YouPreview } from '@/components/you/you-preview';
+import { EditPreview, SuggestPreview, YouPreview } from '@/components/you/you-preview';
 import { Type } from '@/constants/theme';
 import { localDateString } from '@/lib/meals';
 
@@ -25,10 +25,12 @@ export default function DesignPreview() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [goal, setGoal] = useState<string | null>('recomp');
   const [tone, setTone] = useState<Tone>('straight');
-  const { show } = useLocalSearchParams<{ show?: string }>();
+  const { show, left } = useLocalSearchParams<{ show?: string; left?: string }>();
   if (!__DEV__) return null;
   // /design-preview?show=you (or you-empty): the You tab and all its sheets.
   if (show === 'you' || show === 'you-empty') return <YouPreview empty={show === 'you-empty'} />;
+  // /design-preview?show=suggest&left=1285: "what should i eat?" with that many calories to go.
+  if (show === 'suggest') return <SuggestPreview left={Number(left ?? 1285)} />;
   // /design-preview?show=edit: fixing a logged food.
   if (show === 'edit') return <EditPreview />;
   // /design-preview?show=tone: the strictness step.

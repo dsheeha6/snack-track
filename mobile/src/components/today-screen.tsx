@@ -1,5 +1,5 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -8,6 +8,8 @@ import { DateStepper } from '@/components/date-stepper';
 import { EditEntrySheet } from '@/components/edit-entry-sheet';
 import { EntryRow } from '@/components/entry-row';
 import { NutrientSheet } from '@/components/nutrient-sheet';
+import { InkButton } from '@/components/picnic/sheet';
+import { SuggestSheet } from '@/components/suggest-sheet';
 import { ThemedText } from '@/components/themed-text';
 import { Bento, Gingham, InkCard, Logo, Plate, Twist, type BentoItem } from '@/components/picnic/pieces';
 import { usePicnic } from '@/components/picnic/tokens';
@@ -41,6 +43,8 @@ import {
   type MacroTargets,
   type TargetChange,
 } from '@/lib/profile';
+import type { Feedback, Suggestion } from '@/lib/suggest';
+import { fetchSuggestData, recordFeedback, toEntries, undoReject, type SuggestData } from '@/lib/suggestions';
 import { supabase } from '@/lib/supabase';
 import { overLabel, plateLine, readTone, type Tone } from '@/lib/tone';
 import type { Goal } from '@/lib/targets';
@@ -103,6 +107,8 @@ export function TodayScreen() {
   const p = usePicnic();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
+  // Which day `entries` belongs to; null until a load has worked.
+  const [entriesDay, setEntriesDay] = useState<string | null>(null);
   const [water, setWater] = useState<WaterEntry[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [modalMeal, setModalMeal] = useState<MealSlot | null>(null);
@@ -114,6 +120,9 @@ export function TodayScreen() {
   // `key` remounts the sheet per opening; `open` goes false first so it can slide away.
   const [editing, setEditing] = useState<{ entry: Entry; open: boolean; key: number } | null>(null);
 
+  const [suggesting, setSuggesting] = useState<{ open: boolean; key: number } | null>(null);
+  const [suggestData, setSuggestData] = useState<SuggestData | null>(null);
+
   // null means "follow today", so leaving the app open past midnight still
   // rolls over to the new day. Only a day the user stepped back to is pinned.
   const [pickedDate, setPickedDate] = useState<string | null>(null);
@@ -123,7 +132,10 @@ export function TodayScreen() {
 
   const loadEntries = useCallback(() => {
     fetchEntries(eatenOn)
-      .then(setEntries)
+      .then((rows) => {
+        setEntries(rows);
+        setEntriesDay(eatenOn);
+      })
       .catch((e) => setLoadError(e instanceof Error ? e.message : 'Could not load today.'));
   }, [eatenOn]);
 
@@ -168,6 +180,7 @@ export function TodayScreen() {
   );
 
   const totals = sumEntries(entries);
+  const loggedMeals = useMemo(() => new Set(entries.map((e) => e.meal)), [entries]);
   const waterOunces = sumOunces(water);
   const waterTarget = Number(profile?.target_water_oz ?? DEFAULT_TARGET_OUNCES);
 
@@ -254,6 +267,24 @@ export function TodayScreen() {
       setEntries(previous);
       setLoadError(e instanceof Error ? e.message : 'Could not delete that entry.');
     }
+  };
+
+  const openSuggest = () => {
+    setSuggestData(null);
+    setSuggesting((prev) => ({ open: true, key: (prev?.key ?? 0) + 1 }));
+    fetchSuggestData(today).then(setSuggestData);
+  };
+  const closeSuggest = () => setSuggesting((prev) => (prev ? { ...prev, open: false } : prev));
+
+  const sendFeedback = useCallback((names: string[], action: Feedback['action']) => {
+    recordFeedback(names, action).catch(() => {});
+  }, []);
+
+  // Throws on failure so the sheet can stay open with the reason.
+  const handleLogSuggestion = async (s: Suggestion, meal: MealSlot) => {
+    showSaved(await addEntries(toEntries(s, today, meal)));
+    sendFeedback([s.name], 'logged');
+    closeSuggest();
   };
 
   const openEdit = (entry: Entry) => setEditing((prev) => ({ entry, open: true, key: (prev?.key ?? 0) + 1 }));
@@ -387,6 +418,14 @@ export function TodayScreen() {
                 {plateLine(tone, entries.length, totals.calories, calTarget)}
               </Text>
 
+              {/* Only for today, and only once today's food is in: without it
+                  "what's left" is wrong and a card could go past the target. */}
+              {eatenOn === today && entriesDay === today && (
+                <View style={styles.suggest}>
+                  <InkButton label="what should i eat?" onPress={openSuggest} />
+                </View>
+              )}
+
               {bentoItems.length > 0 && (
                 <View style={styles.section}>
                   <View style={styles.sectionHeader}>
@@ -475,6 +514,24 @@ export function TodayScreen() {
         calorieTarget={calTarget}
       />
 
+      {suggesting && dayTargets && (
+        <SuggestSheet
+          key={`suggest-${suggesting.key}`}
+          visible={suggesting.open}
+          data={suggestData}
+          target={dayTargets}
+          eaten={totals}
+          loggedMeals={loggedMeals}
+          today={today}
+          onClose={closeSuggest}
+          onLog={handleLogSuggestion}
+          onFeedback={sendFeedback}
+          onUndoReject={(name) => {
+            undoReject(name).catch(() => {});
+          }}
+        />
+      )}
+
       {editing && (
         <EditEntrySheet
           key={editing.key}
@@ -544,6 +601,10 @@ const styles = StyleSheet.create({
   },
   dateRow: {
     flexDirection: 'row',
+  },
+  suggest: {
+    alignSelf: 'center',
+    marginTop: -6,
   },
   datePill: {
     paddingHorizontal: 6,
