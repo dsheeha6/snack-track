@@ -65,7 +65,7 @@ export function InkCard({ children, style, shape = 0, fill, borderColor, borderW
   );
 }
 
-const KNOT =
+export const KNOT =
   'M75 168 C85 140 92 115 100 95 C110 70 125 50 145 55 C175 62 178 120 155 155 C140 178 60 178 45 155 C22 120 25 62 55 55 C75 50 90 70 100 95 C108 115 115 140 125 168';
 
 /** Twist the pretzel, sitting (legs hooked over a rim) or waving. Keeps his own ink in dark mode. */

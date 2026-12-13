@@ -5,6 +5,40 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-12-13 — You tab, weigh-ins, editing a logged food
+
+Built from the design canvas page "v4: you + edit food", as drawn. Until now
+weight, targets and body stats could be set in onboarding and never changed.
+
+- **You tab** (`components/you/`): weight card with trend, your plate, about
+  you, how the app acts, sign out, delete account. `you-view.tsx` is the page
+  with no data access; `you-screen.tsx` loads and saves.
+- **Weight:** one weigh-in a day (logging again replaces it), a smoothed trend
+  line, and a list to remove any of them.
+- **Change your plate:** worked out from stats with the math shown, or typed in.
+  Every change writes `target_history`.
+- **Past days keep their target.** Today and Week now read `target_history`
+  instead of measuring every day against the current number.
+- **Fix this one:** tap a logged food to rename it, step the amount (numbers
+  scale with it), correct the numbers, move it to another meal or take it off.
+  Corrections can be remembered through the existing `remember_food`.
+- **Today:** the lock, strictness and sign-out links moved to You. All three tabs
+  reload when you open them, so a change on one shows on the others.
+- **Delete account:** new `delete_my_account()` function (migration applied
+  live). Only ever removes the caller; the sheet makes you type "delete".
+- **Fixed on the way:** side-by-side boxes (height, birthday) overlapped on a
+  phone-width web screen, in onboarding too.
+- **Verified:** `tsc` clean. Every sheet opened on web at phone width. The real
+  Today/Week/You tabs driven end to end against sample data in the browser: fix
+  a food, failed save keeps the sheet open, take it off, weigh in, change plate,
+  past days hold their old target. Database writes run as a signed-in user in a
+  transaction that was rolled back: one weigh-in per day, can't edit someone
+  else's food, deleting one account leaves the other alone, anon can't call it.
+- **Not verified:** anything on a phone (keyboard over the sheets, the Face ID
+  switch, tab bar on iOS), and the app signed in to a real account.
+
+---
+
 ## 2026-11-29 — Strictness setting ("when you go over")
 
 Danny said yes to the opt-in strictness setting, so PRODUCT.md's "no red states"

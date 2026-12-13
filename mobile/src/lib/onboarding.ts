@@ -201,7 +201,7 @@ export async function saveOnboarding(draft: OnboardingDraft, targets: FinalTarge
       cardio_minutes_per_week: draft.cardioMinutesPerWeek,
       goal: draft.goal,
       goal_weight_lb: goalWeight,
-      food_preferences: await mergedFoodPreferences(userId, { tone: draft.tone }),
+      food_preferences: await mergedFoodPreferences(userId, { tone: draft.tone, lifestyle: draft.lifestyle }),
       target_calories: targets.calories,
       target_protein: targets.protein,
       target_carbs: targets.carbs,

@@ -401,6 +401,7 @@ export const styles = StyleSheet.create({
     fontSize: 13,
   },
   fieldWrap: {
+    minWidth: 0,
     gap: 4,
   },
   fieldLabel: {
@@ -413,6 +414,9 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   input: {
+    // A web text input refuses to shrink below its default width without this,
+    // so side-by-side fields overlapped on a phone-width screen.
+    minWidth: 0,
     flex: 1,
     borderWidth: 2,
     borderRadius: 12,

@@ -12,6 +12,7 @@ import { DateStepper } from '@/components/date-stepper';
 import { Bento, Gingham, InkCard, Knot, Logo, Plate, Twist } from '@/components/picnic/pieces';
 import { usePicnic } from '@/components/picnic/tokens';
 import { WaterCard } from '@/components/water-card';
+import { EditPreview, YouPreview } from '@/components/you/you-preview';
 import { Type } from '@/constants/theme';
 import { localDateString } from '@/lib/meals';
 
@@ -26,6 +27,10 @@ export default function DesignPreview() {
   const [tone, setTone] = useState<Tone>('straight');
   const { show } = useLocalSearchParams<{ show?: string }>();
   if (!__DEV__) return null;
+  // /design-preview?show=you (or you-empty): the You tab and all its sheets.
+  if (show === 'you' || show === 'you-empty') return <YouPreview empty={show === 'you-empty'} />;
+  // /design-preview?show=edit: fixing a logged food.
+  if (show === 'edit') return <EditPreview />;
   // /design-preview?show=tone: the strictness step.
   if (show === 'tone') {
     return (

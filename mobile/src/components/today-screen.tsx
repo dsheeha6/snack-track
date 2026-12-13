@@ -1,20 +1,28 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AddEntryModal } from '@/components/add-entry-modal';
 import { DateStepper } from '@/components/date-stepper';
+import { EditEntrySheet } from '@/components/edit-entry-sheet';
 import { EntryRow } from '@/components/entry-row';
 import { NutrientSheet } from '@/components/nutrient-sheet';
 import { ThemedText } from '@/components/themed-text';
 import { Bento, Gingham, InkCard, Logo, Plate, Twist, type BentoItem } from '@/components/picnic/pieces';
-import { ToneSheet } from '@/components/picnic/tone-picker';
 import { usePicnic } from '@/components/picnic/tokens';
 import { WaterCard } from '@/components/water-card';
 import { Spacing, Type } from '@/constants/theme';
-import { useAuth } from '@/lib/auth-context';
-import { biometricLabel } from '@/lib/biometrics';
-import { addEntries, addEntry, deleteEntry, fetchEntries, type Entry, type NewEntry } from '@/lib/entries';
+import {
+  addEntries,
+  addEntry,
+  deleteEntry,
+  fetchEntries,
+  updateEntry,
+  type Entry,
+  type EntryChanges,
+  type NewEntry,
+} from '@/lib/entries';
 import { guessMealSlot, localDateString, MEAL_LABELS, MEAL_SLOTS, type MealSlot } from '@/lib/meals';
 import {
   fiberTargetFor,
@@ -25,8 +33,16 @@ import {
   type NutrientKey,
   type NutrientPrefs,
 } from '@/lib/nutrients';
+import { rememberFood } from '@/lib/personal-foods';
+import {
+  fetchTargetHistory,
+  profileTargets,
+  targetsOn,
+  type MacroTargets,
+  type TargetChange,
+} from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
-import { overLabel, plateLine, readTone, saveTone, type Tone } from '@/lib/tone';
+import { overLabel, plateLine, readTone, type Tone } from '@/lib/tone';
 import type { Goal } from '@/lib/targets';
 import {
   addWater,
@@ -84,7 +100,6 @@ function missingNote(shown: NutrientKey[], missingFiber: number, missingSugar: n
 }
 
 export function TodayScreen() {
-  const { signOut, biometricKind, biometricEnabled, setBiometricEnabled } = useAuth();
   const p = usePicnic();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -95,10 +110,9 @@ export function TodayScreen() {
   const [nutrientSheetOpen, setNutrientSheetOpen] = useState(false);
   const [nutrientSaving, setNutrientSaving] = useState(false);
   const [nutrientError, setNutrientError] = useState<string | null>(null);
-  const [toneSheetKey, setToneSheetKey] = useState(0);
-  const [toneSheetOpen, setToneSheetOpen] = useState(false);
-  const [toneSaving, setToneSaving] = useState(false);
-  const [toneError, setToneError] = useState<string | null>(null);
+  const [history, setHistory] = useState<TargetChange[]>([]);
+  // `key` remounts the sheet per opening; `open` goes false first so it can slide away.
+  const [editing, setEditing] = useState<{ entry: Entry; open: boolean; key: number } | null>(null);
 
   // null means "follow today", so leaving the app open past midnight still
   // rolls over to the new day. Only a day the user stepped back to is pinned.
@@ -119,26 +133,39 @@ export function TodayScreen() {
       .catch((e) => setLoadError(e instanceof Error ? e.message : 'Could not load your water.'));
   }, [eatenOn]);
 
-  useEffect(() => {
-    let cancelled = false;
-    supabase
-      .from('profiles')
-      .select('target_calories, target_protein, target_carbs, target_fat, target_water_oz, goal, food_preferences')
-      .single()
-      .then(({ data, error }) => {
-        if (cancelled) return;
-        if (error) setLoadError(error.message);
-        else setProfile(data);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  // On focus, not mount: tabs stay mounted, so a change made on the You tab
+  // would otherwise not show here until the app restarted.
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      setLoadError(null);
+      supabase
+        .from('profiles')
+        .select('target_calories, target_protein, target_carbs, target_fat, target_water_oz, goal, food_preferences')
+        .single()
+        .then(({ data, error }) => {
+          if (cancelled) return;
+          if (error) setLoadError(error.message);
+          else setProfile(data);
+        });
+      // Best effort: without it, past days just show the current target.
+      fetchTargetHistory()
+        .then((rows) => {
+          if (!cancelled) setHistory(rows);
+        })
+        .catch(() => {});
+      return () => {
+        cancelled = true;
+      };
+    }, [])
+  );
 
-  useEffect(() => {
-    loadEntries();
-    loadWater();
-  }, [loadEntries, loadWater]);
+  useFocusEffect(
+    useCallback(() => {
+      loadEntries();
+      loadWater();
+    }, [loadEntries, loadWater])
+  );
 
   const totals = sumEntries(entries);
   const waterOunces = sumOunces(water);
@@ -146,20 +173,23 @@ export function TodayScreen() {
 
   const nutrientPrefs = profile ? readNutrientPrefs(profile.food_preferences, profile.goal) : null;
 
-  const targetFor = (k: NutrientKey, p: Profile, prefs: NutrientPrefs): number => {
+  // A past day keeps the target it had at the time.
+  const dayTargets = profile ? targetsOn(eatenOn, today, profileTargets(profile), history) : null;
+
+  const targetFor = (k: NutrientKey, t: MacroTargets, prefs: NutrientPrefs): number => {
     switch (k) {
       case 'calories':
-        return p.target_calories;
+        return t.calories;
       case 'protein':
-        return p.target_protein;
+        return t.protein;
       case 'carbs':
-        return p.target_carbs;
+        return t.carbs;
       case 'fat':
-        return p.target_fat;
+        return t.fat;
       case 'fiber':
-        return fiberTargetFor(prefs, p.target_calories);
+        return fiberTargetFor(prefs, t.calories);
       case 'sugar':
-        return sugarTargetFor(prefs, p.target_calories);
+        return sugarTargetFor(prefs, t.calories);
     }
   };
 
@@ -226,6 +256,31 @@ export function TodayScreen() {
     }
   };
 
+  const openEdit = (entry: Entry) => setEditing((prev) => ({ entry, open: true, key: (prev?.key ?? 0) + 1 }));
+  const closeEdit = () => setEditing((prev) => (prev ? { ...prev, open: false } : prev));
+
+  // Throws on failure so the sheet can stay open with the reason.
+  const handleEdit = async (changes: EntryChanges, remember: boolean) => {
+    if (!editing) return;
+    const before = editing.entry;
+    const saved = await updateEntry(before.id, changes);
+    setEntries((prev) => prev.map((e) => (e.id === saved.id ? saved : e)));
+    closeEdit();
+    if (remember) {
+      // Keyed on the name it was logged under, since that's what the parser
+      // will say next time. Their fix is saved either way, so a failure here
+      // isn't worth interrupting them for.
+      rememberFood(before.name, {
+        name: saved.name,
+        qty: saved.qty,
+        calories: Number(saved.calories),
+        protein: Number(saved.protein),
+        carbs: Number(saved.carbs),
+        fat: Number(saved.fat),
+      }).catch(() => {});
+    }
+  };
+
   // Optimistic, like handleDelete: a water tap should feel instant, and the
   // row it writes is trivial to roll back if the insert fails.
   const handleAddWater = async (ounces: number) => {
@@ -271,40 +326,20 @@ export function TodayScreen() {
     }
   };
 
-  const calTarget = profile?.target_calories ?? 0;
+  const calTarget = dayTargets?.calories ?? 0;
   const calLeft = calTarget - totals.calories;
   const tone: Tone = readTone(profile?.food_preferences);
   const coachOver = tone === 'coach' && calLeft < 0;
 
-  const openToneSheet = () => {
-    setToneSheetKey((k) => k + 1);
-    setToneError(null);
-    setToneSheetOpen(true);
-  };
-
-  const handleSaveTone = async (t: Tone) => {
-    if (!profile) return;
-    setToneSaving(true);
-    setToneError(null);
-    try {
-      const saved = await saveTone(t, profile.food_preferences);
-      setProfile((p0) => (p0 ? { ...p0, food_preferences: saved } : p0));
-      setToneSheetOpen(false);
-    } catch (e) {
-      setToneError(e instanceof Error ? e.message : 'Could not save that setting.');
-    } finally {
-      setToneSaving(false);
-    }
-  };
   const bentoItems: BentoItem[] =
-    profile && nutrientPrefs
+    dayTargets && nutrientPrefs
       ? nutrientPrefs.shown
           .filter((k) => k !== 'calories')
           .map((k) => ({
             key: k,
             label: NUTRIENT_INFO[k].label,
             current: totals[k],
-            target: targetFor(k, profile, nutrientPrefs),
+            target: targetFor(k, dayTargets, nutrientPrefs),
             unit: NUTRIENT_INFO[k].unit,
             color: p[BENTO_COLOR[k]],
           }))
@@ -343,7 +378,7 @@ export function TodayScreen() {
                     {calLeft >= 0 ? `${fmt(calLeft)} left` : overLabel(tone, -calLeft)}
                   </Text>
                 </Plate>
-                <View style={[styles.twist, p.dark && styles.twistSticker]} pointerEvents="none">
+                <View style={[styles.twist, p.dark && Platform.OS !== 'web' && styles.twistSticker]} pointerEvents="none">
                   <Twist size={78} pose="sit" />
                 </View>
               </View>
@@ -399,7 +434,7 @@ export function TodayScreen() {
                     ) : (
                       mealEntries.map((entry) => (
                         <View key={entry.id} style={[styles.entryDivider, { borderTopColor: p.track }]}>
-                          <EntryRow entry={entry} onDelete={handleDelete} />
+                          <EntryRow entry={entry} onDelete={handleDelete} onPress={openEdit} />
                         </View>
                       ))
                     )}
@@ -411,31 +446,6 @@ export function TodayScreen() {
             <ThemedText themeColor="textSecondary">Loading your targets…</ThemedText>
           )}
 
-          {biometricKind !== 'none' && (
-            <Pressable
-              onPress={() => setBiometricEnabled(!biometricEnabled)}
-              style={styles.signOut}
-              hitSlop={8}
-            >
-              <Text style={[styles.link, { color: p.ink, backgroundColor: p.labelBg }]}>
-                {biometricEnabled
-                  ? `Turn off ${biometricLabel(biometricKind)} lock`
-                  : `Lock with ${biometricLabel(biometricKind)}`}
-              </Text>
-            </Pressable>
-          )}
-
-          {profile && (
-            <Pressable onPress={openToneSheet} style={styles.signOut} hitSlop={8}>
-              <Text style={[styles.link, { color: p.ink, backgroundColor: p.labelBg }]}>
-                going over: {TONE_NAME[tone]} · change
-              </Text>
-            </Pressable>
-          )}
-
-          <Pressable onPress={signOut} style={styles.signOut}>
-            <Text style={[styles.link, { color: p.ink, backgroundColor: p.labelBg }]}>Sign out</Text>
-          </Pressable>
         </ScrollView>
 
         <View style={[styles.dock, { backgroundColor: p.card, borderTopColor: p.ink }]}>
@@ -465,15 +475,19 @@ export function TodayScreen() {
         calorieTarget={calTarget}
       />
 
-      {profile && (
-        <ToneSheet
-          key={`tone-${toneSheetKey}`}
-          visible={toneSheetOpen}
-          value={tone}
-          saving={toneSaving}
-          error={toneError}
-          onClose={() => setToneSheetOpen(false)}
-          onSave={handleSaveTone}
+      {editing && (
+        <EditEntrySheet
+          key={editing.key}
+          entry={editing.entry}
+          visible={editing.open}
+          dayCalories={totals.calories}
+          calorieTarget={calTarget}
+          onClose={closeEdit}
+          onSave={handleEdit}
+          onDelete={() => {
+            closeEdit();
+            handleDelete(editing.entry.id);
+          }}
         />
       )}
 
@@ -502,8 +516,6 @@ const BENTO_COLOR: Record<NutrientKey, 'cal' | 'protein' | 'carbs' | 'fat' | 'fi
   fiber: 'fiber',
   sugar: 'sugar',
 };
-
-const TONE_NAME: Record<Tone, string> = { easygoing: 'easygoing', straight: 'straight-up', coach: 'coach mode' };
 
 // Tags sit a touch crooked, like they were hung by hand.
 const TILTS = [-0.8, 0.6, -0.4, 0.9];

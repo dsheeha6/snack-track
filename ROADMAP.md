@@ -221,6 +221,14 @@ a documented activity/goal formula there was anything to reverse-engineer.)*
 
 ---
 
+## Finishing the screens ✅ built 2026-12-13, phone check pending
+
+- [x] You tab: weigh-ins with a trend, targets, body stats, every setting
+- [x] Edit a logged food (amount, numbers, name, meal)
+- [x] Past days keep the target they had
+- [x] Delete account (App Review requires it)
+- [ ] Try all of it on the phone: keyboard over the sheets, Face ID switch, tab bar
+
 ## Phase 4 — AI logging
 
 **Goal:** the feature the whole product exists for.

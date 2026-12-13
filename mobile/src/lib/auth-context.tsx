@@ -11,6 +11,7 @@ import {
   type BiometricKind,
 } from '@/lib/biometrics';
 import { fetchHasOnboarded } from '@/lib/onboarding';
+import { deleteAccount as deleteAccountRow } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
 
 type Result = { error: string | null };
@@ -25,6 +26,8 @@ type AuthContextValue = {
   signInWithPassword: (email: string, password: string) => Promise<Result>;
   signUpWithPassword: (email: string, password: string) => Promise<Result & { needsConfirmation: boolean }>;
   signOut: () => Promise<void>;
+  /** Deletes the account for good, then clears this device. */
+  deleteAccount: () => Promise<void>;
   /** Whether onboarding is finished. null while it's still being checked, or signed out. */
   onboarded: boolean | null;
   /** Called by the onboarding flow once it has saved, so the gate stops redirecting. */
@@ -236,6 +239,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLocked(false);
   };
 
+  const deleteAccount = async () => {
+    await deleteAccountRow();
+    await setBiometricLockEnabled(false);
+    setBiometricEnabledState(false);
+    // Local scope: the user no longer exists, so the server has no session
+    // left to revoke and a global sign-out would come back as an error.
+    await supabase.auth.signOut({ scope: 'local' });
+    setLocked(false);
+  };
+
   const unlock = useCallback(async () => {
     const ok = await promptBiometric(biometricKind);
     if (ok) setLocked(false);
@@ -264,6 +277,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         signInWithPassword,
         signUpWithPassword,
         signOut,
+        deleteAccount,
         onboarded,
         markOnboarded,
         biometricKind,

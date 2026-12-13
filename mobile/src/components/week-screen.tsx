@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
@@ -9,6 +10,7 @@ import { usePicnic } from '@/components/picnic/tokens';
 import { Type } from '@/constants/theme';
 import { fetchEntriesRange, type Entry } from '@/lib/entries';
 import { localDateString, shiftDate } from '@/lib/meals';
+import { fetchTargetHistory, profileTargets, targetsOn, type MacroTargets, type TargetChange } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
 import { DEFAULT_TONE, readTone, type Tone } from '@/lib/tone';
 
@@ -53,7 +55,8 @@ function prettyDate(dateStr: string): string {
 export function WeekScreen() {
   const p = usePicnic();
   const today = localDateString();
-  const [goal, setGoal] = useState<number | null>(null);
+  const [targets, setTargets] = useState<MacroTargets | null>(null);
+  const [history, setHistory] = useState<TargetChange[]>([]);
   const [tone, setTone] = useState<Tone>(DEFAULT_TONE);
   const [allDays, setAllDays] = useState<DayTotal[]>([]);
   const [entriesByDate, setEntriesByDate] = useState<Map<string, Entry[]>>(new Map());
@@ -77,37 +80,47 @@ export function WeekScreen() {
       .catch((e) => setLoadError(e instanceof Error ? e.message : 'Could not load the week.'));
   }, [today]);
 
-  useEffect(() => {
-    let cancelled = false;
-    supabase
-      .from('profiles')
-      .select('target_calories, food_preferences')
-      .single()
-      .then(({ data, error }) => {
-        if (cancelled) return;
-        if (error) setLoadError(error.message);
-        else {
-          setGoal(data.target_calories);
-          setTone(readTone(data.food_preferences));
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  // On focus, so food fixed on Today and targets changed on You both show up here.
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      setLoadError(null);
+      supabase
+        .from('profiles')
+        .select('target_calories, target_protein, target_carbs, target_fat, food_preferences')
+        .single()
+        .then(({ data, error }) => {
+          if (cancelled) return;
+          if (error) setLoadError(error.message);
+          else {
+            setTargets(profileTargets(data));
+            setTone(readTone(data.food_preferences));
+          }
+        });
+      // Best effort: without it every day is measured against the current target.
+      fetchTargetHistory()
+        .then((rows) => {
+          if (!cancelled) setHistory(rows);
+        })
+        .catch(() => {});
+      return () => {
+        cancelled = true;
+      };
+    }, [])
+  );
 
-  useEffect(() => {
-    load();
-  }, [load]);
+  useFocusEffect(load);
 
   const week = allDays.slice(-7);
   const streak = computeStreak(allDays);
-  const goalValue = goal ?? 2000;
+  // Each day is measured against the target it had then, not today's.
+  const goalOn = (date: string) => (targets ? targetsOn(date, today, targets, history).calories : 2000);
+  const weekGoals = new Set(week.map((d) => goalOn(d.date)));
 
   const logged = week.filter((d) => d.calories > 0);
   const avgCalories = logged.length ? logged.reduce((a, d) => a + d.calories, 0) / logged.length : 0;
   const avgProtein = logged.length ? logged.reduce((a, d) => a + d.protein, 0) / logged.length : 0;
-  const onTarget = logged.filter((d) => Math.abs(d.calories - goalValue) <= goalValue * 0.1).length;
+  const onTarget = logged.filter((d) => Math.abs(d.calories - goalOn(d.date)) <= goalOn(d.date) * 0.1).length;
   const weekTotal = week.reduce((a, d) => a + d.calories, 0);
 
   const selectedEntries = entriesByDate.get(selected) ?? [];
@@ -152,6 +165,7 @@ export function WeekScreen() {
                   const isSelected = day.date === selected;
                   const isToday = day.date === today;
                   const empty = day.calories === 0;
+                  const goalValue = goalOn(day.date);
                   const over = Math.round(day.calories - goalValue);
                   const [y, m, d] = day.date.split('-').map(Number);
                   const dow = DOW[new Date(y, m - 1, d).getDay()];
@@ -185,7 +199,9 @@ export function WeekScreen() {
               </View>
             </InkCard>
             <Text style={[styles.caption, { color: p.ink, backgroundColor: p.labelBg }]}>
-              full rim = {Math.round(goalValue).toLocaleString('en-US')} target · tap a plate
+              {weekGoals.size > 1
+                ? `full rim = that day’s target (${Math.round(goalOn(selected)).toLocaleString('en-US')}) · tap a plate`
+                : `full rim = ${Math.round(goalOn(today)).toLocaleString('en-US')} target · tap a plate`}
             </Text>
           </View>
 

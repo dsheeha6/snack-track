@@ -1,11 +1,13 @@
 import { Redirect, Tabs } from 'expo-router';
+import { Pressable, StyleSheet } from 'react-native';
 
+import { TodayIcon, WeekIcon, YouIcon } from '@/components/picnic/tab-icons';
+import { usePicnic } from '@/components/picnic/tokens';
 import { Type } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth-context';
 
 export default function TabsLayout() {
-  const theme = useTheme();
+  const p = usePicnic();
   const { session, loading } = useAuth();
 
   // index.tsx is the only other gate, and it only runs on a cold start at "/".
@@ -21,22 +23,47 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.text,
-        tabBarInactiveTintColor: theme.textSecondary,
-        tabBarActiveBackgroundColor: theme.backgroundSelected,
-        tabBarStyle: { backgroundColor: theme.backgroundElement, borderTopWidth: 2.5, borderTopColor: theme.text },
+        tabBarActiveTintColor: p.ink,
+        tabBarInactiveTintColor: p.soft,
+        tabBarStyle: { backgroundColor: p.card, borderTopWidth: 2.5, borderTopColor: p.ink },
+        tabBarLabelPosition: 'beside-icon',
         tabBarLabelStyle: { fontFamily: Type.display, fontSize: 16 },
-        tabBarItemStyle: { borderRadius: 18, marginHorizontal: 24, marginVertical: 6 },
-        // With no icon supplied, React Navigation renders a placeholder that
-        // shows as a "⏷" glyph on web and reads as a broken asset. Two text
-        // labels are enough for two tabs, and installing a whole icon font for
-        // two glyphs isn't worth it -- so suppress the icon slot explicitly.
-        tabBarIcon: () => null,
-        tabBarIconStyle: { display: 'none' },
+        // The stock button can only tint a plain rectangle; the picked tab is an
+        // inked pill like the tags everywhere else.
+        tabBarButton: ({ children, onPress, onLongPress, 'aria-selected': selected, 'aria-label': label }) => (
+          <Pressable
+            onPress={onPress}
+            onLongPress={onLongPress}
+            accessibilityRole="tab"
+            accessibilityLabel={label}
+            accessibilityState={{ selected }}
+            style={[styles.tab, selected && { backgroundColor: p.calTint, borderColor: p.ink }]}
+          >
+            {children}
+          </Pressable>
+        ),
       }}
     >
-      <Tabs.Screen name="today" options={{ title: 'Today' }} />
-      <Tabs.Screen name="week" options={{ title: 'Week' }} />
+      <Tabs.Screen name="today" options={{ title: 'Today', tabBarIcon: TodayIcon }} />
+      <Tabs.Screen name="week" options={{ title: 'Week', tabBarIcon: WeekIcon }} />
+      <Tabs.Screen name="you" options={{ title: 'You', tabBarIcon: YouIcon }} />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  tab: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginHorizontal: 8,
+    marginVertical: 3,
+    borderWidth: 2,
+    borderColor: 'transparent',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 18,
+    borderBottomRightRadius: 24,
+    borderBottomLeftRadius: 16,
+  },
+});

@@ -87,9 +87,7 @@ export function WaterCard({ ounces, target, onAdd, onUndo, onChangeTarget }: Wat
   );
 }
 
-// Custom amount and the editable daily goal live together. The goal has no
-// settings screen to live on yet (that's Phase 3) and putting it here keeps
-// "editable" true today without inventing one.
+// Custom amount and the daily goal live together. The goal is on the You tab too.
 //
 // Mounted fresh on every open (see `sheetKey`), so both fields simply start
 // from their initial values -- no effect re-seeding them after the fact.

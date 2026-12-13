@@ -94,3 +94,15 @@ export async function deleteEntry(id: string): Promise<void> {
   const { error } = await supabase.from('entries').delete().eq('id', id);
   if (error) throw error;
 }
+
+export type EntryChanges = Partial<
+  Pick<Entry, 'meal' | 'name' | 'qty' | 'calories' | 'protein' | 'carbs' | 'fat' | 'sugar' | 'fiber' | 'source' | 'food_id'>
+>;
+
+// `.single()` also guards the silent no-op: an update that matched no row comes
+// back as an error rather than looking saved.
+export async function updateEntry(id: string, changes: EntryChanges): Promise<Entry> {
+  const { data, error } = await supabase.from('entries').update(changes).eq('id', id).select(ENTRY_COLUMNS).single();
+  if (error) throw error;
+  return data;
+}
