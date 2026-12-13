@@ -21,6 +21,7 @@ const TWIST_LINES = [
   'zero’s a fine answer.',
   'no wrong answers here.',
   'chill or coach-y. your call.',
+  'no olives? no problem.',
   'that’s your plate!',
   'go on, what’d you have?',
 ];

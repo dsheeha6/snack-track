@@ -1,9 +1,18 @@
 // Checks for the suggestion engine. Free to run, no network:
 //   node evals/suggest_check.mjs
 import assert from 'node:assert/strict';
+import { registerHooks } from 'node:module';
 
-import { LIBRARY } from '../mobile/src/lib/suggest-library.ts';
-import { mealGap, pastMeals, suggest } from '../mobile/src/lib/suggest.ts';
+// The app's "@/lib/x" imports, which node doesn't know.
+registerHooks({
+  resolve: (name, ctx, next) =>
+    next(name.startsWith('@/') ? new URL(`../mobile/src/${name.slice(2)}.ts`, import.meta.url).href : name, ctx),
+});
+const { LIBRARY } = await import('../mobile/src/lib/suggest-library.ts');
+const { mealGap, pastMeals, suggest } = await import('../mobile/src/lib/suggest.ts');
+const { AVOIDS, DIETS, EATS_ANYTHING, containsFromName, eatingFilter, eatingLabel, readEating } = await import(
+  '../mobile/src/lib/eating.ts'
+);
 
 const TARGET = { calories: 2900, protein: 180, carbs: 365, fat: 80 };
 const TODAY = '2026-12-13';
@@ -11,7 +20,7 @@ const NONE = { calories: 0, protein: 0, carbs: 0, fat: 0 };
 const left = (l) => Object.fromEntries(Object.keys(TARGET).map((k) => [k, TARGET[k] - l[k]]));
 const run = (o) =>
   suggest({
-    meal: 'dinner', target: TARGET, eaten: NONE, loggedMeals: new Set(), quickOnly: false,
+    meal: 'dinner', target: TARGET, eaten: NONE, loggedMeals: new Set(), quickOnly: false, eating: EATS_ANYTHING,
     library: LIBRARY, history: [], feedback: [], today: TODAY, ...o,
   });
 const all = (r) => (r.kind === 'cards' ? r.sets.flat() : []);
@@ -95,6 +104,94 @@ test('feedback: rejected never returns, skipped sinks, logged rises', () => {
 
 test('quick only leaves out anything that needs real cooking', () => {
   for (const c of all(run({ quickOnly: true }))) assert.match(c.detail, /no cook|5 min|reheat|order in/);
+});
+
+const eats = (o) => ({ ...EATS_ANYTHING, ...o });
+
+test('built-in foods: nothing the name gives away is missing from the tags', () => {
+  // Names that sound like something they aren't.
+  const fine = {
+    'Burger bowl, no bun': ['gluten', 'sesame'],
+    'Pea protein shake with water': ['dairy'],
+    'Pea protein smoothie with mango': ['dairy'],
+    'Soy yogurt with berries + pumpkin seeds': ['dairy'],
+    'Lentil pasta with marinara': ['gluten'],
+    'Black bean burrito bowl with guac': ['dairy'],
+    'Chicken burrito bowl, no cheese': ['dairy'],
+  };
+  for (const f of LIBRARY)
+    for (const c of containsFromName(f.name))
+      assert.ok(f.contains.includes(c) || fine[f.name]?.includes(c), `${f.name}: name says ${c}`);
+});
+
+test('a diet or allergy never lets a tagged food through, for any meal', () => {
+  const meats = ['poultry', 'beef', 'pork', 'meat'];
+  const banned = {
+    pescatarian: meats,
+    vegetarian: [...meats, 'fish', 'shellfish'],
+    vegan: [...meats, 'fish', 'shellfish', 'dairy', 'egg', 'honey'],
+    anything: [],
+  };
+  const tags = new Map(LIBRARY.map((f) => [f.name, f.contains]));
+  for (const { value: diet } of DIETS)
+    for (const { value: avoid } of AVOIDS)
+      for (const meal of ['breakfast', 'lunch', 'dinner', 'snacks'])
+        for (const c of all(run({ meal, eating: eats({ diet, avoid: [avoid] }) })))
+          for (const t of [...banned[diet], avoid]) assert.ok(!tags.get(c.name).includes(t), `${diet} no ${avoid}: ${c.name}`);
+});
+
+test('every diet, and every single allergy, still fills three cards at each meal', () => {
+  const cases = [...DIETS.map((d) => eats({ diet: d.value })), ...AVOIDS.map((a) => eats({ avoid: [a.value] }))];
+  for (const eating of cases)
+    for (const [meal, cal, logged] of [['breakfast', 2900, []], ['lunch', 2400, ['breakfast']], ['dinner', 1285, ['breakfast', 'lunch']], ['snacks', 350, ['breakfast', 'lunch', 'dinner']]]) {
+      const f = cal / 2900;
+      const r = run({ meal, eating, loggedMeals: new Set(logged), eaten: left({ calories: cal, protein: 180 * f, carbs: 365 * f, fat: 80 * f }) });
+      assert.ok(all(r).length >= 3, `${eatingLabel(eating)} ${meal}: ${all(r).length}`);
+    }
+});
+
+test('past meals are read by name, every food in them', () => {
+  const ok = (eating, name) => eatingFilter(eats(eating))(name);
+  const no = [
+    [{ avoid: ['gluten'] }, ['Pan fried dumplings with chili crisp', 'Rigatoni with 3 cheese pasta sauce', 'Publix Italian sub', 'Blonde Oreos', 'Falafel', 'Al pastor tortilla']],
+    [{ avoid: ['dairy'] }, ['Flat white with olive oil steamed in milk', 'Brie', 'Chocolate gelato', 'Cheeseburger (The Varsity)', 'Pommes aligot', 'Muscle Milk Pro Series 42 Chocolate']],
+    [{ avoid: ['peanut'] }, ['Nekot peanut butter crackers', 'Peanut Butter and Honey Uncrustable', 'RX Bar Chocolate', "Trader Joe's peanut satay meal"]],
+    [{ avoid: ['treenut'] }, ['Salted cashews', 'Almond butter toast', 'Mixed nuts']],
+    [{ avoid: ['egg'] }, ['Fried eggs', 'Caesar salad', 'Egg salad']],
+    [{ avoid: ['shellfish'] }, ['Shrimp tacos', 'Seafood pasta', 'Pad Thai']],
+    [{ diet: 'vegetarian' }, ['Chili', 'Steak tartare', 'Bacon', 'Al pastor tacos', 'Chili Cheese Hot Dog (The Varsity)', 'Salmon filet', 'Caesar salad']],
+    [{ diet: 'vegan' }, ['Honey wheat bread', 'Brie', 'Eggs', 'Homemade granola bar with honey']],
+  ];
+  for (const [eating, names] of no) for (const n of names) assert.ok(!ok(eating, n), `${JSON.stringify(eating)} let in ${n}`);
+  const yes = [
+    [{ avoid: ['dairy'] }, ['Peanut butter', 'Oat milk', 'Eggplant', 'Hummus']],
+    [{ avoid: ['egg'] }, ['Eggplant', 'Salmon filet']],
+    [{ avoid: ['treenut'] }, ['Coconut water', 'Butternut squash', 'Donut']],
+    [{ diet: 'vegetarian' }, ['Veggie burger', 'Chili crisp', 'Eggs with Cheese', 'Graham crackers']],
+    [{ avoid: ['pork'] }, ['Turkey bacon', 'Hamburger', 'Champagne']],
+  ];
+  for (const [eating, names] of yes) for (const n of names) assert.ok(ok(eating, n), `${JSON.stringify(eating)} blocked ${n}`);
+
+  // The fourth food isn't in the card's name, and still counts.
+  const history = [['Rice', 400], ['Beans', 300], ['Salad', 200], ['Shrimp', 90]].map(([n, c]) => row('2026-12-01', 'dinner', n, c, 10, 20, 5));
+  assert.ok(all(run({ history })).some((c) => c.yours));
+  assert.ok(!all(run({ history, eating: eats({ avoid: ['shellfish'] }) })).some((c) => c.yours));
+});
+
+test('dislikes: plurals, groups, whole words only', () => {
+  const ok = (dislikes, name) => eatingFilter(eats({ dislikes }))(name);
+  for (const [d, n] of [['tomatoes', 'Tomato soup'], ['mushroom', 'Stuffed mushrooms'], ['Berries', 'berry bowl'], ['olives, tuna', 'Tuna and rice'], ['seafood', 'Shrimp tacos'], ['nuts', 'Almonds'], ['radishes', 'radish salad'], ['cottage cheese', 'Cottage cheese with pineapple'], ['c++ (hot', 'x c++ (hot y']])
+    assert.ok(!ok(d, n), `${d} / ${n}`);
+  for (const [d, n] of [['ham', 'Hamburger'], ['', 'Tuna'], [' , ,', 'Tuna'], ['corn', 'Peppercorn steak']]) assert.ok(ok(d, n), `${d} / ${n}`);
+  assert.ok(!all(run({ eating: eats({ dislikes: 'fish' }) })).some((c) => /salmon|cod|tuna/i.test(c.name)));
+});
+
+test('saved settings: odd or missing values read as "anything"', () => {
+  for (const x of [null, undefined, {}, 'x', { eating: null }, { eating: { diet: 'keto', avoid: 'milk', dislikes: 4 } }])
+    assert.deepEqual(readEating(x), EATS_ANYTHING);
+  assert.deepEqual(readEating({ eating: { diet: 'vegan', avoid: ['soy', 'zzz', 'egg'], dislikes: 'olives' } }), { diet: 'vegan', avoid: ['egg', 'soy'], dislikes: 'olives' });
+  assert.equal(eatingLabel(EATS_ANYTHING), null);
+  assert.equal(eatingLabel(eats({ diet: 'vegetarian', avoid: ['soy', 'egg'], dislikes: 'olives' })), 'vegetarian, no eggs or soy + 1 more');
 });
 
 console.log('\nWhat it picks:');

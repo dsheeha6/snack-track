@@ -7,6 +7,7 @@
 //   - under 200 calories left, suggest nothing (a push to eat isn't help)
 //   - never suggest anything bigger than what's left
 
+import { eatingFilter, type EatingPrefs } from '@/lib/eating';
 import type { Entry } from '@/lib/entries';
 import type { MealSlot } from '@/lib/meals';
 import type { LibraryFood } from '@/lib/suggest-library';
@@ -151,6 +152,7 @@ export function suggest({
   eaten,
   loggedMeals,
   quickOnly,
+  eating,
   library,
   history,
   feedback,
@@ -161,6 +163,7 @@ export function suggest({
   eaten: Macros;
   loggedMeals: ReadonlySet<MealSlot>;
   quickOnly: boolean;
+  eating: EatingPrefs;
   library: LibraryFood[];
   /** Earlier days only. */
   history: Entry[];
@@ -185,6 +188,7 @@ export function suggest({
     else if (f.action === 'skipped') nudge.set(key, (nudge.get(key) ?? 0) - 0.03);
   }
 
+  const fits = eatingFilter(eating);
   const gap = mealGap(left, meal, loggedMeals);
   const ranked: Suggestion[] = [];
   const consider = (c: Omit<Suggestion, 'score' | 'fit'>, adjust: number) => {
@@ -195,7 +199,7 @@ export function suggest({
   };
 
   for (const f of library) {
-    if (!f.slots.includes(meal) || (quickOnly && !QUICK.has(f.effort))) continue;
+    if (!f.slots.includes(meal) || (quickOnly && !QUICK.has(f.effort)) || !fits(f.name, f.contains)) continue;
     const { name, qty, calories, protein, carbs, fat, effort, family } = f;
     const macros = { calories, protein, carbs, fat };
     consider(
@@ -213,6 +217,8 @@ export function suggest({
   // How long a past meal took isn't known, so it sits out when only quick things are wanted.
   if (!quickOnly) {
     for (const { lastEaten, ...m } of pastMeals(history, meal)) {
+      // Every food in it, not the card's name, which stops at three.
+      if (!m.items.every((i) => fits(i.name))) continue;
       // Familiar is a plus, but not the same thing two days running.
       consider(m, daysBetween(lastEaten, today) <= 2 ? -0.3 : 0.05);
     }

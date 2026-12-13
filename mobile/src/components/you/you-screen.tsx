@@ -9,6 +9,7 @@ import {
   fetchProfile,
   fetchTargetHistory,
   saveBasics,
+  saveEating,
   saveMovement,
   saveTargets,
   type FullProfile,
@@ -69,6 +70,7 @@ export function YouScreen() {
     },
     saveBasics: async (basics) => setProfile(await saveBasics(basics)),
     saveMovement: async (activity) => setProfile(await saveMovement(activity, profile?.food_preferences)),
+    saveEating: async (eating) => setProfile(await saveEating(eating)),
     saveTone: async (tone) => setPreferences(await saveTone(tone, profile?.food_preferences)),
     saveNutrients: async (prefs) => setPreferences(await saveNutrientPrefs(prefs, profile?.food_preferences)),
     saveWaterGoal: async (ounces) => {

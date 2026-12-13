@@ -11,11 +11,12 @@ import { Gingham, InkCard, Twist } from '@/components/picnic/pieces';
 import { InkButton } from '@/components/picnic/sheet';
 import { ToneSheet } from '@/components/picnic/tone-picker';
 import { usePicnic } from '@/components/picnic/tokens';
-import { BasicsSheet, DeleteAccountSheet, heightLabel, MovementSheet, WaterGoalSheet } from '@/components/you/about-sheets';
+import { BasicsSheet, DeleteAccountSheet, EatingSheet, heightLabel, MovementSheet, WaterGoalSheet } from '@/components/you/about-sheets';
 import { PlateSheet } from '@/components/you/plate-sheet';
 import { ChartKey, WeightChart } from '@/components/you/weight-chart';
 import { messageOf, WeighInSheet, WeightListSheet } from '@/components/you/weight-sheets';
 import { Type } from '@/constants/theme';
+import { eatingLabel, readEating, type EatingPrefs } from '@/lib/eating';
 import { localDateString } from '@/lib/meals';
 import { NUTRIENT_INFO, readNutrientPrefs, type NutrientPrefs } from '@/lib/nutrients';
 import {
@@ -39,6 +40,7 @@ export type YouActions = {
   saveTargets: (targets: MacroTargets, how: 'calculated' | 'set by hand', goal: Goal | null) => Promise<void>;
   saveBasics: (basics: Basics) => Promise<void>;
   saveMovement: (activity: ActivityInputs) => Promise<void>;
+  saveEating: (eating: EatingPrefs) => Promise<void>;
   saveTone: (tone: Tone) => Promise<void>;
   saveNutrients: (prefs: NutrientPrefs) => Promise<void>;
   saveWaterGoal: (ounces: number) => Promise<void>;
@@ -46,7 +48,7 @@ export type YouActions = {
   deleteAccount: () => Promise<void>;
 };
 
-type SheetName = 'weigh-in' | 'weights' | 'plate' | 'basics' | 'movement' | 'tone' | 'nutrients' | 'water' | 'delete';
+type SheetName = 'weigh-in' | 'weights' | 'plate' | 'basics' | 'movement' | 'eating' | 'tone' | 'nutrients' | 'water' | 'delete';
 
 const GOAL_LABEL: Record<Goal, string> = {
   cut: 'lose weight',
@@ -167,6 +169,11 @@ export function YouView({ profile, weights, history, error, lock, actions }: Pro
                     value={activityLabel(activityFrom(profile, history))}
                     onPress={() => open('movement')}
                   />
+                  <Row
+                    label="what you eat"
+                    value={eatingLabel(readEating(profile.food_preferences)) ?? 'anything'}
+                    onPress={() => open('eating')}
+                  />
                 </InkCard>
               </Section>
 
@@ -267,6 +274,10 @@ function YouSheet({
       return <BasicsSheet {...shared} profile={profile} onSave={thenClose(actions.saveBasics)} />;
     case 'movement':
       return <MovementSheet {...shared} activity={activity} onSave={thenClose(actions.saveMovement)} />;
+    case 'eating':
+      return (
+        <EatingSheet {...shared} eating={readEating(profile.food_preferences)} onSave={thenClose(actions.saveEating)} />
+      );
     case 'water':
       return <WaterGoalSheet {...shared} ounces={profile.target_water_oz} onSave={thenClose(actions.saveWaterGoal)} />;
     case 'tone':

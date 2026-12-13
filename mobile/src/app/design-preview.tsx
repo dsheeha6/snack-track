@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 
 import { AddEntryModal } from '@/components/add-entry-modal';
+import { EatingPicker } from '@/components/eating-picker';
 import { ChoiceGroup, NumberField, StepShell } from '@/components/onboarding/onboarding-ui';
 import { TonePicker } from '@/components/picnic/tone-picker';
 import type { Tone } from '@/lib/tone';
@@ -14,6 +15,7 @@ import { usePicnic } from '@/components/picnic/tokens';
 import { WaterCard } from '@/components/water-card';
 import { EditPreview, SuggestPreview, YouPreview } from '@/components/you/you-preview';
 import { Type } from '@/constants/theme';
+import { EATS_ANYTHING, readEating } from '@/lib/eating';
 import { localDateString } from '@/lib/meals';
 
 /**
@@ -24,13 +26,20 @@ export default function DesignPreview() {
   const p = usePicnic();
   const [sheetOpen, setSheetOpen] = useState(false);
   const [goal, setGoal] = useState<string | null>('recomp');
+  const [eating, setEating] = useState(EATS_ANYTHING);
   const [tone, setTone] = useState<Tone>('straight');
-  const { show, left } = useLocalSearchParams<{ show?: string; left?: string }>();
+  const { show, left, avoid } = useLocalSearchParams<{ show?: string; left?: string; avoid?: string }>();
   if (!__DEV__) return null;
   // /design-preview?show=you (or you-empty): the You tab and all its sheets.
   if (show === 'you' || show === 'you-empty') return <YouPreview empty={show === 'you-empty'} />;
-  // /design-preview?show=suggest&left=1285: "what should i eat?" with that many calories to go.
-  if (show === 'suggest') return <SuggestPreview left={Number(left ?? 1285)} />;
+  // /design-preview?show=suggest&left=1285: "what should i eat?" with that many calories to go
+  // (&avoid=dairy,egg to leave things out).
+  if (show === 'suggest') return (
+      <SuggestPreview
+        left={Number(left ?? 1285)}
+        eating={readEating({ eating: { avoid: avoid?.split(',') } })}
+      />
+    );
   // /design-preview?show=edit: fixing a logged food.
   if (show === 'edit') return <EditPreview />;
   // /design-preview?show=tone: the strictness step.
@@ -38,6 +47,14 @@ export default function DesignPreview() {
     return (
       <StepShell step={6} total={9} title="When you go over, how should we say it?" subtitle="Same day, three ways. The number always shows, and nothing ever stops you logging. Change it any time." onNext={() => {}} onBack={() => {}}>
         <TonePicker value={tone} onChange={setTone} />
+      </StepShell>
+    );
+  }
+  // /design-preview?show=eating: the "what don't you eat" step.
+  if (show === 'eating') {
+    return (
+      <StepShell step={7} total={10} title="Anything you don't eat?" subtitle="Only used when you ask what to eat, so we don't pitch you something that's no good. You can log anything." onNext={() => {}} onBack={() => {}} onSkip={() => setEating(EATS_ANYTHING)}>
+        <EatingPicker value={eating} onChange={setEating} />
       </StepShell>
     );
   }

@@ -1,5 +1,6 @@
 // Everything the You tab reads and writes about a person, after onboarding.
 
+import type { EatingPrefs } from '@/lib/eating';
 import { localDateString } from '@/lib/meals';
 import { requireUserId, supabase } from '@/lib/supabase';
 import {
@@ -48,6 +49,14 @@ function cleaned(row: FullProfile): FullProfile {
     height_cm: row.height_cm == null ? null : Number(row.height_cm),
     target_water_oz: Number(row.target_water_oz),
   };
+}
+
+// Reads the column fresh before merging: it also holds tone and nutrients, and
+// an allergy is the wrong thing to lose to an out-of-date copy.
+export async function saveEating(eating: EatingPrefs): Promise<FullProfile> {
+  const { food_preferences: saved } = await fetchProfile();
+  const base = saved && typeof saved === 'object' ? saved : {};
+  return updateProfile({ food_preferences: { ...base, eating } });
 }
 
 // The row comes back from every update on purpose: PostgREST answers an update

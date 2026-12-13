@@ -7,6 +7,7 @@ import { Pressable, Text, View } from 'react-native';
 import { EditEntrySheet } from '@/components/edit-entry-sheet';
 import { SuggestSheet } from '@/components/suggest-sheet';
 import { YouView } from '@/components/you/you-view';
+import type { EatingPrefs } from '@/lib/eating';
 import type { Entry } from '@/lib/entries';
 import { localDateString, shiftDate } from '@/lib/meals';
 import type { FullProfile, TargetChange } from '@/lib/profile';
@@ -74,6 +75,7 @@ export function YouPreview({ empty }: { empty: boolean }) {
             lifting_days_per_week: a.liftingDaysPerWeek,
             cardio_minutes_per_week: a.cardioMinutesPerWeek,
           }),
+        saveEating: async (eating) => prefs({ eating }),
         saveTone: async (tone) => prefs({ tone }),
         saveNutrients: async (n) =>
           prefs({ nutrients: { shown: n.shown, fiber_target: n.fiberTarget, sugar_target: n.sugarTarget } }),
@@ -158,7 +160,7 @@ const DAY_TARGET = { calories: 2900, protein: 180, carbs: 365, fat: 80 };
 const LOGGED = new Set(['breakfast', 'lunch'] as const);
 
 /** `left` is the calories still to go; the macros follow in proportion. */
-export function SuggestPreview({ left }: { left: number }) {
+export function SuggestPreview({ left, eating }: { left: number; eating: EatingPrefs }) {
   const [result, setResult] = useState<string[]>([]);
   const [eaten] = useState(() => {
     const part = 1 - left / DAY_TARGET.calories;
@@ -175,6 +177,7 @@ export function SuggestPreview({ left }: { left: number }) {
         target={DAY_TARGET}
         eaten={eaten}
         loggedMeals={LOGGED}
+        eating={eating}
         today={localDateString()}
         onClose={() => {}}
         onLog={async (s) => note(`log ${s.items.length}: ${s.name}`)}

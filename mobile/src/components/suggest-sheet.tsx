@@ -5,6 +5,7 @@ import { InkCard, Twist } from '@/components/picnic/pieces';
 import { InkButton, PicnicSheet, SheetError, SheetLink, TagRow } from '@/components/picnic/sheet';
 import { usePicnic } from '@/components/picnic/tokens';
 import { Type } from '@/constants/theme';
+import { eatingLabel, type EatingPrefs } from '@/lib/eating';
 import { guessMealSlot, MEAL_LABELS, MEAL_SLOTS, type MealSlot } from '@/lib/meals';
 import { suggest, type Feedback, type Macros, type Suggestion } from '@/lib/suggest';
 import { LIBRARY } from '@/lib/suggest-library';
@@ -20,6 +21,7 @@ export function SuggestSheet({
   target,
   eaten,
   loggedMeals,
+  eating,
   today,
   onClose,
   onLog,
@@ -32,6 +34,7 @@ export function SuggestSheet({
   target: Macros;
   eaten: Macros;
   loggedMeals: ReadonlySet<MealSlot>;
+  eating: EatingPrefs;
   today: string;
   onClose: () => void;
   onLog: (s: Suggestion, meal: MealSlot) => Promise<void>;
@@ -56,15 +59,17 @@ export function SuggestSheet({
       eaten,
       loggedMeals,
       quickOnly,
+      eating,
       library: LIBRARY,
       history: data.history,
       feedback: [...data.feedback, ...justNow],
       today,
     });
-  }, [data, rejected, meal, target, eaten, loggedMeals, quickOnly, today]);
+  }, [data, rejected, meal, target, eaten, loggedMeals, quickOnly, eating, today]);
 
   const sets = result?.kind === 'cards' ? result.sets : [];
   const cards = sets.length ? sets[page % sets.length] : [];
+  const skipping = eatingLabel(eating);
   const lastRejected = rejected[rejected.length - 1];
 
   // Each card counts as shown once per opening, however it got on screen.
@@ -189,6 +194,11 @@ export function SuggestSheet({
       )}
       {cards.length > 0 && (
         <Text style={[styles.estimate, { color: p.soft }]}>numbers are estimates. tap it on today to fix the amount.</Text>
+      )}
+      {skipping && cards.length > 0 && (
+        <Text style={[styles.estimate, { color: p.soft }]}>
+          picked for: {skipping}. recipes vary, so check if it’s an allergy.
+        </Text>
       )}
     </PicnicSheet>
   );

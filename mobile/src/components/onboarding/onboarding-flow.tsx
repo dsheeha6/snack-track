@@ -1,4 +1,4 @@
-// The onboarding flow: eight steps, one screen each, all state held here so
+// The onboarding flow: ten steps, one screen each, all state held here so
 // Back never loses an answer. The last screen before the finish shows the
 // arithmetic (see targets-review.tsx); the one after it is the first log.
 //
@@ -11,6 +11,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { AddEntryModal } from '@/components/add-entry-modal';
+import { EatingPicker } from '@/components/eating-picker';
 import { ChoiceGroup, NumberField, StepShell } from '@/components/onboarding/onboarding-ui';
 import { TargetsReview } from '@/components/onboarding/targets-review';
 import { TonePicker } from '@/components/picnic/tone-picker';
@@ -19,6 +20,7 @@ import { InkCard } from '@/components/picnic/pieces';
 import { Brand, Spacing, Type } from '@/constants/theme';
 import { useAuth } from '@/lib/auth-context';
 import { addEntries, addEntry, type NewEntry } from '@/lib/entries';
+import { EATS_ANYTHING } from '@/lib/eating';
 import { guessMealSlot, localDateString } from '@/lib/meals';
 import {
   EMPTY_DRAFT,
@@ -34,7 +36,7 @@ import {
 } from '@/lib/onboarding';
 import type { Goal, LifestyleFallback, Sex } from '@/lib/targets';
 
-const TOTAL_STEPS = 9;
+const TOTAL_STEPS = 10;
 
 const SEX_OPTIONS: { value: Sex; label: string; caption?: string }[] = [
   { value: 'female', label: 'Female' },
@@ -358,12 +360,30 @@ export function OnboardingFlow() {
       );
 
     case 7:
+      return (
+        <StepShell
+          step={7}
+          total={TOTAL_STEPS}
+          title="Anything you don't eat?"
+          subtitle="Only used when you ask what to eat, so we don't pitch you something that's no good. You can log anything."
+          onBack={back}
+          onNext={next}
+          onSkip={() => {
+            set('eating', EATS_ANYTHING);
+            next();
+          }}
+        >
+          <EatingPicker value={draft.eating} onChange={(update) => setDraft((d) => ({ ...d, eating: update(d.eating) }))} />
+        </StepShell>
+      );
+
+    case 8:
       if (!targets) {
         // Only reachable if an earlier answer got cleared; send them back to it
         // rather than showing a broken sum.
         return (
           <StepShell
-            step={7}
+            step={8}
             total={TOTAL_STEPS}
             title="One thing's missing"
             subtitle="Go back a step or two and we'll have everything we need."
@@ -377,7 +397,7 @@ export function OnboardingFlow() {
       }
       return (
         <TargetsReview
-          step={7}
+          step={8}
           total={TOTAL_STEPS}
           draft={draft}
           targets={targets}
@@ -392,7 +412,7 @@ export function OnboardingFlow() {
       return (
         <>
           <StepShell
-            step={8}
+            step={9}
             total={TOTAL_STEPS}
             title={logged ? 'That’s it — you’re tracking' : 'Want to log something now?'}
             subtitle={

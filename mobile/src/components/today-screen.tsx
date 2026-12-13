@@ -43,6 +43,7 @@ import {
   type MacroTargets,
   type TargetChange,
 } from '@/lib/profile';
+import { readEating } from '@/lib/eating';
 import type { Feedback, Suggestion } from '@/lib/suggest';
 import { fetchSuggestData, recordFeedback, toEntries, undoReject, type SuggestData } from '@/lib/suggestions';
 import { supabase } from '@/lib/supabase';
@@ -181,6 +182,7 @@ export function TodayScreen() {
 
   const totals = sumEntries(entries);
   const loggedMeals = useMemo(() => new Set(entries.map((e) => e.meal)), [entries]);
+  const eating = useMemo(() => readEating(profile?.food_preferences), [profile?.food_preferences]);
   const waterOunces = sumOunces(water);
   const waterTarget = Number(profile?.target_water_oz ?? DEFAULT_TARGET_OUNCES);
 
@@ -522,6 +524,7 @@ export function TodayScreen() {
           target={dayTargets}
           eaten={totals}
           loggedMeals={loggedMeals}
+          eating={eating}
           today={today}
           onClose={closeSuggest}
           onLog={handleLogSuggestion}

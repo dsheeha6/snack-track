@@ -11,6 +11,7 @@ import {
   type Sex,
   type TargetResult,
 } from '@/lib/targets';
+import { EATS_ANYTHING, type EatingPrefs } from '@/lib/eating';
 import { localDateString } from '@/lib/meals';
 import { DEFAULT_TONE, type Tone } from '@/lib/tone';
 
@@ -36,6 +37,8 @@ export type OnboardingDraft = {
   goalWeightLb: string;
   /** How strict the app is about going over. See lib/tone.ts. */
   tone: Tone;
+  /** Only used to filter suggestions. */
+  eating: EatingPrefs;
 };
 
 export const EMPTY_DRAFT: OnboardingDraft = {
@@ -57,6 +60,7 @@ export const EMPTY_DRAFT: OnboardingDraft = {
   goal: null,
   goalWeightLb: '',
   tone: DEFAULT_TONE,
+  eating: EATS_ANYTHING,
 };
 
 const CM_PER_INCH = 2.54;
@@ -201,7 +205,11 @@ export async function saveOnboarding(draft: OnboardingDraft, targets: FinalTarge
       cardio_minutes_per_week: draft.cardioMinutesPerWeek,
       goal: draft.goal,
       goal_weight_lb: goalWeight,
-      food_preferences: await mergedFoodPreferences(userId, { tone: draft.tone, lifestyle: draft.lifestyle }),
+      food_preferences: await mergedFoodPreferences(userId, {
+        tone: draft.tone,
+        lifestyle: draft.lifestyle,
+        eating: draft.eating,
+      }),
       target_calories: targets.calories,
       target_protein: targets.protein,
       target_carbs: targets.carbs,

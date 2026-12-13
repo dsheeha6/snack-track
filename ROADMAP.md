@@ -181,7 +181,7 @@ missing anything.
 
 ---
 
-## Phase 3 — Onboarding and targets ✅ done 2026-08-24 (bar one optional screen)
+## Phase 3 — Onboarding and targets ✅ done 2026-08-24
 
 **Goal:** a stranger can install it and get correct targets without help.
 
@@ -190,10 +190,8 @@ missing anything.
       and an optional first log. `mobile/src/components/onboarding/`, routed at
       `/onboarding`, gated on `profiles.onboarded_at` in both `index.tsx` and
       the root layout so a deep link can't skip it.
-- [ ] The **optional food-preferences screen is deliberately not built.** It
-      feeds Phase 5's suggestions, and what it should ask is tangled up with
-      the still-open nutrient question in QUESTIONS.md. Build it with that
-      answer, not before.
+- [x] The optional food-preferences screen: diet, things to leave out, and
+      dislikes. Built with Phase 5's suggestions, 2026-12-13.
 - [x] Mifflin-St Jeor + activity math, with the arithmetic shown to the user —
       `mobile/src/lib/targets.ts` (built 2026-08-24), now rendered line by line
       on the review screen: BMR → × activity multiplier → TDEE → goal
@@ -661,9 +659,8 @@ Where it already touches the plan:
 - [x] Skip and reject feedback into `suggestion_feedback`
 - [x] The two guardrails: nothing under 200 cal left, never suggest past the target
 - [ ] Tried on a phone, signed in
-- [ ] Food preferences (allergies, vegetarian, dislikes). Nothing asks yet; "not
-      for me" only drops one card at a time. The skipped onboarding screen in
-      Phase 3 is where this would go
+- [x] Food preferences (diet, allergies, dislikes) filter the cards, 2026-12-13:
+      a skippable onboarding step and "what you eat" on the You tab
 
 **Done when:** the cards fit the shape of the remaining macros, not just the calories.
 

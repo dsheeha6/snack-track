@@ -4,11 +4,13 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { EatingPicker } from '@/components/eating-picker';
 import { ChoiceGroup, NumberField } from '@/components/onboarding/onboarding-ui';
 import { NudgeButton, PicnicSheet, SheetButton, SheetError, SheetLink, TagRow } from '@/components/picnic/sheet';
 import { usePicnic } from '@/components/picnic/tokens';
 import { messageOf } from '@/components/you/weight-sheets';
 import { Type } from '@/constants/theme';
+import type { EatingPrefs } from '@/lib/eating';
 import { birthDateFromDraft, EMPTY_DRAFT, heightCmFromDraft, type OnboardingDraft } from '@/lib/onboarding';
 import type { Basics, FullProfile } from '@/lib/profile';
 import type { ActivityInputs, LifestyleFallback, Sex } from '@/lib/targets';
@@ -266,6 +268,28 @@ export function WaterGoalSheet({
         </Text>
         <NudgeButton sign="+" label="8 ounces more" disabled={value >= 400} onPress={() => setValue((v) => v + 8)} />
       </View>
+      <SheetError message={error} />
+      <SheetButton label="save" busy={saving} onPress={() => run(() => onSave(value))} />
+    </PicnicSheet>
+  );
+}
+
+export function EatingSheet({
+  visible,
+  eating,
+  onClose,
+  onSave,
+}: {
+  visible: boolean;
+  eating: EatingPrefs;
+  onClose: () => void;
+  onSave: (eating: EatingPrefs) => Promise<void>;
+}) {
+  const [value, setValue] = useState(eating);
+  const { saving, error, run } = useSave('Could not save what you eat.');
+  return (
+    <PicnicSheet visible={visible} title="what you eat" subtitle="only changes what gets suggested" onClose={onClose}>
+      <EatingPicker value={value} onChange={setValue} />
       <SheetError message={error} />
       <SheetButton label="save" busy={saving} onPress={() => run(() => onSave(value))} />
     </PicnicSheet>

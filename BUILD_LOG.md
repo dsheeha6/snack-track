@@ -5,6 +5,29 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-12-13 — Food preferences
+
+Suggestions now know what someone doesn't eat.
+
+- **Asked in two places:** a skippable onboarding step (there are ten steps now)
+  and "what you eat" on the You tab. Diet, eleven things to leave out, and a box
+  for dislikes. Saved in `food_preferences.eating`, so no migration.
+- **How it filters** (`lib/eating.ts`): built-in foods have hand-written
+  ingredient tags that include what's *often* in a dish. Past meals are only
+  names, so each food in one is read with word lists. Both lean towards leaving
+  food out. Names can't prove what's in something, so the picker and the cards
+  say to check if it's an allergy.
+- **16 meat-free foods added**, so every diet and every
+  single allergy still fills three cards at each meal.
+- **Only suggestions are filtered.** Logging never is.
+- **Fixed on the way:** quick taps in the picker could drop one.
+- **Verified:** `tsc` clean, `node evals/suggest_check.mjs` passes (each diet with
+  each allergy at every meal). In the browser with sample data: full onboarding
+  run, saving on You keeps the other settings, and the cards on Today change.
+- **Not verified:** on a phone, or signed in to a real account.
+
+---
+
 ## 2026-12-13 — Suggestions ("what should i eat?")
 
 Button under the plate on Today opens three cards that fit what's left. One tap
@@ -26,7 +49,6 @@ logs, "not for me" drops a food for good (with undo), "show me others" moves on.
   open, failed load and past days hide the button. Light and dark.
 - **Not verified:** on a phone, signed in, or a real write to
   `suggestion_feedback` (the read query was accepted by the live API).
-- **Known gap:** it doesn't know allergies or diets.
 
 ---
 
