@@ -5,6 +5,37 @@ Nothing gets marked done here that wasn't actually run.
 
 ---
 
+## 2026-12-13 — Follow-up questions
+
+The last Phase 4 item. Up to two optional taps under a parsed meal, when the
+amount was a guess and the guess is worth a lot.
+
+- **The argument with PRODUCT.md:** it says a chattier sentence box is the wrong
+  trade. So nothing is asked before the meal is priced, nothing waits on an
+  answer, and the option the numbers already assume is marked "my guess".
+- **Three kinds** (`lib/questions.ts`): how much ("pasta: 1½, 2 or 3 cups"),
+  what size (pancakes, waffles, tortillas: people give the count, not the size),
+  and fat left out of the sentence (dressing, oil, butter). Fat is only asked
+  about when the parsed numbers show it isn't counted, and it's added as its own
+  row that can be removed.
+- **When it stays quiet:** stated amounts, menu or label numbers, their own
+  corrections, eating out, shared plates, and anything where the answers differ
+  by less than 150 calories (100 for added fat).
+- **On the phone, not in the prompt.** parse-meal already says which amounts it
+  assumed. No deploy, no extra tokens, and the prompt is untouched.
+- **Replayed over saved parses** (no API spend): asks on 10 of 50 everyday meals
+  and 5 of 20 hard ones. On those, calorie error goes 19.0% -> 11.1% and
+  13.3% -> 3.7% **if every answer is the best one**. That is a ceiling, not a
+  result: real people misjudge portions too. The saved parses also predate the
+  2026-11-08 locked plain foods, so the live rate may differ a little.
+- **Verified:** `tsc` clean, `node evals/questions_check.mjs` passes. In the
+  browser with mocked parses: quick taps on both questions, changing and taking
+  back answers, removing and hand-fixing rows, skipping, and the rows handed to
+  save. Light and dark.
+- **Not verified:** on a phone, with a live parse, or saved to a real account.
+
+---
+
 ## 2026-12-13 — Food preferences
 
 Suggestions now know what someone doesn't eat.

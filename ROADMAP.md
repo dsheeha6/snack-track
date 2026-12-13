@@ -289,7 +289,11 @@ a documented activity/goal formula there was anything to reverse-engineer.)*
       below it. Type → review what came back → remove anything wrong → one
       button logs the lot as `source='ai'`. Also wired into onboarding's last
       step, so the first thing a new user is shown is the primary interaction.
-- [ ] Follow-up questions: high-variance foods only, capped at two
+- [x] Follow-up questions: high-variance foods only, capped at two — built
+      2026-12-13. Optional taps under the parsed meal, worked out on the phone
+      (`mobile/src/lib/questions.ts`), so no API cost and no wait. Never in
+      front of the add button, and never about a stated amount, menu, label or
+      restaurant food. Needs a try on Danny's phone.
 - [x] **Corrections captured into `personal_foods`** — done 2026-09-17. The
       review list is editable: tap any row, fix the name, amount or numbers, and
       the fix is stored against *the name the parser produced* (not the sentence,
@@ -521,7 +525,7 @@ fetchers before Phase 8).
 
 ### Tier 3 — only after the above
 
-- [ ] Close out Phase 4 (follow-up questions — see the recommendation under
+- [x] Close out Phase 4 (follow-up questions, built 2026-12-13 — see the recommendation under
       Accuracy work) and start Phase 5.
 
 ---

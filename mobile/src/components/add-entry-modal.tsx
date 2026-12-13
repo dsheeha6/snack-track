@@ -9,8 +9,9 @@ import { Type } from '@/constants/theme';
 import type { NewEntry } from '@/lib/entries';
 import { searchFoods, type Food } from '@/lib/foods';
 import { MEAL_LABELS, MEAL_SLOTS, type MealSlot } from '@/lib/meals';
-import { confidenceNote, parseMeal, type ParsedItem } from '@/lib/parse-meal';
+import { confidenceNote, parseMeal } from '@/lib/parse-meal';
 import { rememberFood, touchPersonalFood } from '@/lib/personal-foods';
+import { answer, openQuestions, questionsFor, type Question, type Reviewable } from '@/lib/questions';
 import type { Tone } from '@/lib/tone';
 
 type AddEntryModalProps = {
@@ -39,7 +40,7 @@ const EMPTY_FORM = { name: '', qty: '', calories: '', protein: '', carbs: '', fa
  * by comparing numbers — someone re-typing 210 over 210 has still told us that
  * 210 is right.
  */
-type ReviewItem = ParsedItem & { edited: boolean };
+type ReviewItem = Reviewable;
 
 export function AddEntryModal({ visible, ...formProps }: AddEntryModalProps) {
   // Every open starts from a blank form, and that reset is a remount rather
@@ -88,7 +89,12 @@ function AddEntryForm({
   const [parsing, setParsing] = useState(false);
   const [parsed, setParsed] = useState<ReviewItem[] | null>(null);
   const [parseError, setParseError] = useState<string | null>(null);
-  const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  // By id, not position: answering a question can add a row above the one open.
+  const [editingId, setEditingId] = useState<string | null>(null);
+  // Follow-ups for this parse, the rows as they first came back (answers
+  // rescale from these), and which option is picked for each question.
+  const [questions, setQuestions] = useState<{ asked: Question[]; base: ReviewItem[] }>({ asked: [], base: [] });
+  const [answers, setAnswers] = useState<Record<string, number | null>>({});
   const [draft, setDraft] = useState(EMPTY_FORM);
   const [query, setQuery] = useState('');
   // Results are kept next to the query they came back for. Everything else --
@@ -131,7 +137,10 @@ function AddEntryForm({
     setParseError(null);
     try {
       const result = await parseMeal(sentence, meal);
-      setParsed(result.items.map((item) => ({ ...item, edited: false })));
+      const items = result.items.map((item, i) => ({ ...item, id: String(i), edited: false }));
+      setParsed(items);
+      setQuestions({ asked: questionsFor(sentence, items), base: items });
+      setAnswers({});
     } catch (e) {
       setParseError(e instanceof Error ? e.message : 'Could not read that one.');
     } finally {
@@ -139,10 +148,25 @@ function AddEntryForm({
     }
   };
 
-  const startEdit = (index: number) => {
-    const item = parsed?.[index];
-    if (!item) return;
-    setEditingIndex(index);
+  const pickAnswer = (question: Question, index: number) => {
+    const base = questions.base.find((i) => i.id === question.itemId);
+    if (!base) return;
+    // Tapping the picked one again takes the answer back.
+    const next = answers[question.id] === index ? null : index;
+    setAnswers((prev) => ({ ...prev, [question.id]: next }));
+    setParsed((prev) => prev && answer(prev, question, base, next === null ? null : question.options[next]));
+  };
+
+  const removeItem = (id: string) => {
+    setEditingId(null);
+    // An added row ("Butter, 1 tbsp") is an answer: it goes when its food goes,
+    // and removing it on its own un-answers the question.
+    setParsed((prev) => prev && prev.filter((i) => i.id !== id && !i.id.startsWith(`${id}:`)));
+    setAnswers((prev) => ({ ...prev, [id]: null }));
+  };
+
+  const startEdit = (item: ReviewItem) => {
+    setEditingId(item.id);
     setDraft({
       name: item.name,
       qty: item.qty,
@@ -154,12 +178,12 @@ function AddEntryForm({
   };
 
   const commitEdit = () => {
-    if (editingIndex === null || !parsed) return;
+    if (editingId === null || !parsed) return;
     const name = draft.name.trim();
     if (!name) return;
     setParsed(
-      parsed.map((item, i) =>
-        i === editingIndex
+      parsed.map((item) =>
+        item.id === editingId
           ? {
               ...item,
               name,
@@ -182,7 +206,7 @@ function AddEntryForm({
           : item
       )
     );
-    setEditingIndex(null);
+    setEditingId(null);
   };
 
   const handleLogParsed = async () => {
@@ -269,6 +293,7 @@ function AddEntryForm({
   };
 
   const reviewing = parsed !== null && parsed.length > 0;
+  const open = parsed ? openQuestions(questions.asked, parsed) : [];
   const parsedTotals = (parsed ?? []).reduce(
     (acc, i) => ({
       calories: acc.calories + i.calories,
@@ -336,12 +361,12 @@ function AddEntryForm({
               <>
                 <Text style={[styles.hint, { color: p.soft }]}>tap anything to fix it</Text>
 
-                {parsed.map((item, index) => {
+                {parsed.map((item) => {
                   const note = confidenceNote(item);
 
-                  if (editingIndex === index) {
+                  if (editingId === item.id) {
                     return (
-                      <InkCard key={`edit-${index}`} shape="tag" shadow={3} borderColor={p.cal} fill={p.field} style={styles.tagBody}>
+                      <InkCard key={`edit-${item.id}`} shape="tag" shadow={3} borderColor={p.cal} fill={p.field} style={styles.tagBody}>
                         <View style={styles.editBox}>
                           <TextInput
                             value={draft.name}
@@ -384,7 +409,7 @@ function AddEntryForm({
                               seconds because it sticks. */}
                           <Text style={[styles.noteText, { color: p.soft }]}>i&apos;ll use these numbers next time too</Text>
                           <View style={styles.editActions}>
-                            <Pressable onPress={() => setEditingIndex(null)} hitSlop={8}>
+                            <Pressable onPress={() => setEditingId(null)} hitSlop={8}>
                               <Text style={[styles.quietLink, { color: p.soft }]}>cancel</Text>
                             </Pressable>
                             <Pressable
@@ -401,11 +426,11 @@ function AddEntryForm({
                   }
 
                   return (
-                    <InkCard key={`${item.name}-${index}`} shape="tag" shadow={3} fill={p.field} style={styles.tagBody}>
+                    <InkCard key={item.id} shape="tag" shadow={3} fill={p.field} style={styles.tagBody}>
                       <View style={styles.parsedRow}>
                         <Pressable
                           style={styles.parsedMain}
-                          onPress={() => startEdit(index)}
+                          onPress={() => startEdit(item)}
                           accessibilityLabel={`Edit ${item.name}`}
                         >
                           <Text style={[styles.itemName, { color: p.ink }]}>{item.name}</Text>
@@ -413,14 +438,11 @@ function AddEntryForm({
                             {[item.qty, note].filter(Boolean).join(' · ')}
                           </Text>
                         </Pressable>
-                        <Pressable onPress={() => startEdit(index)} hitSlop={8}>
+                        <Pressable onPress={() => startEdit(item)} hitSlop={8}>
                           <Text style={[styles.itemCal, { color: p.ink }]}>{Math.round(item.calories)}</Text>
                         </Pressable>
                         <Pressable
-                          onPress={() => {
-                            setEditingIndex(null);
-                            setParsed(parsed.filter((_, i) => i !== index));
-                          }}
+                          onPress={() => removeItem(item.id)}
                           hitSlop={10}
                           accessibilityLabel={`Remove ${item.name}`}
                           style={styles.removeButton}
@@ -431,6 +453,17 @@ function AddEntryForm({
                     </InkCard>
                   );
                 })}
+
+                {open.length > 0 ? (
+                  <InkCard shape={2} shadow={3} style={styles.questions}>
+                    <Text style={[styles.noteText, { color: p.soft }]}>
+                      {open.length === 1 ? 'one quick thing, if you know' : 'two quick things, if you know'}
+                    </Text>
+                    {open.map((q) => (
+                      <QuestionRow key={q.id} question={q} picked={answers[q.id] ?? null} onPick={(i) => pickAnswer(q, i)} />
+                    ))}
+                  </InkCard>
+                ) : null}
 
                 <InkCard shape={1} shadow={0} fill={p.mustardTint} style={styles.totals}>
                   <View style={styles.totalsRow}>
@@ -471,17 +504,17 @@ function AddEntryForm({
                   // correction that vanished because the user reached for the
                   // main button instead of "done" would lose the one number
                   // they cared enough to fix.
-                  disabled={saving || editingIndex !== null}
+                  disabled={saving || editingId !== null}
                   busy={saving}
                   label={`add ${parsed.length === 1 ? 'it' : `all ${parsed.length}`} to ${MEAL_LABELS[meal].toLowerCase()}`}
                 />
-                {editingIndex !== null && (
+                {editingId !== null && (
                   <Text style={[styles.noteText, { color: p.soft, textAlign: 'center' }]}>tap done to finish your edit first</Text>
                 )}
 
                 <Pressable
                   onPress={() => {
-                    setEditingIndex(null);
+                    setEditingId(null);
                     setParsed(null);
                   }}
                   style={styles.startOver}
@@ -588,6 +621,48 @@ function AddEntryForm({
             )}
           </ScrollView>
       </SafeAreaView>
+    </View>
+  );
+}
+
+/**
+ * One follow-up, as a row of taps. Nothing is picked to begin with and nothing
+ * waits on it; the option the numbers already assume says so.
+ */
+function QuestionRow({
+  question,
+  picked,
+  onPick,
+}: {
+  question: Question;
+  picked: number | null;
+  onPick: (index: number) => void;
+}) {
+  const p = usePicnic();
+  return (
+    <View style={styles.question}>
+      <Text style={[styles.itemName, { color: p.ink }]}>{question.text}</Text>
+      <View style={styles.mealPicker} accessibilityRole="radiogroup" accessibilityLabel={question.text}>
+        {question.options.map((o, i) => {
+          const on = picked === i;
+          return (
+            <Pressable
+              key={o.label}
+              onPress={() => onPick(i)}
+              accessibilityRole="radio"
+              aria-checked={on}
+              accessibilityLabel={o.guess ? `${o.label}, my guess` : o.label}
+              style={[
+                styles.answerChip,
+                { backgroundColor: on ? p.calTint : p.field, borderColor: on ? p.ink : p.inkSoft },
+              ]}
+            >
+              <Text style={[styles.answerText, { color: on ? p.ink : p.soft }]}>{o.label}</Text>
+              {o.guess ? <Text style={[styles.guessText, { color: on ? p.ink : p.soft }]}>my guess</Text> : null}
+            </Pressable>
+          );
+        })}
+      </View>
     </View>
   );
 }
@@ -850,6 +925,32 @@ const styles = StyleSheet.create({
   smallButtonText: {
     fontFamily: Type.display,
     fontSize: 15,
+  },
+  questions: {
+    padding: 14,
+    gap: 12,
+  },
+  question: {
+    gap: 8,
+  },
+  answerChip: {
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 13,
+    borderWidth: 2,
+    borderTopLeftRadius: 14,
+    borderTopRightRadius: 10,
+    borderBottomRightRadius: 15,
+    borderBottomLeftRadius: 9,
+  },
+  answerText: {
+    fontFamily: Type.bodyBold,
+    fontSize: 14,
+  },
+  guessText: {
+    fontFamily: Type.body,
+    fontSize: 12,
   },
   totals: {
     padding: 12,
