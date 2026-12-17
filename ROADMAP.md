@@ -14,8 +14,9 @@ signed in to his real account, then Phase 5b (user-contributed foods) or Phase 6
 **Build order, Danny's call 2026-08-24: features first, auth last.** Phases 3-5
 (onboarding/targets, AI logging, suggestions) come before Google sign-in, Apple,
 and the Supabase redirect allowlist — those three move together, late. The $99
-Apple membership isn't bought yet. Expo Go covers testing on the iPhone until
-then; a standalone build, TestFlight and Sign in with Apple need it (Phase 8).
+Apple membership is active (2026-12-16) and the app is set up for TestFlight.
+Danny is holding the first TestFlight build until onboarding, the paywall and
+analytics are further along; Expo Go covers testing on the iPhone until then.
 
 Both sign-in bugs are closed (resend throttle fixed 2026-08-23; the
 session-restore one closed by Danny 2026-08-24, with two defensive fixes already
@@ -766,7 +767,7 @@ he's already logged.
 - [ ] TestFlight with a handful of real people
 - [ ] **Google and Apple sign-in** (Danny asked again 2026-09-25). Deferred by his
       2026-08-24 build order: these move together with the Supabase redirect
-      allowlist, late. Apple needs the $99 developer membership, and App Review
+      allowlist, late. The $99 membership Apple needs is active, and App Review
       requires Sign in with Apple if Google sign-in is offered. Scope is in
       QUESTIONS.md -> "Build order".
 - [ ] Submit
