@@ -4,19 +4,18 @@ One phase at a time, in order. Each phase has a goal, a short task list, and a
 **done when** line. Nothing moves to the next phase until the current one's
 "done when" is genuinely true and verified by running it.
 
-**CURRENT PHASE: 4 — AI logging.** Phase 3 landed 2026-08-24: the onboarding
-flow was built and driven end to end in the running app against a throwaway
-account, which came out the other side with real targets, a weight row and a
-first logged food. Phase 2 before it is built and verified:
-as of 2026-08-23 the app has been **signed into and driven by hand**, not just
-bundled — Today, Week and search across all 407,086 foods, all against real
-data — and on 2026-08-24 Danny got it running on the Android emulator.
+**CURRENT PHASE: 5 — Suggestions, built and waiting on a phone check**
+(updated 2026-12-15). Phases 0-4 are built. On 2026-12-13 the You tab, weigh-ins,
+editing logged foods, suggestions, food preferences and follow-up questions all
+landed, checked in the browser only. **Next: Danny tries them on his phone**,
+signed in to his real account, then Phase 5b (user-contributed foods) or Phase 6
+(paywall). The app itself has run on his iPhone through Expo Go since 2026-09-14.
 
 **Build order, Danny's call 2026-08-24: features first, auth last.** Phases 3-5
 (onboarding/targets, AI logging, suggestions) come before Google sign-in, Apple,
-and the Supabase redirect allowlist — those three move together, late. No iPhone
-until the $99 Apple membership, which he's declined for now; that only becomes
-load-bearing at Phase 8.
+and the Supabase redirect allowlist — those three move together, late. The $99
+Apple membership isn't bought yet. Expo Go covers testing on the iPhone until
+then; a standalone build, TestFlight and Sign in with Apple need it (Phase 8).
 
 Both sign-in bugs are closed (resend throttle fixed 2026-08-23; the
 session-restore one closed by Danny 2026-08-24, with two defensive fixes already
@@ -329,9 +328,10 @@ closes Phase 2's outstanding "done when" too.)*
 remains in Phase 4 is the three items above and nothing structural.)*
 
 *(2026-09-17: corrections and metering are both done and both driven by hand in
-the running app. **Follow-up questions are the only Phase 4 item left**, and
-they are the one that has to argue with PRODUCT.md's "easy" promise before
-they're built — every question is friction in the primary flow.)*
+the running app.)*
+
+*(2026-12-13: follow-up questions are built, so every Phase 4 item is done. What's
+left is trying the questions on a phone.)*
 
 ---
 
@@ -359,9 +359,9 @@ below. Visual and feature ideas are not lost — they are queued behind this.
       Note the constraint it works around: **no Supabase CLI on this machine and
       no database password, only API keys** — so `pg_dump` is not available and
       the check is inventory-level, not column-level.
-- [ ] **Leaked password protection — Danny's click, 30 seconds.**
-      Authentication → Policies. The only security advisor finding left, and the
-      last thing between here and a clean backend. Also tracked in QUESTIONS.md.
+- [ ] **Leaked password protection — waits for the Pro plan.** It isn't available
+      on the free tier, so it goes on with the Pro upgrade at launch (Phase 8).
+      Nothing to do now. Details in QUESTIONS.md.
 
 ### Tier 1 — the core function
 
@@ -595,24 +595,20 @@ the thing Danny says already works.
 
 ---
 
-## The design pass (before Phase 6)
+## The design pass (before Phase 6) ✅ built 2026-11-29
 
-**Scheduled by Danny 2026-11-01: this lands before the paywall.** The prototype's
-page is in `reference/prototype/` to work from.
+**The "picnic" look, picked by Danny 2026-11-29 and built across the whole app.**
+Gingham background, calories as a plate whose rim fills, macros as a bento box,
+meals as luggage tags, Twist the pretzel as mascot, a pretzel-dough logo and a
+pretzel-knot app icon, in the muted palette, light and dark.
 
-Also Danny's 2026-09-17 direction, **not started yet**. The app is
-currently a flat, tidy, template-shaped version of itself, and `PRODUCT.md` has
-always said that a flat rounded-rectangle version of this app is a *different
-product*. He's now given a much fuller reference set — Graza, the Australian
-peanut butter, **Doodle Jump**, and five named currents (analogue/handcrafted,
-doodle art, "toasty" logos, elemental folk, illustrative branding). It's written
-out in `PRODUCT.md` → The look, which is where design arguments get settled.
-
-What makes this real work rather than a colour swap, and why it keeps getting
-deferred: **React Native has no four-value `border-radius`**, so the wobble that
-carries the whole look in the prototype's CSS doesn't port. It needs SVG borders
-or nine-slice images, plus a real decision about the display typeface on device.
-Budget actual time. The existing porting note in `PRODUCT.md` stands.
+- Designs: https://claude.ai/artifact/3wFj1FdF1vKqtujifkyvtA ("Direction v3", and
+  "v4: you + edit food" for the later screens)
+- Code: `mobile/src/components/picnic/`; check the pieces at `/design-preview`
+- The strictness setting (easygoing / straight-up / coach) shipped with it. Red
+  only ever shows in coach mode.
+- React Native has no four-value `border-radius`, so each card gets four different
+  corner sizes from a rotating set of presets.
 
 One constraint worth carrying in from the new references: the imperfection has
 to vary, or it reads as a texture rather than a hand — and none of it may cost
@@ -745,6 +741,15 @@ leaves that account, and a near-duplicate merges instead of creating a row.
 - [ ] The dinner nudge carries suggestions
 - [ ] Fitness connectors, long term (Danny, 2026-11-08): Apple Health, Google
       Health Connect (Google Fit's replacement), Strava, Garmin
+- [ ] **iPhone widgets** (Danny, 2026-12-17). Suggested set, not final:
+      - Today: calories left on the plate, with protein, carbs and fat
+      - Water: ounces so far, one tap adds 8 oz
+      - Log a meal: one tap opens the logging screen
+      - Must respect the tone setting (no red outside coach mode) and the
+        hide-calorie-numbers setting (Phase 8), since anyone can see a Home or
+        Lock Screen
+      - Widgets don't run in Expo Go, so they need a TestFlight build. Plenty's
+        widgets (`plenty/app/targets/widget`) are the starting point for the code
 
 **Done when:** the app reminds Danny at the times he actually eats, and stops when
 he's already logged.
